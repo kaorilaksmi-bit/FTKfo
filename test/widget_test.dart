@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ftkfo/features/agenda/data/agenda.dart';
+import 'package:ftkfo/features/agenda/data/agenda_repository.dart';
 import 'package:ftkfo/features/auth/data/auth_repository.dart';
 import 'package:ftkfo/features/ormawa/profil/ormawa_profile.dart';
 import 'package:ftkfo/features/ormawa/profil/ormawa_profile_repository.dart';
@@ -35,6 +37,13 @@ class _FakeProfileRepository implements OrmawaProfileRepository {
   }) async {
     stored = stored.copyWith(deskripsi: deskripsi, kontak: kontak);
     return stored;
+  }
+}
+
+class _FakeAgendaRepository implements AgendaRepository {
+  @override
+  Future<AgendaFetchResult> fetchAgendas() async {
+    return const AgendaFetchResult(agendas: <Agenda>[], isFromCache: false);
   }
 }
 
@@ -97,6 +106,7 @@ void main() {
       FtkfoApp(
         useGoogleFonts: false,
         authRepository: _FakeAuthRepository(),
+        agendaRepository: _FakeAgendaRepository(),
       ),
     );
     await tester.pumpAndSettle();
@@ -110,9 +120,9 @@ void main() {
     await tester.ensureVisible(find.text('Mulai Jelajahi'));
     await tester.tap(find.text('Mulai Jelajahi'));
     await tester.pumpAndSettle();
-    expect(find.widgetWithText(AppBar, 'Beranda'), findsOneWidget);
+    expect(find.text('Selamat datang di FTKfo'), findsOneWidget);
 
-    await tester.pageBack();
+    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
 
     await tester.ensureVisible(find.text('Masuk sebagai Ormawa'));

@@ -6,6 +6,8 @@ import 'core/routing/app_routes.dart';
 import 'core/services/supabase_service.dart';
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
+import 'features/agenda/data/agenda_repository.dart';
+import 'features/agenda/presentation/agenda_provider.dart';
 import 'features/auth/data/auth_repository.dart';
 import 'features/auth/presentation/auth_provider.dart';
 import 'features/ormawa/profil/ormawa_profile_provider.dart';
@@ -32,12 +34,14 @@ class FtkfoApp extends StatelessWidget {
     this.useGoogleFonts = true,
     this.authRepository,
     this.ormawaProfileRepository,
+    this.agendaRepository,
   });
 
   final String? configError;
   final bool useGoogleFonts;
   final AuthRepository? authRepository;
   final OrmawaProfileRepository? ormawaProfileRepository;
+  final AgendaRepository? agendaRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -51,6 +55,11 @@ class FtkfoApp extends StatelessWidget {
         ChangeNotifierProvider<OrmawaProfileProvider>(
           create: (_) => OrmawaProfileProvider(
             ormawaProfileRepository ?? SupabaseOrmawaProfileRepository(),
+          ),
+        ),
+        ChangeNotifierProvider<AgendaProvider>(
+          create: (_) => AgendaProvider(
+            agendaRepository ?? SupabaseAgendaRepository(),
           ),
         ),
       ],
