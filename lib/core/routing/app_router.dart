@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../../features/auth/presentation/auth_provider.dart';
+import '../../features/auth/presentation/login_ormawa_screen.dart';
 import '../../features/auth/presentation/welcome_screen.dart';
 import '../theme/app_colors.dart';
 import 'app_routes.dart';
@@ -19,16 +22,22 @@ class AppRouter {
       case AppRoutes.guestHome:
         return MaterialPageRoute<void>(
           settings: settings,
-          builder: (_) => const _EmptyDestinationScreen(
-            title: 'Beranda',
-          ),
+          builder: (_) => const _EmptyDestinationScreen(title: 'Beranda'),
         );
       case AppRoutes.ormawaLogin:
         return MaterialPageRoute<void>(
           settings: settings,
-          builder: (_) => const _EmptyDestinationScreen(
-            title: 'Login Ormawa',
-          ),
+          builder: (_) => const LoginOrmawaScreen(),
+        );
+      case AppRoutes.ormawaRegister:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const _EmptyDestinationScreen(title: 'Daftar Ormawa'),
+        );
+      case AppRoutes.ormawaDashboard:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const _TemporaryDashboardScreen(),
         );
       default:
         return MaterialPageRoute<void>(
@@ -53,6 +62,47 @@ class _EmptyDestinationScreen extends StatelessWidget {
       backgroundColor: AppColors.white,
       appBar: AppBar(title: Text(title)),
       body: const SizedBox.expand(),
+    );
+  }
+}
+
+/// Halaman Dashboard Ormawa sementara untuk memverifikasi sesi login dan keluar akun.
+class _TemporaryDashboardScreen extends StatelessWidget {
+  const _TemporaryDashboardScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    final auth = context.watch<AuthProvider>();
+    return Scaffold(
+      backgroundColor: AppColors.white,
+      appBar: AppBar(
+        title: const Text('Dashboard Ormawa'),
+        actions: [
+          TextButton.icon(
+            onPressed: auth.isLoading
+                ? null
+                : () async {
+                    final ok = await context.read<AuthProvider>().signOut();
+                    if (!context.mounted || !ok) return;
+                    Navigator.pushNamedAndRemoveUntil(
+                      context,
+                      AppRoutes.welcome,
+                      (_) => false,
+                    );
+                  },
+            icon: const Icon(Icons.logout_rounded),
+            label: const Text('Keluar'),
+          ),
+        ],
+      ),
+      body: Center(
+        child: Text(
+          auth.currentUserEmail ?? 'Masuk sebagai Ormawa',
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: AppColors.textMuted,
+              ),
+        ),
+      ),
     );
   }
 }
