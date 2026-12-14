@@ -28,6 +28,27 @@ class _FakeAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<List<OrmawaOption>> fetchAvailableOrmawa() async {
+    if (nextError != null) throw nextError!;
+    return const [
+      OrmawaOption(id: '1', nama: 'HMJ TI'),
+      OrmawaOption(id: '2', nama: 'POKJA'),
+    ];
+  }
+
+  @override
+  Future<void> registerAndClaim({
+    required String ormawaId,
+    required String verificationCode,
+    required String email,
+    required String password,
+  }) async {
+    if (nextError != null) throw nextError!;
+    signedIn = true;
+    this.email = email;
+  }
+
+  @override
   Future<void> signOut() async {
     if (nextError != null) {
       throw nextError!;
@@ -54,6 +75,33 @@ void main() {
       expect(AuthProvider.validatePassword(null), 'Password wajib diisi.');
       expect(AuthProvider.validatePassword(''), 'Password wajib diisi.');
       expect(AuthProvider.validatePassword('rahasia123'), isNull);
+    });
+
+    test('validateRegisterPassword requires minimum 8 characters', () {
+      expect(
+        AuthProvider.validateRegisterPassword('1234567'),
+        'Password minimal 8 karakter.',
+      );
+      expect(AuthProvider.validateRegisterPassword('12345678'), isNull);
+    });
+
+    test('validateConfirmPassword checks match', () {
+      expect(
+        AuthProvider.validateConfirmPassword('12345678', 'abcdefgh'),
+        'Konfirmasi password tidak cocok.',
+      );
+      expect(
+        AuthProvider.validateConfirmPassword('12345678', '12345678'),
+        isNull,
+      );
+    });
+
+    test('validateVerificationCode rejects empty value', () {
+      expect(
+        AuthProvider.validateVerificationCode('  '),
+        'Kode verifikasi wajib diisi.',
+      );
+      expect(AuthProvider.validateVerificationCode('KODE-1'), isNull);
     });
   });
 

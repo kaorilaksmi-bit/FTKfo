@@ -4,6 +4,29 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-14 — T03 — Daftar ormawa dan klaim akun
+- **Siapa / Pelaksana:** Ni Komang Laksmi Kaori (`2415051033`) — Ketua
+- **Task & Status:** `T03` (`selesai`, sudah diuji; branch `feat/T03-daftar`)
+- **Tanggal:** 2026-12-14
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `OrmawaOption`, `fetchAvailableOrmawa()` (hanya mengambil baris `ormawa` dengan `owner_id IS NULL`, tanpa membaca `ormawa_secrets`), dan `registerAndClaim()` (Opsi B: `signUp` -> fallback `signInWithPassword` jika email sudah terdaftar -> RPC `klaim_ormawa`, wajib `signOut()` setiap klaim gagal, pesan error bahasa Indonesia).
+  - `AuthProvider` (`loadAvailableOrmawa`, `registerAndClaim`, validasi password min 8 karakter, konfirmasi password, dan kode verifikasi) serta `DaftarOrmawaScreen` sesuai desain `10 Daftar Ormawa.png` yang terhubung dari tombol **"Daftar"** di `LoginOrmawaScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, masuk ke `Login Ormawa` -> **"Daftar"**, pilih ormawa yang belum terdaftar, masukkan kode verifikasi, email, password, dan konfirmasi password.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T03`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaOption`, `AuthRepository.fetchAvailableOrmawa()`, `AuthRepository.registerAndClaim()` (`lib/features/auth/data/auth_repository.dart`).
+  - `AuthProvider.availableOrmawa`, `AuthProvider.loadAvailableOrmawa()`, `AuthProvider.registerAndClaim()` (`lib/features/auth/presentation/auth_provider.dart`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T03-daftar` ke `main`.
+  - Fitur `Profil Ormawa` (`T04`) dan task fitur lainnya (`T05`–`T17`).
+- **Berikutnya Siapa:**
+  - `T04` (Profil Ormawa) — Ni Komang Laksmi Kaori (`2415051033`).
+  - `T05` (`AgendaRepository` & `AgendaProvider`) — I Gede Pradhana Subawa Deningrat (`2415051030`).
+  - `T13` (Community & Detail Ormawa) dan `T16` (Settings & About Us) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-14 — T02 — Login ormawa, sesi tersimpan, dan keluar akun
 - **Siapa / Pelaksana:** Ni Komang Laksmi Kaori (`2415051033`) — Ketua
 - **Task & Status:** `T02` (`selesai`, sudah diuji; branch `feat/T02-login`)
