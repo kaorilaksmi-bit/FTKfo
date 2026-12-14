@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../features/auth/presentation/auth_provider.dart';
+import '../../features/auth/presentation/daftar_ormawa_screen.dart';
 import '../../features/auth/presentation/login_ormawa_screen.dart';
 import '../../features/auth/presentation/welcome_screen.dart';
 import '../theme/app_colors.dart';
@@ -32,7 +33,7 @@ class AppRouter {
       case AppRoutes.ormawaRegister:
         return MaterialPageRoute<void>(
           settings: settings,
-          builder: (_) => const _EmptyDestinationScreen(title: 'Daftar Ormawa'),
+          builder: (_) => const DaftarOrmawaScreen(),
         );
       case AppRoutes.ormawaDashboard:
         return MaterialPageRoute<void>(

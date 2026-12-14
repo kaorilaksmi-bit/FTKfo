@@ -27,6 +27,27 @@ class _FakeAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<List<OrmawaOption>> fetchAvailableOrmawa() async {
+    if (nextError != null) throw nextError!;
+    return const [
+      OrmawaOption(id: '1', nama: 'HMJ TI'),
+      OrmawaOption(id: '2', nama: 'POKJA'),
+    ];
+  }
+
+  @override
+  Future<void> registerAndClaim({
+    required String ormawaId,
+    required String verificationCode,
+    required String email,
+    required String password,
+  }) async {
+    if (nextError != null) throw nextError!;
+    signedIn = true;
+    this.email = email;
+  }
+
+  @override
   Future<void> signOut() async {
     signedIn = false;
     email = null;
@@ -123,5 +144,42 @@ void main() {
 
     expect(find.widgetWithText(AppBar, 'Dashboard Ormawa'), findsOneWidget);
     expect(find.text('hmjti@undiksha.ac.id'), findsOneWidget);
+  });
+
+  testWidgets('Daftar Ormawa memilih ormawa tersedia dan klaim ke Dashboard', (
+    WidgetTester tester,
+  ) async {
+    final repo = _FakeAuthRepository();
+    await tester.pumpWidget(
+      FtkfoApp(useGoogleFonts: false, authRepository: repo),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Masuk sebagai Ormawa'));
+    await tester.tap(find.text('Masuk sebagai Ormawa'));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Daftar'));
+    await tester.tap(find.text('Daftar'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Daftar Ormawa'), findsOneWidget);
+    expect(find.text('HMJ TI'), findsOneWidget);
+    expect(find.text('POKJA'), findsOneWidget);
+
+    await tester.tap(find.text('HMJ TI'));
+    await tester.enterText(find.byType(TextFormField).at(0), 'KODE-HMJ-TI');
+    await tester.enterText(
+      find.byType(TextFormField).at(1),
+      'hmjti@undiksha.ac.id',
+    );
+    await tester.enterText(find.byType(TextFormField).at(2), 'password123');
+    await tester.enterText(find.byType(TextFormField).at(3), 'password123');
+
+    await tester.ensureVisible(find.text('Daftar'));
+    await tester.tap(find.text('Daftar'));
+    await tester.pumpAndSettle();
+
+    expect(find.widgetWithText(AppBar, 'Dashboard Ormawa'), findsOneWidget);
   });
 }
