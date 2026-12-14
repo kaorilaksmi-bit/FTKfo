@@ -5,6 +5,7 @@ import '../../features/auth/presentation/auth_provider.dart';
 import '../../features/auth/presentation/daftar_ormawa_screen.dart';
 import '../../features/auth/presentation/login_ormawa_screen.dart';
 import '../../features/auth/presentation/welcome_screen.dart';
+import '../../features/ormawa/profil/profil_ormawa_screen.dart';
 import '../theme/app_colors.dart';
 import 'app_routes.dart';
 
@@ -39,6 +40,11 @@ class AppRouter {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => const _TemporaryDashboardScreen(),
+        );
+      case AppRoutes.ormawaProfile:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const ProfilOrmawaScreen(),
         );
       default:
         return MaterialPageRoute<void>(
@@ -79,6 +85,12 @@ class _TemporaryDashboardScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Dashboard Ormawa'),
         actions: [
+          IconButton(
+            tooltip: 'Profil Ormawa',
+            onPressed: () =>
+                Navigator.pushNamed(context, AppRoutes.ormawaProfile),
+            icon: const Icon(Icons.account_circle_outlined),
+          ),
           TextButton.icon(
             onPressed: auth.isLoading
                 ? null

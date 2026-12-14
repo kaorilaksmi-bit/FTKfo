@@ -1,7 +1,42 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ftkfo/features/auth/data/auth_repository.dart';
+import 'package:ftkfo/features/ormawa/profil/ormawa_profile.dart';
+import 'package:ftkfo/features/ormawa/profil/ormawa_profile_repository.dart';
 import 'package:ftkfo/main.dart';
+
+class _FakeProfileRepository implements OrmawaProfileRepository {
+  OrmawaProfile stored = const OrmawaProfile(
+    id: 'ormawa-1',
+    nama: 'HMJ TI',
+    deskripsi: 'Deskripsi awal',
+    kontak: '@hmjti',
+  );
+
+  @override
+  Future<OrmawaProfile> fetchMyProfile() async => stored;
+
+  @override
+  Future<String> uploadLogo({
+    required String ormawaId,
+    required Uint8List bytes,
+    required String extension,
+  }) async =>
+      'https://contoh.supabase.co/logo/$ormawaId/logo.$extension';
+
+  @override
+  Future<OrmawaProfile> updateProfile({
+    required String ormawaId,
+    required String deskripsi,
+    required String kontak,
+    String? logoUrl,
+  }) async {
+    stored = stored.copyWith(deskripsi: deskripsi, kontak: kontak);
+    return stored;
+  }
+}
 
 class _FakeAuthRepository implements AuthRepository {
   _FakeAuthRepository({this.signedIn = false, this.email});
@@ -181,5 +216,42 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.widgetWithText(AppBar, 'Dashboard Ormawa'), findsOneWidget);
+  });
+
+  testWidgets('Profil Ormawa tampil dari Dashboard, simpan, dan keluar akun', (
+    WidgetTester tester,
+  ) async {
+    final authRepo = _FakeAuthRepository(
+      signedIn: true,
+      email: 'hmjti@undiksha.ac.id',
+    );
+    final profileRepo = _FakeProfileRepository();
+
+    await tester.pumpWidget(
+      FtkfoApp(
+        useGoogleFonts: false,
+        authRepository: authRepo,
+        ormawaProfileRepository: profileRepo,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Profil Ormawa'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Profil Ormawa'), findsOneWidget);
+    expect(find.text('Nama ormawa tidak dapat diubah'), findsOneWidget);
+    expect(find.text('HMJ TI'), findsOneWidget);
+    expect(find.text('hmjti@undiksha.ac.id'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Simpan Perubahan'));
+    await tester.tap(find.text('Simpan Perubahan'));
+    await tester.pumpAndSettle();
+    expect(find.text('Profil ormawa berhasil disimpan.'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Keluar dari akun'));
+    await tester.tap(find.text('Keluar dari akun'));
+    await tester.pumpAndSettle();
+    expect(find.text('Mulai Jelajahi'), findsOneWidget);
   });
 }

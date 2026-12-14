@@ -7,4 +7,5 @@ class AppRoutes {
   static const String ormawaLogin = '/ormawa/login';
   static const String ormawaRegister = '/ormawa/daftar';
   static const String ormawaDashboard = '/ormawa/dashboard';
+  static const String ormawaProfile = '/ormawa/profil';
 }

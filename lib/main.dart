@@ -8,6 +8,8 @@ import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/data/auth_repository.dart';
 import 'features/auth/presentation/auth_provider.dart';
+import 'features/ormawa/profil/ormawa_profile_provider.dart';
+import 'features/ormawa/profil/ormawa_profile_repository.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,16 +31,29 @@ class FtkfoApp extends StatelessWidget {
     this.configError,
     this.useGoogleFonts = true,
     this.authRepository,
+    this.ormawaProfileRepository,
   });
 
   final String? configError;
   final bool useGoogleFonts;
   final AuthRepository? authRepository;
+  final OrmawaProfileRepository? ormawaProfileRepository;
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider<AuthProvider>(
-      create: (_) => AuthProvider(authRepository ?? SupabaseAuthRepository()),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider<AuthProvider>(
+          create: (_) => AuthProvider(
+            authRepository ?? SupabaseAuthRepository(),
+          ),
+        ),
+        ChangeNotifierProvider<OrmawaProfileProvider>(
+          create: (_) => OrmawaProfileProvider(
+            ormawaProfileRepository ?? SupabaseOrmawaProfileRepository(),
+          ),
+        ),
+      ],
       child: Builder(
         builder: (context) {
           final isSignedIn = context.read<AuthProvider>().isSignedIn;

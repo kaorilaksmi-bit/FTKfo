@@ -4,6 +4,29 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-14 — T04 — Profil Ormawa (deskripsi, logo, kontak)
+- **Siapa / Pelaksana:** Ni Komang Laksmi Kaori (`2415051033`) — Ketua
+- **Task & Status:** `T04` (`selesai`, sudah diuji; branch `feat/T04-profil`)
+- **Tanggal:** 2026-12-14
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `image_picker` dan `flutter_image_compress` di `pubspec.yaml` (atas persetujuan pengguna).
+  - `OrmawaProfile`, `OrmawaProfileRepository` (`fetchMyProfile`, `uploadLogo` ke bucket `logo` folder `<ormawa_id>/` ≤ 1 MB, `updateProfile` dengan `.select()` yang melempar `"Akses ditolak"` jika kosong), dan `OrmawaProfileProvider` (validasi deskripsi ≤ 300 karakter, kontak ≤ 100 karakter).
+  - `ProfilOrmawaScreen` (logo bulat + bottom sheet Kamera/Galeri, nama & email read-only, deskripsi, kontak jsonb `{"kontak": "..."}`, simpan, keluar akun) terhubung dari ikon profil di Dashboard sementara dan `MultiProvider` di `main.dart`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login sebagai ormawa, ketuk ikon profil di Dashboard sementara, ubah logo/deskripsi/kontak lalu tekan **"Simpan Perubahan"**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T04`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaProfile`, `OrmawaProfileRepository`, `SupabaseOrmawaProfileRepository`, `OrmawaProfileFailure` (`lib/features/ormawa/profil/`).
+  - `OrmawaProfileProvider` (`lib/features/ormawa/profil/ormawa_profile_provider.dart`) dan `AppRoutes.ormawaProfile` (`lib/core/routing/app_routes.dart`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T04-profil` ke `main`.
+  - Task `T05`–`T17` (agenda, dashboard penuh, community, saved, location, rilis).
+- **Berikutnya Siapa:**
+  - `T05` (`AgendaRepository` & `AgendaProvider`) — I Gede Pradhana Subawa Deningrat (`2415051030`).
+  - `T13` (Community & Detail Ormawa) dan `T16` (Settings & About Us) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-14 — T03 — Daftar ormawa dan klaim akun
 - **Siapa / Pelaksana:** Ni Komang Laksmi Kaori (`2415051033`) — Ketua
 - **Task & Status:** `T03` (`selesai`, sudah diuji; branch `feat/T03-daftar`)
