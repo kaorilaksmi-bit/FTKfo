@@ -4,6 +4,33 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-14 — T05 — AgendaRepository (Supabase + SQLite & poster lokal) & AgendaProvider
+- **Siapa / Pelaksana:** I Gede Pradhana Subawa Deningrat (`2415051030`)
+- **Task & Status:** `T05` (`selesai`, sudah diuji; branch `feat/T05-agenda-repository`)
+- **Tanggal:** 2026-12-14
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan package `sqflite`, `path`, `path_provider`, dan `connectivity_plus` di `pubspec.yaml` (atas persetujuan pengguna).
+  - Model `Agenda` (`lib/features/agenda/data/agenda.dart`) dengan konversi waktu WITA (`UTC+8`) serta pengecekan `isSelesaiAt` dan `isExpiredAt` (> 30 hari).
+  - `AgendaRepository` / `SupabaseAgendaRepository` (`lib/features/agenda/data/agenda_repository.dart`): baca publik tabel `agenda` Supabase saat online, sinkron ke tabel SQLite `cached_agenda`, unduh & simpan poster lokal via `path_provider`, fallback baca `cached_agenda` saat offline, dan pembersihan otomatis agenda `Selesai` > 30 hari beserta file poster lokalnya.
+  - `AgendaProvider` (`lib/features/agenda/presentation/agenda_provider.dart`) dengan status `loading`, `data` (terurut waktu mulai terdekat), `kosong`, dan `gagal` (beserta `retry()`).
+  - Unit test di `test/features/agenda/agenda_repository_test.dart` dan `test/features/agenda/agenda_provider_test.dart`.
+  - Cara menjalankan: `flutter test test/features/agenda/` atau integrasikan `AgendaProvider(SupabaseAgendaRepository()).loadAgendas()` di layar pada `T06`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T05`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `Agenda` (`lib/features/agenda/data/agenda.dart`).
+  - `AgendaRepository`, `SupabaseAgendaRepository`, `AgendaFetchResult`, `AgendaFailure` (`lib/features/agenda/data/agenda_repository.dart`).
+  - `AgendaProvider`, `AgendaStatus` (`lib/features/agenda/presentation/agenda_provider.dart`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T05-agenda-repository` ke `main`.
+  - Layar UI `Beranda`, `Activity List`, `Detail Agenda`, `Cari dan Filter Agenda` (`T06`–`T08`) serta task `T09`–`T17`.
+- **Berikutnya Siapa:**
+  - `T06`–`T08` (Beranda, Activity List, Detail, Cari & Filter Agenda) — I Gede Pradhana Subawa Deningrat (`2415051030`).
+  - `T09` (Dashboard Ormawa) — Tina Ellina Wati (`2415051043`).
+  - `T13` (Community & Detail Ormawa) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-14 — T04 — Profil Ormawa (deskripsi, logo, kontak)
 - **Siapa / Pelaksana:** Ni Komang Laksmi Kaori (`2415051033`) — Ketua
 - **Task & Status:** `T04` (`selesai`, sudah diuji; branch `feat/T04-profil`)
