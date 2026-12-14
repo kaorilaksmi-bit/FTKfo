@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../data/agenda.dart';
+import 'agenda_wita_helper.dart';
 
 /// Header biru melengkung di bagian atas layar tamu agenda.
 class AgendaCurvedHeader extends StatelessWidget {
@@ -226,6 +228,104 @@ class AgendaStarPlaceholderButton extends StatelessWidget {
       icon: Icon(
         Icons.star_border_rounded,
         color: AppColors.border,
+      ),
+    );
+  }
+}
+
+/// Kartu daftar agenda vertikal yang dipakai ulang pada Activity List dan Cari Agenda.
+class AgendaListCard extends StatelessWidget {
+  const AgendaListCard({
+    super.key,
+    required this.agenda,
+    required this.isSelesai,
+    required this.onTap,
+    this.showDate = false,
+  });
+
+  final Agenda agenda;
+  final bool isSelesai;
+  final VoidCallback onTap;
+  final bool showDate;
+
+  @override
+  Widget build(BuildContext context) {
+    final timeLabel = showDate
+        ? '${AgendaWitaHelper.formatDateShort(agenda.mulai)} • '
+            '${AgendaWitaHelper.formatTimeRange(agenda)}'
+        : AgendaWitaHelper.formatTimeRange(agenda);
+
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AgendaPosterImage(
+                posterLocalPath: agenda.posterLocalPath,
+                posterUrl: agenda.posterUrl,
+                width: 68,
+                height: 68,
+                borderRadius: 12,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            timeLabel,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelSmall
+                                ?.copyWith(
+                                  color: AppColors.ftkBlue,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                          ),
+                        ),
+                        if (isSelesai) const AgendaSelesaiBadge(),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      agenda.judul,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                            color: AppColors.textPrimary,
+                            fontWeight: FontWeight.w700,
+                          ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${agenda.ormawaNama ?? 'Ormawa FTK'} • ${agenda.lokasi}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: AppColors.textMuted,
+                          ),
+                    ),
+                  ],
+                ),
+              ),
+              const AgendaStarPlaceholderButton(),
+            ],
+          ),
+        ),
       ),
     );
   }
