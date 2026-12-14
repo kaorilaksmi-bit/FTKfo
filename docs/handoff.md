@@ -4,6 +4,32 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-15 — T08 — Cari dan Filter Agenda (Anggota 2 T05–T08 Selesai)
+- **Siapa / Pelaksana:** I Gede Pradhana Subawa Deningrat (`2415051030`)
+- **Task & Status:** `T08` (`selesai`, sudah diuji; branch `feat/T08-cari-filter-agenda`) — **Seluruh task Anggota 2 (`T05`–`T08`) sudah selesai.**
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Pemakaian ulang kartu agenda `AgendaListCard` di `lib/features/agenda/presentation/agenda_shared_widgets.dart` (dipakai bersama oleh `ActivityListScreen` dan `CariAgendaScreen`).
+  - Logika filter murni `AgendaFilter` (`lib/features/agenda/presentation/agenda_filter.dart`): logika **DAN** untuk kata kunci judul (case-insensitive), ormawa (`availableOrmawaOptions` dari data agenda + 5 ormawa FTK), dan tanggal WITA (`Semua`, `Minggu Ini` Senin–Minggu WITA, `Bulan Ini`, `Pilih Tanggal`), mengecualikan agenda `Selesai`, serta mengurutkan hasil dari waktu mulai terdekat.
+  - `CariAgendaScreen` (`lib/features/agenda/presentation/cari_agenda_screen.dart`): header biru melengkung + search bar putih menumpuk di tepi bawah, dua kartu filter buka/tutup (`Ormawa` & `Tanggal`) dengan ringkasan pilihan saat tertutup, chip biru bercentang, tombol `"Pilih Tanggal"` dengan `showDatePicker`, ilustrasi keadaan kosong + tombol `"Reset Filter"`, banner offline, dan state error + `Coba Lagi`.
+  - Terhubung dari ketukan search bar `"Cari agenda atau ormawa"` di `BerandaScreen` (`beranda_screen.dart`), dan ketukan kartu hasil menuju `DetailAgendaScreen`.
+  - Unit & widget test di `test/features/agenda/agenda_filter_test.dart` dan `test/features/agenda/cari_agenda_screen_test.dart`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, tekan **"Mulai Jelajahi"** -> ketuk search bar **"Cari agenda atau ormawa"** di **Beranda**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T08`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `AgendaFilter` dan `AgendaDateFilterType` (`lib/features/agenda/presentation/agenda_filter.dart`).
+  - `CariAgendaScreen` (`lib/features/agenda/presentation/cari_agenda_screen.dart`) dan `AgendaListCard` (`lib/features/agenda/presentation/agenda_shared_widgets.dart`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T08-cari-filter-agenda` ke `main`.
+  - Placeholder bintang `Tertarik` nonaktif pada `AgendaListCard` (`agenda_shared_widgets.dart`) untuk `T14`, serta placeholder tab `Komunitas` (`T13`) & `Tersimpan` (`T14`).
+  - Task `T09`–`T17` (modul ormawa, peta lokasi, community, saved/notifikasi, settings/about, rilis APK).
+- **Berikutnya Siapa:**
+  - `T09`–`T12` (Dashboard Ormawa, Form Agenda, Poster, Pilih Lokasi) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-15 — T07 — Detail Agenda (poster offline, WITA, preview peta OSM, dan Buka peta)
 - **Siapa / Pelaksana:** I Gede Pradhana Subawa Deningrat (`2415051030`)
 - **Task & Status:** `T07` (`selesai`, sudah diuji; branch `feat/T07-detail-agenda`)

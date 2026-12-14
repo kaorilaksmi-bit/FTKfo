@@ -203,108 +203,23 @@ class _ActivityListScreenState extends State<ActivityListScreen> {
             ...agendasForDay.map(
               (agenda) => Padding(
                 padding: const EdgeInsets.only(bottom: 10),
-                child: _ActivityAgendaCard(
+                child: AgendaListCard(
                   agenda: agenda,
                   isSelesai: agenda.isSelesaiAt(now),
-                  nowProvider: widget.nowProvider,
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => DetailAgendaScreen(
+                          agendaId: agenda.id,
+                          nowProvider: widget.nowProvider,
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ),
             ),
         ],
-      ),
-    );
-  }
-}
-
-class _ActivityAgendaCard extends StatelessWidget {
-  const _ActivityAgendaCard({
-    required this.agenda,
-    required this.isSelesai,
-    this.nowProvider,
-  });
-
-  final Agenda agenda;
-  final bool isSelesai;
-  final DateTime Function()? nowProvider;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: () {
-          Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => DetailAgendaScreen(
-                agendaId: agenda.id,
-                nowProvider: nowProvider,
-              ),
-            ),
-          );
-        },
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AgendaPosterImage(
-                posterLocalPath: agenda.posterLocalPath,
-                posterUrl: agenda.posterUrl,
-                width: 68,
-                height: 68,
-                borderRadius: 12,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            AgendaWitaHelper.formatTimeRange(agenda),
-                            style:
-                                Theme.of(context).textTheme.labelSmall?.copyWith(
-                                      color: AppColors.ftkBlue,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                          ),
-                        ),
-                        if (isSelesai) const AgendaSelesaiBadge(),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      agenda.judul,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                            color: AppColors.textPrimary,
-                            fontWeight: FontWeight.w700,
-                          ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      '${agenda.ormawaNama ?? 'Ormawa FTK'} • ${agenda.lokasi}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: AppColors.textMuted,
-                          ),
-                    ),
-                  ],
-                ),
-              ),
-              const AgendaStarPlaceholderButton(),
-            ],
-          ),
-        ),
       ),
     );
   }

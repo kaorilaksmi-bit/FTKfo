@@ -6,6 +6,7 @@ import '../data/agenda.dart';
 import 'agenda_provider.dart';
 import 'agenda_shared_widgets.dart';
 import 'agenda_wita_helper.dart';
+import 'cari_agenda_screen.dart';
 import 'detail_agenda_screen.dart';
 
 /// Layar Beranda mahasiswa (tamu) yang menampilkan agenda aktif terdekat dan 5 ormawa FTK.
@@ -173,13 +174,19 @@ class BerandaScreen extends StatelessWidget {
                 ),
           ),
           const SizedBox(height: 16),
-          Material(
+            Material(
             color: AppColors.white,
             borderRadius: BorderRadius.circular(14),
             child: InkWell(
               borderRadius: BorderRadius.circular(14),
               onTap: () {
-                // TODO(T08): Navigasi ke layar Cari dan Filter Agenda.
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => CariAgendaScreen(
+                      nowProvider: nowProvider,
+                    ),
+                  ),
+                );
               },
               child: Padding(
                 padding: const EdgeInsets.symmetric(
