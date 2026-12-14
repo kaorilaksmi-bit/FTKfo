@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import 'core/routing/app_router.dart';
 import 'core/routing/app_routes.dart';
 import 'core/services/supabase_service.dart';
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
+import 'features/auth/data/auth_repository.dart';
+import 'features/auth/presentation/auth_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -25,47 +28,58 @@ class FtkfoApp extends StatelessWidget {
     super.key,
     this.configError,
     this.useGoogleFonts = true,
+    this.authRepository,
   });
 
   final String? configError;
   final bool useGoogleFonts;
+  final AuthRepository? authRepository;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'FTKfo',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(useGoogleFonts: useGoogleFonts),
-      initialRoute: AppRoutes.welcome,
-      onGenerateRoute: AppRouter.onGenerateRoute,
-      builder: (context, child) {
-        if (configError == null || child == null) {
-          return child ?? const SizedBox.shrink();
-        }
-        return Stack(
-          children: [
-            child,
-            Positioned(
-              left: 16,
-              right: 16,
-              top: MediaQuery.paddingOf(context).top + 8,
-              child: Material(
-                color: AppColors.darkBlue,
-                borderRadius: BorderRadius.circular(12),
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Text(
-                    configError!,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.white,
+    return ChangeNotifierProvider<AuthProvider>(
+      create: (_) => AuthProvider(authRepository ?? SupabaseAuthRepository()),
+      child: Builder(
+        builder: (context) {
+          final isSignedIn = context.read<AuthProvider>().isSignedIn;
+          return MaterialApp(
+            title: 'FTKfo',
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.light(useGoogleFonts: useGoogleFonts),
+            initialRoute:
+                isSignedIn ? AppRoutes.ormawaDashboard : AppRoutes.welcome,
+            onGenerateRoute: AppRouter.onGenerateRoute,
+            builder: (context, child) {
+              if (configError == null || child == null) {
+                return child ?? const SizedBox.shrink();
+              }
+              return Stack(
+                children: [
+                  child,
+                  Positioned(
+                    left: 16,
+                    right: 16,
+                    top: MediaQuery.paddingOf(context).top + 8,
+                    child: Material(
+                      color: AppColors.darkBlue,
+                      borderRadius: BorderRadius.circular(12),
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Text(
+                          configError!,
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                color: AppColors.white,
+                              ),
                         ),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-            ),
-          ],
-        );
-      },
+                ],
+              );
+            },
+          );
+        },
+      ),
     );
   }
 }

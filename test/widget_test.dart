@@ -1,12 +1,48 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ftkfo/features/auth/data/auth_repository.dart';
 import 'package:ftkfo/main.dart';
+
+class _FakeAuthRepository implements AuthRepository {
+  _FakeAuthRepository({this.signedIn = false, this.email});
+
+  bool signedIn;
+  String? email;
+  AuthFailure? nextError;
+
+  @override
+  bool get isSignedIn => signedIn;
+
+  @override
+  String? get currentUserEmail => email;
+
+  @override
+  Future<void> signIn({
+    required String email,
+    required String password,
+  }) async {
+    if (nextError != null) throw nextError!;
+    signedIn = true;
+    this.email = email;
+  }
+
+  @override
+  Future<void> signOut() async {
+    signedIn = false;
+    email = null;
+  }
+}
 
 void main() {
   testWidgets('Welcome screen tampil dan tombol routing berfungsi', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const FtkfoApp(useGoogleFonts: false));
+    await tester.pumpWidget(
+      FtkfoApp(
+        useGoogleFonts: false,
+        authRepository: _FakeAuthRepository(),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('FTKfo'), findsOneWidget);
@@ -14,8 +50,6 @@ void main() {
       find.text('Semua agenda ormawa FTK, satu aplikasi.'),
       findsOneWidget,
     );
-    expect(find.text('Mulai Jelajahi'), findsOneWidget);
-    expect(find.text('Masuk sebagai Ormawa'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Mulai Jelajahi'));
     await tester.tap(find.text('Mulai Jelajahi'));
@@ -24,11 +58,70 @@ void main() {
 
     await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(find.text('Mulai Jelajahi'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Masuk sebagai Ormawa'));
     await tester.tap(find.text('Masuk sebagai Ormawa'));
     await tester.pumpAndSettle();
-    expect(find.widgetWithText(AppBar, 'Login Ormawa'), findsOneWidget);
+    expect(find.text('Email ormawa'), findsOneWidget);
+  });
+
+  testWidgets('Login Ormawa validasi, error, sukses ke Dashboard, dan keluar', (
+    WidgetTester tester,
+  ) async {
+    final repo = _FakeAuthRepository();
+    await tester.pumpWidget(
+      FtkfoApp(useGoogleFonts: false, authRepository: repo),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Masuk sebagai Ormawa'));
+    await tester.tap(find.text('Masuk sebagai Ormawa'));
+    await tester.pumpAndSettle();
+
+    // Submit kosong memicu validasi.
+    await tester.ensureVisible(find.text('Masuk'));
+    await tester.tap(find.text('Masuk'));
+    await tester.pumpAndSettle();
+    expect(find.text('Email wajib diisi.'), findsOneWidget);
+    expect(find.text('Password wajib diisi.'), findsOneWidget);
+
+    // Kredensial salah menampilkan pesan error bahasa Indonesia.
+    repo.nextError = const AuthFailure('Email atau password salah.');
+    await tester.enterText(
+      find.byType(TextFormField).at(0),
+      'hmjti@undiksha.ac.id',
+    );
+    await tester.enterText(find.byType(TextFormField).at(1), 'salah123');
+    await tester.ensureVisible(find.text('Masuk'));
+    await tester.tap(find.text('Masuk'));
+    await tester.pumpAndSettle();
+    expect(find.text('Email atau password salah.'), findsOneWidget);
+
+    // Login berhasil mengarah ke Dashboard sementara dan Keluar kembali ke Welcome.
+    repo.nextError = null;
+    await tester.ensureVisible(find.text('Masuk'));
+    await tester.tap(find.text('Masuk'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, 'Dashboard Ormawa'), findsOneWidget);
+
+    await tester.tap(find.text('Keluar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Mulai Jelajahi'), findsOneWidget);
+  });
+
+  testWidgets('Sesi tersimpan langsung membuka Dashboard Ormawa', (
+    WidgetTester tester,
+  ) async {
+    final repo = _FakeAuthRepository(
+      signedIn: true,
+      email: 'hmjti@undiksha.ac.id',
+    );
+    await tester.pumpWidget(
+      FtkfoApp(useGoogleFonts: false, authRepository: repo),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.widgetWithText(AppBar, 'Dashboard Ormawa'), findsOneWidget);
+    expect(find.text('hmjti@undiksha.ac.id'), findsOneWidget);
   });
 }
