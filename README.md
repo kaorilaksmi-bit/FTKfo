@@ -1,20 +1,17 @@
-# FTKfo
+# ftkfo
 
-Aplikasi mobile agenda 5 ormawa FTK Undiksha (BEM FTK, HMJ TI, HMJ TEK-IN, Study Club, POKJA).
+A new Flutter project.
 
-## Cara menjalankan
+## Getting Started
 
-1. Pasang dependency Flutter:
-   ```bash
-   flutter pub get
-   ```
-2. Jalankan aplikasi dengan memberikan nilai `SUPABASE_URL` dan `SUPABASE_ANON_KEY` lewat `--dart-define` (ganti dengan nilai proyek Supabase Anda):
-   ```bash
-   flutter run \
-     --dart-define=SUPABASE_URL=https://contoh-proyek.supabase.co \
-     --dart-define=SUPABASE_ANON_KEY=contoh_anon_key_publik_palsu
-   ```
-   Atau simpan di file `.env` lokal (tidak masuk Git) lalu jalankan:
-   ```bash
-   flutter run --dart-define-from-file=.env
-   ```
+This project is a starting point for a Flutter application.
+
+A few resources to get you started if this is your first Flutter project:
+
+- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
+- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
+- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+
+For help getting started with Flutter development, view the
+[online documentation](https://docs.flutter.dev/), which offers tutorials,
+samples, guidance on mobile development, and a full API reference.
