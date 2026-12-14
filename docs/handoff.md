@@ -4,6 +4,33 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-15 — T06 — Beranda, Activity List, dan Shell 4 Tab Tamu
+- **Siapa / Pelaksana:** I Gede Pradhana Subawa Deningrat (`2415051030`)
+- **Task & Status:** `T06` (`selesai`, sudah diuji; branch `feat/T06-beranda-activity-list`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan package `table_calendar` di `pubspec.yaml` (atas persetujuan pengguna).
+  - `AgendaWitaHelper` (`lib/features/agenda/presentation/agenda_wita_helper.dart`) dan komponen bersama (`agenda_shared_widgets.dart`: header biru melengkung, banner offline, state error + `Coba Lagi`, gambar poster lokal/URL, badge `Selesai`, ikon bintang placeholder nonaktif).
+  - `BerandaScreen` (`beranda_screen.dart`): header `"Selamat datang di FTKfo"`, search bar `"Cari agenda atau ormawa"`, `"Agenda terdekat"` horizontal hanya untuk agenda aktif terurut terdekat, 5 ikon `"Ormawa FTK"` statis, dan kartu info `"Tekan Tertarik, dapat pengingat"`.
+  - `ActivityListScreen` (`activity_list_screen.dart`): kalender bulanan WITA (`TableCalendar`) bertitik penanda agenda, daftar agenda tanggal terpilih (termasuk tanggal lampau dan badge `Selesai`), serta pesan kosong aman.
+  - `AgendaGuestShellScreen` (`agenda_guest_shell_screen.dart`) terhubung dari `WelcomeScreen` -> **"Mulai Jelajahi"** (`AppRoutes.guestHome` di `app_router.dart`) dan `AgendaProvider` di `MultiProvider` `lib/main.dart`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, tekan **"Mulai Jelajahi"** di `Welcome`, lalu jelajahi tab **Beranda** dan **Agenda** (`Activity List`).
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T06`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `AgendaGuestShellScreen` (`lib/features/agenda/presentation/agenda_guest_shell_screen.dart`).
+  - `BerandaScreen`, `ActivityListScreen`, `AgendaWitaHelper`, dan widget di `agenda_shared_widgets.dart` (`lib/features/agenda/presentation/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T06-beranda-activity-list` ke `main`.
+  - Placeholder/TODO navigasi: tap kartu agenda ke `Detail Agenda` (`T07`), tap search bar ke `Cari dan Filter Agenda` (`T08`), tap ormawa / `"Semua"` dan tab `Komunitas` (`T13`), serta tombol bintang `Tertarik` dan tab `Tersimpan` (`T14`).
+  - Task `T07`–`T17`.
+- **Berikutnya Siapa:**
+  - `T07` & `T08` (Detail Agenda, Cari & Filter Agenda) — I Gede Pradhana Subawa Deningrat (`2415051030`).
+  - `T09` (Dashboard Ormawa) — Tina Ellina Wati (`2415051043`).
+  - `T13` (Community & Detail Ormawa) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-14 — T05 — AgendaRepository (Supabase + SQLite & poster lokal) & AgendaProvider
 - **Siapa / Pelaksana:** I Gede Pradhana Subawa Deningrat (`2415051030`)
 - **Task & Status:** `T05` (`selesai`, sudah diuji; branch `feat/T05-agenda-repository`)

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../features/agenda/presentation/agenda_guest_shell_screen.dart';
 import '../../features/auth/presentation/auth_provider.dart';
 import '../../features/auth/presentation/daftar_ormawa_screen.dart';
 import '../../features/auth/presentation/login_ormawa_screen.dart';
@@ -24,7 +25,7 @@ class AppRouter {
       case AppRoutes.guestHome:
         return MaterialPageRoute<void>(
           settings: settings,
-          builder: (_) => const _EmptyDestinationScreen(title: 'Beranda'),
+          builder: (_) => const AgendaGuestShellScreen(),
         );
       case AppRoutes.ormawaLogin:
         return MaterialPageRoute<void>(
