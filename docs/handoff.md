@@ -4,6 +4,31 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-15 — T07 — Detail Agenda (poster offline, WITA, preview peta OSM, dan Buka peta)
+- **Siapa / Pelaksana:** I Gede Pradhana Subawa Deningrat (`2415051030`)
+- **Task & Status:** `T07` (`selesai`, sudah diuji; branch `feat/T07-detail-agenda`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan package `flutter_map`, `latlong2`, dan `url_launcher` di `pubspec.yaml`, serta `<intent>` skema `geo` dan `https` pada `<queries>` di `android/app/src/main/AndroidManifest.xml` (atas persetujuan pengguna, tanpa `<uses-permission>` baru).
+  - `DetailAgendaScreen` (`lib/features/agenda/presentation/detail_agenda_screen.dart`): membaca data agenda berdasarkan `agendaId` dari `AgendaProvider`, menampilkan poster cache lokal T05, chip ormawa, badge `Selesai`, tanggal lengkap & jam WITA (`formatDateFull`, `formatTimeRangeDot` di `agenda_wita_helper.dart`), deskripsi scrollable, serta bar bawah placeholder (`0 orang tertarik` + tombol `Tertarik` nonaktif).
+  - Peta lokasi (`US03-AC1`, `US03-AC2`): preview `FlutterMap` hanya-baca (`userAgentPackageName: 'com.ftkfo.app'`) + marker + tombol `Buka peta` (`ExternalMapOpener`: URI `geo:` dengan fallback web OpenStreetMap dan `SnackBar` jika gagal) saat `lat` & `lng` tersedia; kotak `"Peta butuh internet"` saat offline; tersembunyi seluruhnya jika `lat` atau `lng` kosong.
+  - Navigasi ketukan kartu agenda dari `BerandaScreen` dan `ActivityListScreen` ke `DetailAgendaScreen` (mempertahankan tanggal terpilih saat kembali).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, buka **Beranda** atau **Activity List**, lalu ketuk salah satu kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T07`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `DetailAgendaScreen` dan `ExternalMapOpener` (`lib/features/agenda/presentation/detail_agenda_screen.dart`).
+  - `AgendaWitaHelper.formatDateFull()` dan `AgendaWitaHelper.formatTimeRangeDot()` (`lib/features/agenda/presentation/agenda_wita_helper.dart`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T07-detail-agenda` ke `main`.
+  - Placeholder tombol `Tertarik` dan teks `"0 orang tertarik"` di `DetailAgendaScreen` (`lib/features/agenda/presentation/detail_agenda_screen.dart`), `AgendaStarPlaceholderButton` (`agenda_shared_widgets.dart`), dan tab `Tersimpan` (`agenda_guest_shell_screen.dart`) untuk `T14`.
+  - `T08` (`Cari dan Filter Agenda`) serta `T09`–`T17`.
+- **Berikutnya Siapa:**
+  - `T08` (Cari dan Filter Agenda) — I Gede Pradhana Subawa Deningrat (`2415051030`).
+  - `T14` (Tombol `Tertarik` & `Agenda Saya`) — Gabriel Pranata Sembiring (`2415051086`): **sekarang sudah bisa dimulai** karena `T07` selesai; sambungkan tombol `Tertarik` dan jumlah tertarik di `_buildBottomPlaceholderBar` pada `lib/features/agenda/presentation/detail_agenda_screen.dart`, `AgendaStarPlaceholderButton` pada `lib/features/agenda/presentation/agenda_shared_widgets.dart`, serta tab `Tersimpan` pada `lib/features/agenda/presentation/agenda_guest_shell_screen.dart`.
+
+---
+
 ## 2026-12-15 — T06 — Beranda, Activity List, dan Shell 4 Tab Tamu
 - **Siapa / Pelaksana:** I Gede Pradhana Subawa Deningrat (`2415051030`)
 - **Task & Status:** `T06` (`selesai`, sudah diuji; branch `feat/T06-beranda-activity-list`)

@@ -7,6 +7,7 @@ import '../data/agenda.dart';
 import 'agenda_provider.dart';
 import 'agenda_shared_widgets.dart';
 import 'agenda_wita_helper.dart';
+import 'detail_agenda_screen.dart';
 
 /// Layar Activity List berisi kalender bulanan WITA dan daftar agenda per tanggal terpilih.
 class ActivityListScreen extends StatefulWidget {
@@ -205,6 +206,7 @@ class _ActivityListScreenState extends State<ActivityListScreen> {
                 child: _ActivityAgendaCard(
                   agenda: agenda,
                   isSelesai: agenda.isSelesaiAt(now),
+                  nowProvider: widget.nowProvider,
                 ),
               ),
             ),
@@ -218,10 +220,12 @@ class _ActivityAgendaCard extends StatelessWidget {
   const _ActivityAgendaCard({
     required this.agenda,
     required this.isSelesai,
+    this.nowProvider,
   });
 
   final Agenda agenda;
   final bool isSelesai;
+  final DateTime Function()? nowProvider;
 
   @override
   Widget build(BuildContext context) {
@@ -234,7 +238,14 @@ class _ActivityAgendaCard extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
         onTap: () {
-          // TODO(T07): Navigasi ke Detail Agenda.
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => DetailAgendaScreen(
+                agendaId: agenda.id,
+                nowProvider: nowProvider,
+              ),
+            ),
+          );
         },
         child: Padding(
           padding: const EdgeInsets.all(12),

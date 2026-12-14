@@ -29,6 +29,21 @@ class AgendaWitaHelper {
     'Des',
   ];
 
+  static const List<String> _monthFullNames = <String>[
+    'Januari',
+    'Februari',
+    'Maret',
+    'April',
+    'Mei',
+    'Juni',
+    'Juli',
+    'Agustus',
+    'September',
+    'Oktober',
+    'November',
+    'Desember',
+  ];
+
   /// Mengembalikan tanggal kalender WITA (`year, month, day`) dari [dateTime].
   static DateTime toWitaDay(DateTime dateTime) {
     final wita = dateTime.toUtc().add(Agenda.witaOffset);
@@ -72,11 +87,19 @@ class AgendaWitaHelper {
         witaStart.day == calendarDay.day;
   }
 
-  /// Format tanggal WITA ringkas, mis. `Sen, 14 Des 2026`.
+  /// Format tanggal WITA ringkas, mis. `Selasa, 15 Des 2026`.
   static String formatDateShort(DateTime dateTime) {
     final wita = dateTime.toUtc().add(Agenda.witaOffset);
     final day = _dayNames[wita.weekday - 1];
     final month = _monthShortNames[wita.month - 1];
+    return '$day, ${wita.day} $month ${wita.year}';
+  }
+
+  /// Format tanggal WITA lengkap, mis. `Sabtu, 19 Desember 2026`.
+  static String formatDateFull(DateTime dateTime) {
+    final wita = dateTime.toUtc().add(Agenda.witaOffset);
+    final day = _dayNames[wita.weekday - 1];
+    final month = _monthFullNames[wita.month - 1];
     return '$day, ${wita.day} $month ${wita.year}';
   }
 
@@ -86,6 +109,14 @@ class AgendaWitaHelper {
     final end = agenda.selesaiWita;
     return '${_twoDigits(start.hour)}:${_twoDigits(start.minute)} - '
         '${_twoDigits(end.hour)}:${_twoDigits(end.minute)} WITA';
+  }
+
+  /// Format rentang jam WITA dengan pemisah titik, mis. `09.00 – 12.00 WITA`.
+  static String formatTimeRangeDot(Agenda agenda) {
+    final start = agenda.mulaiWita;
+    final end = agenda.selesaiWita;
+    return '${_twoDigits(start.hour)}.${_twoDigits(start.minute)} – '
+        '${_twoDigits(end.hour)}.${_twoDigits(end.minute)} WITA';
   }
 
   static String _twoDigits(int value) => value.toString().padLeft(2, '0');

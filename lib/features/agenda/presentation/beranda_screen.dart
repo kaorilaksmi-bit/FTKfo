@@ -6,6 +6,7 @@ import '../data/agenda.dart';
 import 'agenda_provider.dart';
 import 'agenda_shared_widgets.dart';
 import 'agenda_wita_helper.dart';
+import 'detail_agenda_screen.dart';
 
 /// Layar Beranda mahasiswa (tamu) yang menampilkan agenda aktif terdekat dan 5 ormawa FTK.
 class BerandaScreen extends StatelessWidget {
@@ -85,6 +86,7 @@ class BerandaScreen extends StatelessWidget {
                 separatorBuilder: (_, _) => const SizedBox(width: 12),
                 itemBuilder: (context, index) => _NearestAgendaCard(
                   agenda: activeList[index],
+                  nowProvider: nowProvider,
                 ),
               ),
             ),
@@ -318,9 +320,13 @@ class BerandaScreen extends StatelessWidget {
 }
 
 class _NearestAgendaCard extends StatelessWidget {
-  const _NearestAgendaCard({required this.agenda});
+  const _NearestAgendaCard({
+    required this.agenda,
+    this.nowProvider,
+  });
 
   final Agenda agenda;
+  final DateTime Function()? nowProvider;
 
   @override
   Widget build(BuildContext context) {
@@ -334,7 +340,14 @@ class _NearestAgendaCard extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
         onTap: () {
-          // TODO(T07): Navigasi ke Detail Agenda.
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => DetailAgendaScreen(
+                agendaId: agenda.id,
+                nowProvider: nowProvider,
+              ),
+            ),
+          );
         },
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
