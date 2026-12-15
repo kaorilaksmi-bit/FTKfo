@@ -4,6 +4,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -22,6 +44,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -48,6 +92,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -66,6 +132,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -94,6 +182,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -112,6 +222,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -138,6 +270,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -156,6 +310,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -186,6 +362,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -204,6 +402,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -230,6 +450,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -248,6 +490,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -275,6 +539,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -293,6 +579,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -319,6 +627,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -337,6 +667,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -366,6 +718,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -384,6 +758,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -410,6 +806,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -428,6 +846,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -455,6 +895,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -473,6 +935,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -499,6 +983,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -517,6 +1023,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -548,6 +1076,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -566,6 +1116,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -592,6 +1164,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -610,6 +1204,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -637,6 +1253,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -655,6 +1293,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -681,6 +1341,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -699,6 +1381,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -730,6 +1434,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -748,6 +1474,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -774,6 +1522,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -792,6 +1562,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -819,6 +1611,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -837,6 +1651,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -863,6 +1699,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -881,6 +1739,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -908,6 +1788,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -926,6 +1828,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -952,6 +1876,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -970,6 +1916,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -997,6 +1965,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -1015,6 +2005,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -1041,6 +2053,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -1059,6 +2093,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -1086,6 +2142,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -1104,6 +2182,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -1130,6 +2230,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -1148,6 +2270,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -1175,6 +2319,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -1193,6 +2359,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -1219,6 +2407,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -1237,6 +2447,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -1266,6 +2498,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -1284,6 +2538,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -1310,6 +2586,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -1328,6 +2626,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -1355,6 +2675,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -1373,6 +2715,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -1399,6 +2763,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -1417,6 +2803,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -1447,6 +2855,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -1465,6 +2895,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -1491,6 +2943,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -1509,6 +2983,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -1536,6 +3032,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
@@ -1554,6 +3072,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T12`–`T17`.
 - **Berikutnya Siapa:**
   - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `geolocator` (GPS) + izin `ACCESS_FINE_LOCATION` & `ACCESS_COARSE_LOCATION` di `AndroidManifest.xml`, serta `sqflite_common_ffi` di `lib/main.dart` untuk dukungan SQLite desktop.
+  - `LocationPickerResult` & `PilihLokasiScreen` (`lib/features/location/`): peta `flutter_map` (`userAgentPackageName: 'com.ftkfo.app'`), tap peta untuk marker, tombol `"Gunakan lokasi saya"`, banner offline, `"Hapus Lokasi"`, dan `"Simpan Lokasi"`.
+  - Integrasi koordinat `lat`/`lng` ke `FormAgendaScreen`, `OrmawaAgendaFormProvider`, dan `OrmawaAgendaFormRepository` (`lib/features/ormawa/form/`).
+  - Perbaikan `OrmawaDashboardRepository` (`get_tertarik_counts()` tanpa parameter, kolom `total`) dan `SqliteAgendaDraftStore` (penanganan fallback desktop).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> `Tambah Agenda` -> ketuk ikon pin peta di sebelah `Lokasi`.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T12`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `PilihLokasiScreen` & `LocationPickerResult` (`lib/features/location/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T12-pilih-lokasi-peta` ke `main`.
+  - Task `T13`–`T17`.
+- **Berikutnya Siapa:**
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---

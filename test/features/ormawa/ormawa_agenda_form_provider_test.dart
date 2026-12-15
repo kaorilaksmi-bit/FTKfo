@@ -55,6 +55,8 @@ class _FakeFormRepository implements OrmawaAgendaFormRepository {
     required DateTime mulaiUtc,
     required DateTime selesaiUtc,
     required String lokasi,
+    double? lat,
+    double? lng,
     String? posterUrl,
   }) async {
     if (error != null) throw error!;
@@ -80,6 +82,8 @@ class _FakeFormRepository implements OrmawaAgendaFormRepository {
     required DateTime mulaiUtc,
     required DateTime selesaiUtc,
     required String lokasi,
+    double? lat,
+    double? lng,
     String? posterUrl,
   }) async {
     if (error != null) throw error!;
