@@ -4,6 +4,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -22,6 +44,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T11`–`T17`.
 - **Berikutnya Siapa:**
   - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -50,6 +94,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -68,6 +134,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T11`–`T17`.
 - **Berikutnya Siapa:**
   - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -98,6 +186,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -116,6 +226,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T11`–`T17`.
 - **Berikutnya Siapa:**
   - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -143,6 +275,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -161,6 +315,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T11`–`T17`.
 - **Berikutnya Siapa:**
   - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -190,6 +366,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -208,6 +406,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T11`–`T17`.
 - **Berikutnya Siapa:**
   - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -235,6 +455,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -253,6 +495,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T11`–`T17`.
 - **Berikutnya Siapa:**
   - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -284,6 +548,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -302,6 +588,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T11`–`T17`.
 - **Berikutnya Siapa:**
   - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -329,6 +637,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -347,6 +677,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T11`–`T17`.
 - **Berikutnya Siapa:**
   - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -378,6 +730,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -396,6 +770,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T11`–`T17`.
 - **Berikutnya Siapa:**
   - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -423,6 +819,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -441,6 +859,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T11`–`T17`.
 - **Berikutnya Siapa:**
   - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -468,6 +908,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -486,6 +948,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T11`–`T17`.
 - **Berikutnya Siapa:**
   - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -513,6 +997,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -531,6 +1037,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T11`–`T17`.
 - **Berikutnya Siapa:**
   - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -558,6 +1086,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -576,6 +1126,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T11`–`T17`.
 - **Berikutnya Siapa:**
   - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -603,6 +1175,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -621,6 +1215,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T11`–`T17`.
 - **Berikutnya Siapa:**
   - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -650,6 +1266,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -668,6 +1306,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T11`–`T17`.
 - **Berikutnya Siapa:**
   - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -695,6 +1355,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -713,6 +1395,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T11`–`T17`.
 - **Berikutnya Siapa:**
   - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -743,6 +1447,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -761,6 +1487,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T11`–`T17`.
 - **Berikutnya Siapa:**
   - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -784,6 +1532,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T10`–`T17`.
 - **Berikutnya Siapa:**
   - `T10`–`T12` (Form Agenda, Poster, Pilih Lokasi) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-16 — T11 — Poster Agenda & Hapus Agenda
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T11` (`selesai`, sudah diuji; branch `feat/T11-poster-hapus-agenda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`): bottom sheet Kamera/Galeri (`image_picker`), kompresi bertahap `flutter_image_compress` ≤ 1 MB, pratinjau poster, upload ke bucket `poster/<ormawa_id>/`, dan hapus poster lama saat diganti.
+  - `OrmawaDashboardRepository.deleteAgenda` & `OrmawaDashboardProvider.deleteAgenda` (`lib/features/ormawa/dashboard/`): hapus baris `agenda` dulu dengan `.select()` (`"Akses ditolak"` bila kosong/RLS), lalu hapus file poster di Storage.
+  - Dialog konfirmasi hapus agenda pada kartu di `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> buka `Tambah Agenda`/edit untuk unggah poster, atau tekan ikon hapus pada kartu agenda.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T11`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaFormRepository.uploadPoster`, `OrmawaAgendaFormRepository.deletePosterByUrl`, `OrmawaDashboardRepository.deleteAgenda`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T11-poster-hapus-agenda` ke `main`.
+  - Task `T12`–`T17`.
+- **Berikutnya Siapa:**
+  - `T12` (Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---

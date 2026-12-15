@@ -13,7 +13,7 @@ import 'ormawa_agenda_item.dart';
 import 'ormawa_dashboard_provider.dart';
 import 'ormawa_dashboard_repository.dart';
 
-/// Layar Dashboard Ormawa (`T09`) sesuai desain `11 Dashboard Ormawa.png`.
+/// Layar Dashboard Ormawa (`T09`, `T10`, `T11`) sesuai desain `11 Dashboard Ormawa.png`.
 class OrmawaDashboardScreen extends StatelessWidget {
   const OrmawaDashboardScreen({
     super.key,
@@ -36,6 +36,47 @@ class OrmawaDashboardScreen extends StatelessWidget {
 
 class _OrmawaDashboardView extends StatelessWidget {
   const _OrmawaDashboardView();
+
+  Future<void> _confirmAndDelete(
+    BuildContext context,
+    OrmawaAgendaItem item,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Hapus Agenda'),
+        content: Text('Yakin ingin menghapus "${item.agenda.judul}"?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Batal'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.red.shade600,
+              foregroundColor: AppColors.white,
+            ),
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+
+    final provider = context.read<OrmawaDashboardProvider>();
+    final ok = await provider.deleteAgenda(item);
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          ok
+              ? 'Agenda berhasil dihapus.'
+              : (provider.errorMessage ?? 'Gagal menghapus agenda.'),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -252,6 +293,7 @@ class _OrmawaDashboardView extends StatelessWidget {
                     context.read<OrmawaDashboardProvider>().loadDashboard();
                   }
                 },
+                onDeleteTap: () => _confirmAndDelete(context, item),
               );
             },
           ),
@@ -399,7 +441,9 @@ class _DashboardHeaderWithStats extends StatelessWidget {
     if (name == null || name.trim().isEmpty) return 'OR';
     final parts = name.trim().split(RegExp(r'\s+'));
     if (parts.length == 1) {
-      return parts.first.substring(0, parts.first.length.clamp(0, 2)).toUpperCase();
+      return parts.first
+          .substring(0, parts.first.length.clamp(0, 2))
+          .toUpperCase();
     }
     return (parts.first[0] + parts.last[0]).toUpperCase();
   }
@@ -460,11 +504,13 @@ class _OrmawaAgendaCard extends StatelessWidget {
     required this.item,
     required this.isSelesai,
     required this.onTap,
+    required this.onDeleteTap,
   });
 
   final OrmawaAgendaItem item;
   final bool isSelesai;
   final VoidCallback onTap;
+  final VoidCallback onDeleteTap;
 
   static const _months = [
     'JAN',
@@ -671,15 +717,15 @@ class _OrmawaAgendaCard extends StatelessWidget {
                   _CardActionButton(
                     icon: Icons.edit_outlined,
                     color: AppColors.ftkBlue,
-                    tooltip: 'Edit (T10)',
+                    tooltip: 'Edit',
                     onTap: onTap,
                   ),
                   const SizedBox(height: 8),
                   _CardActionButton(
                     icon: Icons.delete_outline_rounded,
                     color: AppColors.textMuted,
-                    tooltip: 'Hapus (T11)',
-                    onTap: onTap,
+                    tooltip: 'Hapus',
+                    onTap: onDeleteTap,
                   ),
                 ],
               ),
