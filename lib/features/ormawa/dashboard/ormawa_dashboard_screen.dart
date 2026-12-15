@@ -6,12 +6,9 @@ import '../../../core/theme/app_colors.dart';
 import '../../agenda/presentation/agenda_shared_widgets.dart';
 import '../../agenda/presentation/agenda_wita_helper.dart';
 import '../../auth/presentation/auth_provider.dart';
-<<<<<<< HEAD
 import '../form/agenda_draft.dart';
 import '../form/agenda_draft_store.dart';
 import '../form/form_agenda_screen.dart';
-=======
->>>>>>> origin/main
 import 'ormawa_agenda_item.dart';
 import 'ormawa_dashboard_provider.dart';
 import 'ormawa_dashboard_repository.dart';
@@ -30,10 +27,7 @@ class OrmawaDashboardScreen extends StatelessWidget {
     return ChangeNotifierProvider<OrmawaDashboardProvider>(
       create: (_) => OrmawaDashboardProvider(
         repository ?? SupabaseOrmawaDashboardRepository(),
-<<<<<<< HEAD
         draftStore: SqliteAgendaDraftStore(),
-=======
->>>>>>> origin/main
       )..loadDashboard(),
       child: const _OrmawaDashboardView(),
     );
@@ -92,7 +86,6 @@ class _OrmawaDashboardView extends StatelessWidget {
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton.icon(
-<<<<<<< HEAD
                   onPressed: () async {
                     final changed = await Navigator.push<bool>(
                       context,
@@ -107,14 +100,6 @@ class _OrmawaDashboardView extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.ftkBlue,
                     foregroundColor: AppColors.white,
-=======
-                  onPressed: null,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.ftkBlue,
-                    disabledBackgroundColor:
-                        AppColors.ftkBlue.withValues(alpha: 0.45),
-                    disabledForegroundColor: AppColors.white,
->>>>>>> origin/main
                     shape: const StadiumBorder(),
                   ),
                   icon: const Icon(Icons.add_rounded),
@@ -152,7 +137,6 @@ class _OrmawaDashboardView extends StatelessWidget {
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
             children: [
-<<<<<<< HEAD
               if (dashboard.draft != null) ...[
                 _LanjutkanDraftCard(
                   draft: dashboard.draft!,
@@ -172,8 +156,6 @@ class _OrmawaDashboardView extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
               ],
-=======
->>>>>>> origin/main
               Text(
                 'Agenda saya',
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -218,7 +200,6 @@ class _OrmawaDashboardView extends StatelessWidget {
                 SizedBox(height: index == 0 ? 12 : 12),
             itemBuilder: (context, index) {
               if (index == 0) {
-<<<<<<< HEAD
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -251,14 +232,6 @@ class _OrmawaDashboardView extends StatelessWidget {
                           ),
                     ),
                   ],
-=======
-                return Text(
-                  'Agenda saya',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w700,
-                      ),
->>>>>>> origin/main
                 );
               }
               final item = dashboard.agendas[index - 1];
@@ -266,7 +239,6 @@ class _OrmawaDashboardView extends StatelessWidget {
               return _OrmawaAgendaCard(
                 item: item,
                 isSelesai: isSelesai,
-<<<<<<< HEAD
                 onTap: () async {
                   final changed = await Navigator.push<bool>(
                     context,
@@ -279,14 +251,6 @@ class _OrmawaDashboardView extends StatelessWidget {
                   if (changed == true && context.mounted) {
                     context.read<OrmawaDashboardProvider>().loadDashboard();
                   }
-=======
-                onTap: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Form Agenda akan tersedia di T10.'),
-                    ),
-                  );
->>>>>>> origin/main
                 },
               );
             },
@@ -727,7 +691,6 @@ class _OrmawaAgendaCard extends StatelessWidget {
   }
 }
 
-<<<<<<< HEAD
 class _LanjutkanDraftCard extends StatelessWidget {
   const _LanjutkanDraftCard({
     required this.draft,
@@ -799,8 +762,6 @@ class _LanjutkanDraftCard extends StatelessWidget {
   }
 }
 
-=======
->>>>>>> origin/main
 class _CardActionButton extends StatelessWidget {
   const _CardActionButton({
     required this.icon,
