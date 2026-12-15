@@ -4,6 +4,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-15 — T09 — Dashboard Ormawa
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `OrmawaAgendaItem`, `OrmawaDashboardRepository` / `SupabaseOrmawaDashboardRepository`, dan `OrmawaDashboardProvider` (`lib/features/ormawa/dashboard/`) untuk mengambil data ormawa (`owner_id = auth.uid()`), daftar agenda terurut waktu mulai terdekat, dan jumlah `Tertarik` via RPC `get_tertarik_counts`.
+  - `OrmawaDashboardScreen` (`lib/features/ormawa/dashboard/ormawa_dashboard_screen.dart`) sesuai desain `docs/input/11 Dashboard Ormawa.png`: header biru melengkung dengan avatar logo/inisial (ketuk ke `Profil Ormawa`), tombol `Keluar`, 3 kartu statistik (`Agenda aktif`, `Tertarik`, `Selesai`), daftar `"Agenda saya"` (kartu aktif & selesai), `RefreshIndicator`, state loading/kosong/error, serta tombol `"Tambah Agenda"` (placeholder `T10`).
+  - Terhubung ke `AppRoutes.ormawaDashboard` di `lib/core/routing/app_router.dart`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login sebagai ormawa -> langsung masuk ke **Dashboard Ormawa**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T09`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaItem`, `OrmawaDashboardRepository`, `OrmawaDashboardProvider`, `OrmawaDashboardScreen` (`lib/features/ormawa/dashboard/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T09-dashboard-ormawa` ke `main`.
+  - Task `T10`–`T17`.
+- **Berikutnya Siapa:**
+  - `T10`–`T12` (Form Agenda, Poster, Pilih Lokasi) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-15 — T08 — Cari dan Filter Agenda (Anggota 2 T05–T08 Selesai)
 - **Siapa / Pelaksana:** I Gede Pradhana Subawa Deningrat (`2415051030`)
 - **Task & Status:** `T08` (`selesai`, sudah diuji; branch `feat/T08-cari-filter-agenda`) — **Seluruh task Anggota 2 (`T05`–`T08`) sudah selesai.**
@@ -30,6 +52,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-15 — T09 — Dashboard Ormawa
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `OrmawaAgendaItem`, `OrmawaDashboardRepository` / `SupabaseOrmawaDashboardRepository`, dan `OrmawaDashboardProvider` (`lib/features/ormawa/dashboard/`) untuk mengambil data ormawa (`owner_id = auth.uid()`), daftar agenda terurut waktu mulai terdekat, dan jumlah `Tertarik` via RPC `get_tertarik_counts`.
+  - `OrmawaDashboardScreen` (`lib/features/ormawa/dashboard/ormawa_dashboard_screen.dart`) sesuai desain `docs/input/11 Dashboard Ormawa.png`: header biru melengkung dengan avatar logo/inisial (ketuk ke `Profil Ormawa`), tombol `Keluar`, 3 kartu statistik (`Agenda aktif`, `Tertarik`, `Selesai`), daftar `"Agenda saya"` (kartu aktif & selesai), `RefreshIndicator`, state loading/kosong/error, serta tombol `"Tambah Agenda"` (placeholder `T10`).
+  - Terhubung ke `AppRoutes.ormawaDashboard` di `lib/core/routing/app_router.dart`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login sebagai ormawa -> langsung masuk ke **Dashboard Ormawa**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T09`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaItem`, `OrmawaDashboardRepository`, `OrmawaDashboardProvider`, `OrmawaDashboardScreen` (`lib/features/ormawa/dashboard/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T09-dashboard-ormawa` ke `main`.
+  - Task `T10`–`T17`.
+- **Berikutnya Siapa:**
+  - `T10`–`T12` (Form Agenda, Poster, Pilih Lokasi) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-15 — T07 — Detail Agenda (poster offline, WITA, preview peta OSM, dan Buka peta)
 - **Siapa / Pelaksana:** I Gede Pradhana Subawa Deningrat (`2415051030`)
 - **Task & Status:** `T07` (`selesai`, sudah diuji; branch `feat/T07-detail-agenda`)
@@ -52,6 +96,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 - **Berikutnya Siapa:**
   - `T08` (Cari dan Filter Agenda) — I Gede Pradhana Subawa Deningrat (`2415051030`).
   - `T14` (Tombol `Tertarik` & `Agenda Saya`) — Gabriel Pranata Sembiring (`2415051086`): **sekarang sudah bisa dimulai** karena `T07` selesai; sambungkan tombol `Tertarik` dan jumlah tertarik di `_buildBottomPlaceholderBar` pada `lib/features/agenda/presentation/detail_agenda_screen.dart`, `AgendaStarPlaceholderButton` pada `lib/features/agenda/presentation/agenda_shared_widgets.dart`, serta tab `Tersimpan` pada `lib/features/agenda/presentation/agenda_guest_shell_screen.dart`.
+
+---
+
+## 2026-12-15 — T09 — Dashboard Ormawa
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `OrmawaAgendaItem`, `OrmawaDashboardRepository` / `SupabaseOrmawaDashboardRepository`, dan `OrmawaDashboardProvider` (`lib/features/ormawa/dashboard/`) untuk mengambil data ormawa (`owner_id = auth.uid()`), daftar agenda terurut waktu mulai terdekat, dan jumlah `Tertarik` via RPC `get_tertarik_counts`.
+  - `OrmawaDashboardScreen` (`lib/features/ormawa/dashboard/ormawa_dashboard_screen.dart`) sesuai desain `docs/input/11 Dashboard Ormawa.png`: header biru melengkung dengan avatar logo/inisial (ketuk ke `Profil Ormawa`), tombol `Keluar`, 3 kartu statistik (`Agenda aktif`, `Tertarik`, `Selesai`), daftar `"Agenda saya"` (kartu aktif & selesai), `RefreshIndicator`, state loading/kosong/error, serta tombol `"Tambah Agenda"` (placeholder `T10`).
+  - Terhubung ke `AppRoutes.ormawaDashboard` di `lib/core/routing/app_router.dart`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login sebagai ormawa -> langsung masuk ke **Dashboard Ormawa**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T09`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaItem`, `OrmawaDashboardRepository`, `OrmawaDashboardProvider`, `OrmawaDashboardScreen` (`lib/features/ormawa/dashboard/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T09-dashboard-ormawa` ke `main`.
+  - Task `T10`–`T17`.
+- **Berikutnya Siapa:**
+  - `T10`–`T12` (Form Agenda, Poster, Pilih Lokasi) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
 
@@ -82,6 +148,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-15 — T09 — Dashboard Ormawa
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `OrmawaAgendaItem`, `OrmawaDashboardRepository` / `SupabaseOrmawaDashboardRepository`, dan `OrmawaDashboardProvider` (`lib/features/ormawa/dashboard/`) untuk mengambil data ormawa (`owner_id = auth.uid()`), daftar agenda terurut waktu mulai terdekat, dan jumlah `Tertarik` via RPC `get_tertarik_counts`.
+  - `OrmawaDashboardScreen` (`lib/features/ormawa/dashboard/ormawa_dashboard_screen.dart`) sesuai desain `docs/input/11 Dashboard Ormawa.png`: header biru melengkung dengan avatar logo/inisial (ketuk ke `Profil Ormawa`), tombol `Keluar`, 3 kartu statistik (`Agenda aktif`, `Tertarik`, `Selesai`), daftar `"Agenda saya"` (kartu aktif & selesai), `RefreshIndicator`, state loading/kosong/error, serta tombol `"Tambah Agenda"` (placeholder `T10`).
+  - Terhubung ke `AppRoutes.ormawaDashboard` di `lib/core/routing/app_router.dart`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login sebagai ormawa -> langsung masuk ke **Dashboard Ormawa**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T09`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaItem`, `OrmawaDashboardRepository`, `OrmawaDashboardProvider`, `OrmawaDashboardScreen` (`lib/features/ormawa/dashboard/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T09-dashboard-ormawa` ke `main`.
+  - Task `T10`–`T17`.
+- **Berikutnya Siapa:**
+  - `T10`–`T12` (Form Agenda, Poster, Pilih Lokasi) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-14 — T05 — AgendaRepository (Supabase + SQLite & poster lokal) & AgendaProvider
 - **Siapa / Pelaksana:** I Gede Pradhana Subawa Deningrat (`2415051030`)
 - **Task & Status:** `T05` (`selesai`, sudah diuji; branch `feat/T05-agenda-repository`)
@@ -109,6 +197,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-15 — T09 — Dashboard Ormawa
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `OrmawaAgendaItem`, `OrmawaDashboardRepository` / `SupabaseOrmawaDashboardRepository`, dan `OrmawaDashboardProvider` (`lib/features/ormawa/dashboard/`) untuk mengambil data ormawa (`owner_id = auth.uid()`), daftar agenda terurut waktu mulai terdekat, dan jumlah `Tertarik` via RPC `get_tertarik_counts`.
+  - `OrmawaDashboardScreen` (`lib/features/ormawa/dashboard/ormawa_dashboard_screen.dart`) sesuai desain `docs/input/11 Dashboard Ormawa.png`: header biru melengkung dengan avatar logo/inisial (ketuk ke `Profil Ormawa`), tombol `Keluar`, 3 kartu statistik (`Agenda aktif`, `Tertarik`, `Selesai`), daftar `"Agenda saya"` (kartu aktif & selesai), `RefreshIndicator`, state loading/kosong/error, serta tombol `"Tambah Agenda"` (placeholder `T10`).
+  - Terhubung ke `AppRoutes.ormawaDashboard` di `lib/core/routing/app_router.dart`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login sebagai ormawa -> langsung masuk ke **Dashboard Ormawa**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T09`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaItem`, `OrmawaDashboardRepository`, `OrmawaDashboardProvider`, `OrmawaDashboardScreen` (`lib/features/ormawa/dashboard/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T09-dashboard-ormawa` ke `main`.
+  - Task `T10`–`T17`.
+- **Berikutnya Siapa:**
+  - `T10`–`T12` (Form Agenda, Poster, Pilih Lokasi) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-14 — T04 — Profil Ormawa (deskripsi, logo, kontak)
 - **Siapa / Pelaksana:** Ni Komang Laksmi Kaori (`2415051033`) — Ketua
 - **Task & Status:** `T04` (`selesai`, sudah diuji; branch `feat/T04-profil`)
@@ -132,6 +242,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-15 — T09 — Dashboard Ormawa
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `OrmawaAgendaItem`, `OrmawaDashboardRepository` / `SupabaseOrmawaDashboardRepository`, dan `OrmawaDashboardProvider` (`lib/features/ormawa/dashboard/`) untuk mengambil data ormawa (`owner_id = auth.uid()`), daftar agenda terurut waktu mulai terdekat, dan jumlah `Tertarik` via RPC `get_tertarik_counts`.
+  - `OrmawaDashboardScreen` (`lib/features/ormawa/dashboard/ormawa_dashboard_screen.dart`) sesuai desain `docs/input/11 Dashboard Ormawa.png`: header biru melengkung dengan avatar logo/inisial (ketuk ke `Profil Ormawa`), tombol `Keluar`, 3 kartu statistik (`Agenda aktif`, `Tertarik`, `Selesai`), daftar `"Agenda saya"` (kartu aktif & selesai), `RefreshIndicator`, state loading/kosong/error, serta tombol `"Tambah Agenda"` (placeholder `T10`).
+  - Terhubung ke `AppRoutes.ormawaDashboard` di `lib/core/routing/app_router.dart`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login sebagai ormawa -> langsung masuk ke **Dashboard Ormawa**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T09`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaItem`, `OrmawaDashboardRepository`, `OrmawaDashboardProvider`, `OrmawaDashboardScreen` (`lib/features/ormawa/dashboard/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T09-dashboard-ormawa` ke `main`.
+  - Task `T10`–`T17`.
+- **Berikutnya Siapa:**
+  - `T10`–`T12` (Form Agenda, Poster, Pilih Lokasi) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-14 — T03 — Daftar ormawa dan klaim akun
 - **Siapa / Pelaksana:** Ni Komang Laksmi Kaori (`2415051033`) — Ketua
 - **Task & Status:** `T03` (`selesai`, sudah diuji; branch `feat/T03-daftar`)
@@ -152,6 +284,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - `T04` (Profil Ormawa) — Ni Komang Laksmi Kaori (`2415051033`).
   - `T05` (`AgendaRepository` & `AgendaProvider`) — I Gede Pradhana Subawa Deningrat (`2415051030`).
   - `T13` (Community & Detail Ormawa) dan `T16` (Settings & About Us) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-15 — T09 — Dashboard Ormawa
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `OrmawaAgendaItem`, `OrmawaDashboardRepository` / `SupabaseOrmawaDashboardRepository`, dan `OrmawaDashboardProvider` (`lib/features/ormawa/dashboard/`) untuk mengambil data ormawa (`owner_id = auth.uid()`), daftar agenda terurut waktu mulai terdekat, dan jumlah `Tertarik` via RPC `get_tertarik_counts`.
+  - `OrmawaDashboardScreen` (`lib/features/ormawa/dashboard/ormawa_dashboard_screen.dart`) sesuai desain `docs/input/11 Dashboard Ormawa.png`: header biru melengkung dengan avatar logo/inisial (ketuk ke `Profil Ormawa`), tombol `Keluar`, 3 kartu statistik (`Agenda aktif`, `Tertarik`, `Selesai`), daftar `"Agenda saya"` (kartu aktif & selesai), `RefreshIndicator`, state loading/kosong/error, serta tombol `"Tambah Agenda"` (placeholder `T10`).
+  - Terhubung ke `AppRoutes.ormawaDashboard` di `lib/core/routing/app_router.dart`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login sebagai ormawa -> langsung masuk ke **Dashboard Ormawa**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T09`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaItem`, `OrmawaDashboardRepository`, `OrmawaDashboardProvider`, `OrmawaDashboardScreen` (`lib/features/ormawa/dashboard/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T09-dashboard-ormawa` ke `main`.
+  - Task `T10`–`T17`.
+- **Berikutnya Siapa:**
+  - `T10`–`T12` (Form Agenda, Poster, Pilih Lokasi) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
 
@@ -180,6 +334,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-15 — T09 — Dashboard Ormawa
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `OrmawaAgendaItem`, `OrmawaDashboardRepository` / `SupabaseOrmawaDashboardRepository`, dan `OrmawaDashboardProvider` (`lib/features/ormawa/dashboard/`) untuk mengambil data ormawa (`owner_id = auth.uid()`), daftar agenda terurut waktu mulai terdekat, dan jumlah `Tertarik` via RPC `get_tertarik_counts`.
+  - `OrmawaDashboardScreen` (`lib/features/ormawa/dashboard/ormawa_dashboard_screen.dart`) sesuai desain `docs/input/11 Dashboard Ormawa.png`: header biru melengkung dengan avatar logo/inisial (ketuk ke `Profil Ormawa`), tombol `Keluar`, 3 kartu statistik (`Agenda aktif`, `Tertarik`, `Selesai`), daftar `"Agenda saya"` (kartu aktif & selesai), `RefreshIndicator`, state loading/kosong/error, serta tombol `"Tambah Agenda"` (placeholder `T10`).
+  - Terhubung ke `AppRoutes.ormawaDashboard` di `lib/core/routing/app_router.dart`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login sebagai ormawa -> langsung masuk ke **Dashboard Ormawa**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T09`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaItem`, `OrmawaDashboardRepository`, `OrmawaDashboardProvider`, `OrmawaDashboardScreen` (`lib/features/ormawa/dashboard/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T09-dashboard-ormawa` ke `main`.
+  - Task `T10`–`T17`.
+- **Berikutnya Siapa:**
+  - `T10`–`T12` (Form Agenda, Poster, Pilih Lokasi) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
 ## 2026-12-14 — T01 — Kerangka app, tema, routing, koneksi Supabase, dan layar Welcome
 - **Siapa / Pelaksana:** Ni Komang Laksmi Kaori (`2415051033`) — Ketua
 - **Task & Status:** `T01` (`selesai`, diuji di HP oleh pelaksana; branch `feat/T01-kerangka`)
@@ -203,6 +379,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - `T02` (Login Ormawa) — Ni Komang Laksmi Kaori (`2415051033`).
   - `T05` (`AgendaRepository` & `AgendaProvider`) — I Gede Pradhana Subawa Deningrat (`2415051030`).
   - `T13` (Community & Detail Ormawa) dan `T16` (Settings & About Us) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-15 — T09 — Dashboard Ormawa
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `OrmawaAgendaItem`, `OrmawaDashboardRepository` / `SupabaseOrmawaDashboardRepository`, dan `OrmawaDashboardProvider` (`lib/features/ormawa/dashboard/`) untuk mengambil data ormawa (`owner_id = auth.uid()`), daftar agenda terurut waktu mulai terdekat, dan jumlah `Tertarik` via RPC `get_tertarik_counts`.
+  - `OrmawaDashboardScreen` (`lib/features/ormawa/dashboard/ormawa_dashboard_screen.dart`) sesuai desain `docs/input/11 Dashboard Ormawa.png`: header biru melengkung dengan avatar logo/inisial (ketuk ke `Profil Ormawa`), tombol `Keluar`, 3 kartu statistik (`Agenda aktif`, `Tertarik`, `Selesai`), daftar `"Agenda saya"` (kartu aktif & selesai), `RefreshIndicator`, state loading/kosong/error, serta tombol `"Tambah Agenda"` (placeholder `T10`).
+  - Terhubung ke `AppRoutes.ormawaDashboard` di `lib/core/routing/app_router.dart`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login sebagai ormawa -> langsung masuk ke **Dashboard Ormawa**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T09`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAgendaItem`, `OrmawaDashboardRepository`, `OrmawaDashboardProvider`, `OrmawaDashboardScreen` (`lib/features/ormawa/dashboard/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T09-dashboard-ormawa` ke `main`.
+  - Task `T10`–`T17`.
+- **Berikutnya Siapa:**
+  - `T10`–`T12` (Form Agenda, Poster, Pilih Lokasi) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
 

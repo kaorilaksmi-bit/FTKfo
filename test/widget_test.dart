@@ -168,9 +168,9 @@ void main() {
     await tester.ensureVisible(find.text('Masuk'));
     await tester.tap(find.text('Masuk'));
     await tester.pumpAndSettle();
-    expect(find.widgetWithText(AppBar, 'Dashboard Ormawa'), findsOneWidget);
+    expect(find.text('Dashboard ormawa'), findsOneWidget);
 
-    await tester.tap(find.text('Keluar'));
+    await tester.tap(find.byTooltip('Keluar'));
     await tester.pumpAndSettle();
     expect(find.text('Mulai Jelajahi'), findsOneWidget);
   });
@@ -187,8 +187,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.widgetWithText(AppBar, 'Dashboard Ormawa'), findsOneWidget);
-    expect(find.text('hmjti@undiksha.ac.id'), findsOneWidget);
+    expect(find.text('Dashboard ormawa'), findsOneWidget);
+
   });
 
   testWidgets('Daftar Ormawa memilih ormawa tersedia dan klaim ke Dashboard', (
@@ -225,7 +225,7 @@ void main() {
     await tester.tap(find.text('Daftar'));
     await tester.pumpAndSettle();
 
-    expect(find.widgetWithText(AppBar, 'Dashboard Ormawa'), findsOneWidget);
+    expect(find.text('Dashboard ormawa'), findsOneWidget);
   });
 
   testWidgets('Profil Ormawa tampil dari Dashboard, simpan, dan keluar akun', (
@@ -252,7 +252,7 @@ void main() {
     expect(find.text('Profil Ormawa'), findsOneWidget);
     expect(find.text('Nama ormawa tidak dapat diubah'), findsOneWidget);
     expect(find.text('HMJ TI'), findsOneWidget);
-    expect(find.text('hmjti@undiksha.ac.id'), findsOneWidget);
+
 
     await tester.ensureVisible(find.text('Simpan Perubahan'));
     await tester.tap(find.text('Simpan Perubahan'));

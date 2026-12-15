@@ -6,6 +6,7 @@ import '../../features/auth/presentation/auth_provider.dart';
 import '../../features/auth/presentation/daftar_ormawa_screen.dart';
 import '../../features/auth/presentation/login_ormawa_screen.dart';
 import '../../features/auth/presentation/welcome_screen.dart';
+import '../../features/ormawa/dashboard/ormawa_dashboard_screen.dart';
 import '../../features/ormawa/profil/profil_ormawa_screen.dart';
 import '../theme/app_colors.dart';
 import 'app_routes.dart';
@@ -40,7 +41,7 @@ class AppRouter {
       case AppRoutes.ormawaDashboard:
         return MaterialPageRoute<void>(
           settings: settings,
-          builder: (_) => const _TemporaryDashboardScreen(),
+          builder: (_) => const OrmawaDashboardScreen(),
         );
       case AppRoutes.ormawaProfile:
         return MaterialPageRoute<void>(
