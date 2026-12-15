@@ -4,6 +4,30 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `AgendaDraft` & `SqliteAgendaDraftStore` (`lib/features/ormawa/form/`): penyimpanan 1 draft lokal SQLite (`ftkfo_ormawa_draft.db`, tabel `agenda_draft`).
+  - `OrmawaAgendaFormRepository` / `SupabaseOrmawaAgendaFormRepository` (`createAgenda` & `updateAgenda` dengan `.select()` dan `"Akses ditolak"` bila kosong) serta `OrmawaAgendaFormProvider` (validasi isian wajib & `selesai >= mulai`, konversi WITA ke UTC, `saveDraft`, dan `submit` yang menghapus draft saat sukses).
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`) sesuai desain `docs/input/12 Form Agenda.png`, serta kartu `"Lanjutkan draft"` dan navigasi dari `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, masuk sebagai ormawa -> tekan **"Tambah Agenda"** atau ketuk kartu agenda / **"Lanjutkan draft"**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T10`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `AgendaDraft`, `AgendaDraftStore`, `SqliteAgendaDraftStore`, `OrmawaAgendaFormRepository`, `OrmawaAgendaFormProvider`, `FormAgendaScreen` (`lib/features/ormawa/form/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T10-form-agenda` ke `main`.
+  - Task `T11`–`T17`.
+- **Berikutnya Siapa:**
+  - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+
+>>>>>>> origin/main
 ## 2026-12-15 — T09 — Dashboard Ormawa
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
@@ -22,6 +46,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T10`–`T17`.
 - **Berikutnya Siapa:**
   - `T10`–`T12` (Form Agenda, Poster, Pilih Lokasi) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `AgendaDraft` & `SqliteAgendaDraftStore` (`lib/features/ormawa/form/`): penyimpanan 1 draft lokal SQLite (`ftkfo_ormawa_draft.db`, tabel `agenda_draft`).
+  - `OrmawaAgendaFormRepository` / `SupabaseOrmawaAgendaFormRepository` (`createAgenda` & `updateAgenda` dengan `.select()` dan `"Akses ditolak"` bila kosong) serta `OrmawaAgendaFormProvider` (validasi isian wajib & `selesai >= mulai`, konversi WITA ke UTC, `saveDraft`, dan `submit` yang menghapus draft saat sukses).
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`) sesuai desain `docs/input/12 Form Agenda.png`, serta kartu `"Lanjutkan draft"` dan navigasi dari `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, masuk sebagai ormawa -> tekan **"Tambah Agenda"** atau ketuk kartu agenda / **"Lanjutkan draft"**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T10`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `AgendaDraft`, `AgendaDraftStore`, `SqliteAgendaDraftStore`, `OrmawaAgendaFormRepository`, `OrmawaAgendaFormProvider`, `FormAgendaScreen` (`lib/features/ormawa/form/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T10-form-agenda` ke `main`.
+  - Task `T11`–`T17`.
+- **Berikutnya Siapa:**
+  - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -52,6 +98,29 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `AgendaDraft` & `SqliteAgendaDraftStore` (`lib/features/ormawa/form/`): penyimpanan 1 draft lokal SQLite (`ftkfo_ormawa_draft.db`, tabel `agenda_draft`).
+  - `OrmawaAgendaFormRepository` / `SupabaseOrmawaAgendaFormRepository` (`createAgenda` & `updateAgenda` dengan `.select()` dan `"Akses ditolak"` bila kosong) serta `OrmawaAgendaFormProvider` (validasi isian wajib & `selesai >= mulai`, konversi WITA ke UTC, `saveDraft`, dan `submit` yang menghapus draft saat sukses).
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`) sesuai desain `docs/input/12 Form Agenda.png`, serta kartu `"Lanjutkan draft"` dan navigasi dari `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, masuk sebagai ormawa -> tekan **"Tambah Agenda"** atau ketuk kartu agenda / **"Lanjutkan draft"**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T10`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `AgendaDraft`, `AgendaDraftStore`, `SqliteAgendaDraftStore`, `OrmawaAgendaFormRepository`, `OrmawaAgendaFormProvider`, `FormAgendaScreen` (`lib/features/ormawa/form/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T10-form-agenda` ke `main`.
+  - Task `T11`–`T17`.
+- **Berikutnya Siapa:**
+  - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+
 ## 2026-12-15 — T09 — Dashboard Ormawa
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
@@ -70,6 +139,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T10`–`T17`.
 - **Berikutnya Siapa:**
   - `T10`–`T12` (Form Agenda, Poster, Pilih Lokasi) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `AgendaDraft` & `SqliteAgendaDraftStore` (`lib/features/ormawa/form/`): penyimpanan 1 draft lokal SQLite (`ftkfo_ormawa_draft.db`, tabel `agenda_draft`).
+  - `OrmawaAgendaFormRepository` / `SupabaseOrmawaAgendaFormRepository` (`createAgenda` & `updateAgenda` dengan `.select()` dan `"Akses ditolak"` bila kosong) serta `OrmawaAgendaFormProvider` (validasi isian wajib & `selesai >= mulai`, konversi WITA ke UTC, `saveDraft`, dan `submit` yang menghapus draft saat sukses).
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`) sesuai desain `docs/input/12 Form Agenda.png`, serta kartu `"Lanjutkan draft"` dan navigasi dari `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, masuk sebagai ormawa -> tekan **"Tambah Agenda"** atau ketuk kartu agenda / **"Lanjutkan draft"**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T10`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `AgendaDraft`, `AgendaDraftStore`, `SqliteAgendaDraftStore`, `OrmawaAgendaFormRepository`, `OrmawaAgendaFormProvider`, `FormAgendaScreen` (`lib/features/ormawa/form/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T10-form-agenda` ke `main`.
+  - Task `T11`–`T17`.
+- **Berikutnya Siapa:**
+  - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -99,6 +190,29 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `AgendaDraft` & `SqliteAgendaDraftStore` (`lib/features/ormawa/form/`): penyimpanan 1 draft lokal SQLite (`ftkfo_ormawa_draft.db`, tabel `agenda_draft`).
+  - `OrmawaAgendaFormRepository` / `SupabaseOrmawaAgendaFormRepository` (`createAgenda` & `updateAgenda` dengan `.select()` dan `"Akses ditolak"` bila kosong) serta `OrmawaAgendaFormProvider` (validasi isian wajib & `selesai >= mulai`, konversi WITA ke UTC, `saveDraft`, dan `submit` yang menghapus draft saat sukses).
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`) sesuai desain `docs/input/12 Form Agenda.png`, serta kartu `"Lanjutkan draft"` dan navigasi dari `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, masuk sebagai ormawa -> tekan **"Tambah Agenda"** atau ketuk kartu agenda / **"Lanjutkan draft"**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T10`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `AgendaDraft`, `AgendaDraftStore`, `SqliteAgendaDraftStore`, `OrmawaAgendaFormRepository`, `OrmawaAgendaFormProvider`, `FormAgendaScreen` (`lib/features/ormawa/form/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T10-form-agenda` ke `main`.
+  - Task `T11`–`T17`.
+- **Berikutnya Siapa:**
+  - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+
 ## 2026-12-15 — T09 — Dashboard Ormawa
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
@@ -117,6 +231,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T10`–`T17`.
 - **Berikutnya Siapa:**
   - `T10`–`T12` (Form Agenda, Poster, Pilih Lokasi) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `AgendaDraft` & `SqliteAgendaDraftStore` (`lib/features/ormawa/form/`): penyimpanan 1 draft lokal SQLite (`ftkfo_ormawa_draft.db`, tabel `agenda_draft`).
+  - `OrmawaAgendaFormRepository` / `SupabaseOrmawaAgendaFormRepository` (`createAgenda` & `updateAgenda` dengan `.select()` dan `"Akses ditolak"` bila kosong) serta `OrmawaAgendaFormProvider` (validasi isian wajib & `selesai >= mulai`, konversi WITA ke UTC, `saveDraft`, dan `submit` yang menghapus draft saat sukses).
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`) sesuai desain `docs/input/12 Form Agenda.png`, serta kartu `"Lanjutkan draft"` dan navigasi dari `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, masuk sebagai ormawa -> tekan **"Tambah Agenda"** atau ketuk kartu agenda / **"Lanjutkan draft"**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T10`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `AgendaDraft`, `AgendaDraftStore`, `SqliteAgendaDraftStore`, `OrmawaAgendaFormRepository`, `OrmawaAgendaFormProvider`, `FormAgendaScreen` (`lib/features/ormawa/form/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T10-form-agenda` ke `main`.
+  - Task `T11`–`T17`.
+- **Berikutnya Siapa:**
+  - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -148,6 +284,29 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `AgendaDraft` & `SqliteAgendaDraftStore` (`lib/features/ormawa/form/`): penyimpanan 1 draft lokal SQLite (`ftkfo_ormawa_draft.db`, tabel `agenda_draft`).
+  - `OrmawaAgendaFormRepository` / `SupabaseOrmawaAgendaFormRepository` (`createAgenda` & `updateAgenda` dengan `.select()` dan `"Akses ditolak"` bila kosong) serta `OrmawaAgendaFormProvider` (validasi isian wajib & `selesai >= mulai`, konversi WITA ke UTC, `saveDraft`, dan `submit` yang menghapus draft saat sukses).
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`) sesuai desain `docs/input/12 Form Agenda.png`, serta kartu `"Lanjutkan draft"` dan navigasi dari `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, masuk sebagai ormawa -> tekan **"Tambah Agenda"** atau ketuk kartu agenda / **"Lanjutkan draft"**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T10`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `AgendaDraft`, `AgendaDraftStore`, `SqliteAgendaDraftStore`, `OrmawaAgendaFormRepository`, `OrmawaAgendaFormProvider`, `FormAgendaScreen` (`lib/features/ormawa/form/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T10-form-agenda` ke `main`.
+  - Task `T11`–`T17`.
+- **Berikutnya Siapa:**
+  - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+
 ## 2026-12-15 — T09 — Dashboard Ormawa
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
@@ -166,6 +325,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T10`–`T17`.
 - **Berikutnya Siapa:**
   - `T10`–`T12` (Form Agenda, Poster, Pilih Lokasi) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `AgendaDraft` & `SqliteAgendaDraftStore` (`lib/features/ormawa/form/`): penyimpanan 1 draft lokal SQLite (`ftkfo_ormawa_draft.db`, tabel `agenda_draft`).
+  - `OrmawaAgendaFormRepository` / `SupabaseOrmawaAgendaFormRepository` (`createAgenda` & `updateAgenda` dengan `.select()` dan `"Akses ditolak"` bila kosong) serta `OrmawaAgendaFormProvider` (validasi isian wajib & `selesai >= mulai`, konversi WITA ke UTC, `saveDraft`, dan `submit` yang menghapus draft saat sukses).
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`) sesuai desain `docs/input/12 Form Agenda.png`, serta kartu `"Lanjutkan draft"` dan navigasi dari `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, masuk sebagai ormawa -> tekan **"Tambah Agenda"** atau ketuk kartu agenda / **"Lanjutkan draft"**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T10`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `AgendaDraft`, `AgendaDraftStore`, `SqliteAgendaDraftStore`, `OrmawaAgendaFormRepository`, `OrmawaAgendaFormProvider`, `FormAgendaScreen` (`lib/features/ormawa/form/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T10-form-agenda` ke `main`.
+  - Task `T11`–`T17`.
+- **Berikutnya Siapa:**
+  - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -197,6 +378,29 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `AgendaDraft` & `SqliteAgendaDraftStore` (`lib/features/ormawa/form/`): penyimpanan 1 draft lokal SQLite (`ftkfo_ormawa_draft.db`, tabel `agenda_draft`).
+  - `OrmawaAgendaFormRepository` / `SupabaseOrmawaAgendaFormRepository` (`createAgenda` & `updateAgenda` dengan `.select()` dan `"Akses ditolak"` bila kosong) serta `OrmawaAgendaFormProvider` (validasi isian wajib & `selesai >= mulai`, konversi WITA ke UTC, `saveDraft`, dan `submit` yang menghapus draft saat sukses).
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`) sesuai desain `docs/input/12 Form Agenda.png`, serta kartu `"Lanjutkan draft"` dan navigasi dari `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, masuk sebagai ormawa -> tekan **"Tambah Agenda"** atau ketuk kartu agenda / **"Lanjutkan draft"**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T10`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `AgendaDraft`, `AgendaDraftStore`, `SqliteAgendaDraftStore`, `OrmawaAgendaFormRepository`, `OrmawaAgendaFormProvider`, `FormAgendaScreen` (`lib/features/ormawa/form/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T10-form-agenda` ke `main`.
+  - Task `T11`–`T17`.
+- **Berikutnya Siapa:**
+  - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+
 ## 2026-12-15 — T09 — Dashboard Ormawa
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
@@ -215,6 +419,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T10`–`T17`.
 - **Berikutnya Siapa:**
   - `T10`–`T12` (Form Agenda, Poster, Pilih Lokasi) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `AgendaDraft` & `SqliteAgendaDraftStore` (`lib/features/ormawa/form/`): penyimpanan 1 draft lokal SQLite (`ftkfo_ormawa_draft.db`, tabel `agenda_draft`).
+  - `OrmawaAgendaFormRepository` / `SupabaseOrmawaAgendaFormRepository` (`createAgenda` & `updateAgenda` dengan `.select()` dan `"Akses ditolak"` bila kosong) serta `OrmawaAgendaFormProvider` (validasi isian wajib & `selesai >= mulai`, konversi WITA ke UTC, `saveDraft`, dan `submit` yang menghapus draft saat sukses).
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`) sesuai desain `docs/input/12 Form Agenda.png`, serta kartu `"Lanjutkan draft"` dan navigasi dari `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, masuk sebagai ormawa -> tekan **"Tambah Agenda"** atau ketuk kartu agenda / **"Lanjutkan draft"**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T10`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `AgendaDraft`, `AgendaDraftStore`, `SqliteAgendaDraftStore`, `OrmawaAgendaFormRepository`, `OrmawaAgendaFormProvider`, `FormAgendaScreen` (`lib/features/ormawa/form/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T10-form-agenda` ke `main`.
+  - Task `T11`–`T17`.
+- **Berikutnya Siapa:**
+  - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -242,6 +468,29 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `AgendaDraft` & `SqliteAgendaDraftStore` (`lib/features/ormawa/form/`): penyimpanan 1 draft lokal SQLite (`ftkfo_ormawa_draft.db`, tabel `agenda_draft`).
+  - `OrmawaAgendaFormRepository` / `SupabaseOrmawaAgendaFormRepository` (`createAgenda` & `updateAgenda` dengan `.select()` dan `"Akses ditolak"` bila kosong) serta `OrmawaAgendaFormProvider` (validasi isian wajib & `selesai >= mulai`, konversi WITA ke UTC, `saveDraft`, dan `submit` yang menghapus draft saat sukses).
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`) sesuai desain `docs/input/12 Form Agenda.png`, serta kartu `"Lanjutkan draft"` dan navigasi dari `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, masuk sebagai ormawa -> tekan **"Tambah Agenda"** atau ketuk kartu agenda / **"Lanjutkan draft"**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T10`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `AgendaDraft`, `AgendaDraftStore`, `SqliteAgendaDraftStore`, `OrmawaAgendaFormRepository`, `OrmawaAgendaFormProvider`, `FormAgendaScreen` (`lib/features/ormawa/form/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T10-form-agenda` ke `main`.
+  - Task `T11`–`T17`.
+- **Berikutnya Siapa:**
+  - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+
 ## 2026-12-15 — T09 — Dashboard Ormawa
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
@@ -260,6 +509,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T10`–`T17`.
 - **Berikutnya Siapa:**
   - `T10`–`T12` (Form Agenda, Poster, Pilih Lokasi) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `AgendaDraft` & `SqliteAgendaDraftStore` (`lib/features/ormawa/form/`): penyimpanan 1 draft lokal SQLite (`ftkfo_ormawa_draft.db`, tabel `agenda_draft`).
+  - `OrmawaAgendaFormRepository` / `SupabaseOrmawaAgendaFormRepository` (`createAgenda` & `updateAgenda` dengan `.select()` dan `"Akses ditolak"` bila kosong) serta `OrmawaAgendaFormProvider` (validasi isian wajib & `selesai >= mulai`, konversi WITA ke UTC, `saveDraft`, dan `submit` yang menghapus draft saat sukses).
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`) sesuai desain `docs/input/12 Form Agenda.png`, serta kartu `"Lanjutkan draft"` dan navigasi dari `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, masuk sebagai ormawa -> tekan **"Tambah Agenda"** atau ketuk kartu agenda / **"Lanjutkan draft"**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T10`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `AgendaDraft`, `AgendaDraftStore`, `SqliteAgendaDraftStore`, `OrmawaAgendaFormRepository`, `OrmawaAgendaFormProvider`, `FormAgendaScreen` (`lib/features/ormawa/form/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T10-form-agenda` ke `main`.
+  - Task `T11`–`T17`.
+- **Berikutnya Siapa:**
+  - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -287,6 +558,29 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `AgendaDraft` & `SqliteAgendaDraftStore` (`lib/features/ormawa/form/`): penyimpanan 1 draft lokal SQLite (`ftkfo_ormawa_draft.db`, tabel `agenda_draft`).
+  - `OrmawaAgendaFormRepository` / `SupabaseOrmawaAgendaFormRepository` (`createAgenda` & `updateAgenda` dengan `.select()` dan `"Akses ditolak"` bila kosong) serta `OrmawaAgendaFormProvider` (validasi isian wajib & `selesai >= mulai`, konversi WITA ke UTC, `saveDraft`, dan `submit` yang menghapus draft saat sukses).
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`) sesuai desain `docs/input/12 Form Agenda.png`, serta kartu `"Lanjutkan draft"` dan navigasi dari `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, masuk sebagai ormawa -> tekan **"Tambah Agenda"** atau ketuk kartu agenda / **"Lanjutkan draft"**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T10`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `AgendaDraft`, `AgendaDraftStore`, `SqliteAgendaDraftStore`, `OrmawaAgendaFormRepository`, `OrmawaAgendaFormProvider`, `FormAgendaScreen` (`lib/features/ormawa/form/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T10-form-agenda` ke `main`.
+  - Task `T11`–`T17`.
+- **Berikutnya Siapa:**
+  - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+
 ## 2026-12-15 — T09 — Dashboard Ormawa
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
@@ -305,6 +599,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T10`–`T17`.
 - **Berikutnya Siapa:**
   - `T10`–`T12` (Form Agenda, Poster, Pilih Lokasi) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `AgendaDraft` & `SqliteAgendaDraftStore` (`lib/features/ormawa/form/`): penyimpanan 1 draft lokal SQLite (`ftkfo_ormawa_draft.db`, tabel `agenda_draft`).
+  - `OrmawaAgendaFormRepository` / `SupabaseOrmawaAgendaFormRepository` (`createAgenda` & `updateAgenda` dengan `.select()` dan `"Akses ditolak"` bila kosong) serta `OrmawaAgendaFormProvider` (validasi isian wajib & `selesai >= mulai`, konversi WITA ke UTC, `saveDraft`, dan `submit` yang menghapus draft saat sukses).
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`) sesuai desain `docs/input/12 Form Agenda.png`, serta kartu `"Lanjutkan draft"` dan navigasi dari `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, masuk sebagai ormawa -> tekan **"Tambah Agenda"** atau ketuk kartu agenda / **"Lanjutkan draft"**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T10`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `AgendaDraft`, `AgendaDraftStore`, `SqliteAgendaDraftStore`, `OrmawaAgendaFormRepository`, `OrmawaAgendaFormProvider`, `FormAgendaScreen` (`lib/features/ormawa/form/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T10-form-agenda` ke `main`.
+  - Task `T11`–`T17`.
+- **Berikutnya Siapa:**
+  - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -334,6 +650,29 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `AgendaDraft` & `SqliteAgendaDraftStore` (`lib/features/ormawa/form/`): penyimpanan 1 draft lokal SQLite (`ftkfo_ormawa_draft.db`, tabel `agenda_draft`).
+  - `OrmawaAgendaFormRepository` / `SupabaseOrmawaAgendaFormRepository` (`createAgenda` & `updateAgenda` dengan `.select()` dan `"Akses ditolak"` bila kosong) serta `OrmawaAgendaFormProvider` (validasi isian wajib & `selesai >= mulai`, konversi WITA ke UTC, `saveDraft`, dan `submit` yang menghapus draft saat sukses).
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`) sesuai desain `docs/input/12 Form Agenda.png`, serta kartu `"Lanjutkan draft"` dan navigasi dari `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, masuk sebagai ormawa -> tekan **"Tambah Agenda"** atau ketuk kartu agenda / **"Lanjutkan draft"**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T10`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `AgendaDraft`, `AgendaDraftStore`, `SqliteAgendaDraftStore`, `OrmawaAgendaFormRepository`, `OrmawaAgendaFormProvider`, `FormAgendaScreen` (`lib/features/ormawa/form/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T10-form-agenda` ke `main`.
+  - Task `T11`–`T17`.
+- **Berikutnya Siapa:**
+  - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+
 ## 2026-12-15 — T09 — Dashboard Ormawa
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
@@ -352,6 +691,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Task `T10`–`T17`.
 - **Berikutnya Siapa:**
   - `T10`–`T12` (Form Agenda, Poster, Pilih Lokasi) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `AgendaDraft` & `SqliteAgendaDraftStore` (`lib/features/ormawa/form/`): penyimpanan 1 draft lokal SQLite (`ftkfo_ormawa_draft.db`, tabel `agenda_draft`).
+  - `OrmawaAgendaFormRepository` / `SupabaseOrmawaAgendaFormRepository` (`createAgenda` & `updateAgenda` dengan `.select()` dan `"Akses ditolak"` bila kosong) serta `OrmawaAgendaFormProvider` (validasi isian wajib & `selesai >= mulai`, konversi WITA ke UTC, `saveDraft`, dan `submit` yang menghapus draft saat sukses).
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`) sesuai desain `docs/input/12 Form Agenda.png`, serta kartu `"Lanjutkan draft"` dan navigasi dari `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, masuk sebagai ormawa -> tekan **"Tambah Agenda"** atau ketuk kartu agenda / **"Lanjutkan draft"**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T10`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `AgendaDraft`, `AgendaDraftStore`, `SqliteAgendaDraftStore`, `OrmawaAgendaFormRepository`, `OrmawaAgendaFormProvider`, `FormAgendaScreen` (`lib/features/ormawa/form/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T10-form-agenda` ke `main`.
+  - Task `T11`–`T17`.
+- **Berikutnya Siapa:**
+  - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
   - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
 
 ---
@@ -382,6 +743,29 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
+- **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
+- **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
+- **Tanggal:** 2026-12-15
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `AgendaDraft` & `SqliteAgendaDraftStore` (`lib/features/ormawa/form/`): penyimpanan 1 draft lokal SQLite (`ftkfo_ormawa_draft.db`, tabel `agenda_draft`).
+  - `OrmawaAgendaFormRepository` / `SupabaseOrmawaAgendaFormRepository` (`createAgenda` & `updateAgenda` dengan `.select()` dan `"Akses ditolak"` bila kosong) serta `OrmawaAgendaFormProvider` (validasi isian wajib & `selesai >= mulai`, konversi WITA ke UTC, `saveDraft`, dan `submit` yang menghapus draft saat sukses).
+  - `FormAgendaScreen` (`lib/features/ormawa/form/form_agenda_screen.dart`) sesuai desain `docs/input/12 Form Agenda.png`, serta kartu `"Lanjutkan draft"` dan navigasi dari `OrmawaDashboardScreen`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, masuk sebagai ormawa -> tekan **"Tambah Agenda"** atau ketuk kartu agenda / **"Lanjutkan draft"**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T10`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `AgendaDraft`, `AgendaDraftStore`, `SqliteAgendaDraftStore`, `OrmawaAgendaFormRepository`, `OrmawaAgendaFormProvider`, `FormAgendaScreen` (`lib/features/ormawa/form/`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T10-form-agenda` ke `main`.
+  - Task `T11`–`T17`.
+- **Berikutnya Siapa:**
+  - `T11`–`T12` (Poster, Hapus Agenda, Pilih Lokasi di Peta) — Tina Ellina Wati (`2415051043`).
+  - `T13`–`T17` (Community, Tertarik & Agenda Saya, Notifikasi, Settings & About Us, Rilis) — Gabriel Pranata Sembiring (`2415051086`).
+
+---
+
+
 ## 2026-12-15 — T09 — Dashboard Ormawa
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
@@ -404,17 +788,3 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
-## [YYYY-MM-DD] — [ID Task: Txx] — [Judul Singkat Task]
-- **Pelaksana:** `<Nama Lengkap> (<NIM>)`
-- **Branch / PR:** `feat/Txx-nama`
-- **Status Migrasi Supabase:** `-`
-- **Ringkasan Hasil:**
-  - `-`
-- **Komponen yang Bisa Dipakai Rekan:**
-  - `-`
-- **Verifikasi (`flutter analyze`, `flutter test`, device/emulator):**
-  - `-`
-- **Belum Selesai / Belum Diuji:**
-  - `-`
-- **Catatan untuk Task Berikutnya:**
-  - `-`
