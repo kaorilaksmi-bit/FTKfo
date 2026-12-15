@@ -87,15 +87,13 @@ class SupabaseOrmawaDashboardRepository implements OrmawaDashboardRepository {
 
       final countsById = <String, int>{};
       if (agendas.isNotEmpty) {
-        final agendaIds = agendas.map((a) => a.id).toList();
         final countsRaw = await _supabase.rpc<List<dynamic>>(
           'get_tertarik_counts',
-          params: {'p_agenda_ids': agendaIds},
         );
         for (final row in countsRaw) {
           final map = Map<String, dynamic>.from(row as Map);
           final id = map['agenda_id'] as String?;
-          final count = (map['jumlah'] as num?)?.toInt() ?? 0;
+          final count = (map['total'] as num?)?.toInt() ?? 0;
           if (id != null) {
             countsById[id] = count;
           }

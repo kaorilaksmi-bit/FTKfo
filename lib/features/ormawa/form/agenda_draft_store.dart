@@ -47,34 +47,46 @@ class SqliteAgendaDraftStore implements AgendaDraftStore {
 
   @override
   Future<AgendaDraft?> loadDraft() async {
-    final db = await _getDb();
-    final rows = await db.query(
-      _tableName,
-      where: 'id = ?',
-      whereArgs: ['active_draft'],
-      limit: 1,
-    );
-    if (rows.isEmpty) return null;
-    return AgendaDraft.fromMap(rows.first);
+    try {
+      final db = await _getDb();
+      final rows = await db.query(
+        _tableName,
+        where: 'id = ?',
+        whereArgs: ['active_draft'],
+        limit: 1,
+      );
+      if (rows.isEmpty) return null;
+      return AgendaDraft.fromMap(rows.first);
+    } catch (_) {
+      return null;
+    }
   }
 
   @override
   Future<void> saveDraft(AgendaDraft draft) async {
-    final db = await _getDb();
-    await db.insert(
-      _tableName,
-      draft.toMap(),
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    try {
+      final db = await _getDb();
+      await db.insert(
+        _tableName,
+        draft.toMap(),
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    } catch (_) {
+      // Abaikan jika SQLite belum tersedia di platform desktop/web.
+    }
   }
 
   @override
   Future<void> clearDraft() async {
-    final db = await _getDb();
-    await db.delete(
-      _tableName,
-      where: 'id = ?',
-      whereArgs: ['active_draft'],
-    );
+    try {
+      final db = await _getDb();
+      await db.delete(
+        _tableName,
+        where: 'id = ?',
+        whereArgs: ['active_draft'],
+      );
+    } catch (_) {
+      // Abaikan jika SQLite belum tersedia di platform desktop/web.
+    }
   }
 }

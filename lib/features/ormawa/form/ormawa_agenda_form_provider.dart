@@ -102,6 +102,8 @@ class OrmawaAgendaFormProvider extends ChangeNotifier {
     required TimeOfDay? jamMulai,
     required TimeOfDay? jamSelesai,
     required String lokasi,
+    double? lat,
+    double? lng,
     Uint8List? posterBytes,
     String? posterExtension,
     String? existingPosterUrl,
@@ -142,6 +144,8 @@ class OrmawaAgendaFormProvider extends ChangeNotifier {
           mulaiUtc: mulaiUtc,
           selesaiUtc: selesaiUtc,
           lokasi: lokasi.trim(),
+          lat: lat,
+          lng: lng,
           posterUrl: uploadedPosterUrl,
         );
       } else {
@@ -152,6 +156,8 @@ class OrmawaAgendaFormProvider extends ChangeNotifier {
           mulaiUtc: mulaiUtc,
           selesaiUtc: selesaiUtc,
           lokasi: lokasi.trim(),
+          lat: lat,
+          lng: lng,
           posterUrl: uploadedPosterUrl,
         );
         if (uploadedPosterUrl != null &&
@@ -170,8 +176,8 @@ class OrmawaAgendaFormProvider extends ChangeNotifier {
       _isSubmitting = false;
       notifyListeners();
       return false;
-    } catch (_) {
-      _errorMessage = 'Terjadi kesalahan saat menyimpan agenda.';
+    } catch (e) {
+      _errorMessage = 'Terjadi kesalahan saat menyimpan agenda: $e';
       _isSubmitting = false;
       notifyListeners();
       return false;

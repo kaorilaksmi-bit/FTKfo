@@ -9,6 +9,8 @@ import '../../../core/theme/app_colors.dart';
 import '../../agenda/data/agenda.dart';
 import '../../agenda/presentation/agenda_shared_widgets.dart';
 import '../../agenda/presentation/agenda_wita_helper.dart';
+import '../../location/location_picker_result.dart';
+import '../../location/pilih_lokasi_screen.dart';
 import 'agenda_draft.dart';
 import 'agenda_draft_store.dart';
 import 'ormawa_agenda_form_provider.dart';
@@ -68,6 +70,8 @@ class _FormAgendaViewState extends State<_FormAgendaView> {
   Uint8List? _posterBytes;
   String? _posterExtension;
   String? _existingPosterUrl;
+  double? _lat;
+  double? _lng;
 
   @override
   void initState() {
@@ -86,6 +90,8 @@ class _FormAgendaViewState extends State<_FormAgendaView> {
       _jamSelesai =
           TimeOfDay(hour: selesaiWita.hour, minute: selesaiWita.minute);
       _existingPosterUrl = agenda.posterUrl;
+      _lat = agenda.lat;
+      _lng = agenda.lng;
     } else if (draft != null) {
       _judulController.text = draft.judul;
       _lokasiController.text = draft.lokasi;
@@ -412,15 +418,23 @@ class _FormAgendaViewState extends State<_FormAgendaView> {
                         width: 48,
                         height: 48,
                         child: IconButton(
-                          tooltip: 'Pilih lokasi di peta (T12)',
-                          onPressed: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text(
-                                  'Pilih lokasi di peta akan tersedia di T12.',
+                          tooltip: 'Pilih lokasi di peta',
+                          onPressed: () async {
+                            final result =
+                                await Navigator.push<LocationPickerResult>(
+                              context,
+                              MaterialPageRoute<LocationPickerResult>(
+                                builder: (_) => PilihLokasiScreen(
+                                  initialLat: _lat,
+                                  initialLng: _lng,
                                 ),
                               ),
                             );
+                            if (result == null || !mounted) return;
+                            setState(() {
+                              _lat = result.lat;
+                              _lng = result.lng;
+                            });
                           },
                           style: IconButton.styleFrom(
                             backgroundColor: AppColors.ftkBlue,
@@ -434,6 +448,16 @@ class _FormAgendaViewState extends State<_FormAgendaView> {
                       ),
                     ],
                   ),
+                  if (_lat != null && _lng != null) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      'Koordinat dipilih: ${_lat!.toStringAsFixed(5)}, ${_lng!.toStringAsFixed(5)}',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: AppColors.ftkBlue,
+                            fontWeight: FontWeight.w600,
+                          ),
+                    ),
+                  ],
                   const SizedBox(height: 16),
                   const _FieldLabel('Deskripsi'),
                   const SizedBox(height: 8),
@@ -479,6 +503,8 @@ class _FormAgendaViewState extends State<_FormAgendaView> {
                                 jamMulai: _jamMulai,
                                 jamSelesai: _jamSelesai,
                                 lokasi: _lokasiController.text,
+                                lat: _lat,
+                                lng: _lng,
                                 posterBytes: _posterBytes,
                                 posterExtension: _posterExtension,
                                 existingPosterUrl: _existingPosterUrl,

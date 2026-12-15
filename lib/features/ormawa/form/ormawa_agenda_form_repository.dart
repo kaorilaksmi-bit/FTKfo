@@ -31,6 +31,8 @@ abstract class OrmawaAgendaFormRepository {
     required DateTime mulaiUtc,
     required DateTime selesaiUtc,
     required String lokasi,
+    double? lat,
+    double? lng,
     String? posterUrl,
   });
 
@@ -41,6 +43,8 @@ abstract class OrmawaAgendaFormRepository {
     required DateTime mulaiUtc,
     required DateTime selesaiUtc,
     required String lokasi,
+    double? lat,
+    double? lng,
     String? posterUrl,
   });
 }
@@ -146,6 +150,8 @@ class SupabaseOrmawaAgendaFormRepository implements OrmawaAgendaFormRepository {
     required DateTime mulaiUtc,
     required DateTime selesaiUtc,
     required String lokasi,
+    double? lat,
+    double? lng,
     String? posterUrl,
   }) async {
     try {
@@ -157,6 +163,8 @@ class SupabaseOrmawaAgendaFormRepository implements OrmawaAgendaFormRepository {
         'mulai': mulaiUtc.toUtc().toIso8601String(),
         'selesai': selesaiUtc.toUtc().toIso8601String(),
         'lokasi': lokasi,
+        'lat': lat,
+        'lng': lng,
       };
       if (posterUrl != null) {
         payload['poster_url'] = posterUrl;
@@ -176,11 +184,11 @@ class SupabaseOrmawaAgendaFormRepository implements OrmawaAgendaFormRepository {
       throw const OrmawaAgendaFormFailure(
         'Tidak dapat terhubung ke internet. Periksa koneksi Anda.',
       );
-    } on PostgrestException {
-      throw const OrmawaAgendaFormFailure('Gagal menyimpan agenda.');
-    } catch (_) {
-      throw const OrmawaAgendaFormFailure(
-        'Terjadi kesalahan saat menyimpan agenda.',
+    } on PostgrestException catch (e) {
+      throw OrmawaAgendaFormFailure('Gagal menyimpan agenda: ${e.message}');
+    } catch (e) {
+      throw OrmawaAgendaFormFailure(
+        'Terjadi kesalahan saat menyimpan agenda: $e',
       );
     }
   }
@@ -193,6 +201,8 @@ class SupabaseOrmawaAgendaFormRepository implements OrmawaAgendaFormRepository {
     required DateTime mulaiUtc,
     required DateTime selesaiUtc,
     required String lokasi,
+    double? lat,
+    double? lng,
     String? posterUrl,
   }) async {
     try {
@@ -203,6 +213,8 @@ class SupabaseOrmawaAgendaFormRepository implements OrmawaAgendaFormRepository {
         'mulai': mulaiUtc.toUtc().toIso8601String(),
         'selesai': selesaiUtc.toUtc().toIso8601String(),
         'lokasi': lokasi,
+        'lat': lat,
+        'lng': lng,
       };
       if (posterUrl != null) {
         payload['poster_url'] = posterUrl;
@@ -224,11 +236,11 @@ class SupabaseOrmawaAgendaFormRepository implements OrmawaAgendaFormRepository {
       throw const OrmawaAgendaFormFailure(
         'Tidak dapat terhubung ke internet. Periksa koneksi Anda.',
       );
-    } on PostgrestException {
-      throw const OrmawaAgendaFormFailure('Gagal memperbarui agenda.');
-    } catch (_) {
-      throw const OrmawaAgendaFormFailure(
-        'Terjadi kesalahan saat memperbarui agenda.',
+    } on PostgrestException catch (e) {
+      throw OrmawaAgendaFormFailure('Gagal memperbarui agenda: ${e.message}');
+    } catch (e) {
+      throw OrmawaAgendaFormFailure(
+        'Terjadi kesalahan saat memperbarui agenda: $e',
       );
     }
   }
