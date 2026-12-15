@@ -6,6 +6,9 @@ import '../../../core/theme/app_colors.dart';
 import '../../agenda/presentation/agenda_shared_widgets.dart';
 import '../../agenda/presentation/agenda_wita_helper.dart';
 import '../../auth/presentation/auth_provider.dart';
+import '../form/agenda_draft.dart';
+import '../form/agenda_draft_store.dart';
+import '../form/form_agenda_screen.dart';
 import 'ormawa_agenda_item.dart';
 import 'ormawa_dashboard_provider.dart';
 import 'ormawa_dashboard_repository.dart';
@@ -24,6 +27,7 @@ class OrmawaDashboardScreen extends StatelessWidget {
     return ChangeNotifierProvider<OrmawaDashboardProvider>(
       create: (_) => OrmawaDashboardProvider(
         repository ?? SupabaseOrmawaDashboardRepository(),
+        draftStore: SqliteAgendaDraftStore(),
       )..loadDashboard(),
       child: const _OrmawaDashboardView(),
     );
@@ -82,12 +86,20 @@ class _OrmawaDashboardView extends StatelessWidget {
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton.icon(
-                  onPressed: null,
+                  onPressed: () async {
+                    final changed = await Navigator.push<bool>(
+                      context,
+                      MaterialPageRoute<bool>(
+                        builder: (_) => const FormAgendaScreen(),
+                      ),
+                    );
+                    if (changed == true && context.mounted) {
+                      context.read<OrmawaDashboardProvider>().loadDashboard();
+                    }
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.ftkBlue,
-                    disabledBackgroundColor:
-                        AppColors.ftkBlue.withValues(alpha: 0.45),
-                    disabledForegroundColor: AppColors.white,
+                    foregroundColor: AppColors.white,
                     shape: const StadiumBorder(),
                   ),
                   icon: const Icon(Icons.add_rounded),
@@ -125,6 +137,25 @@ class _OrmawaDashboardView extends StatelessWidget {
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
             children: [
+              if (dashboard.draft != null) ...[
+                _LanjutkanDraftCard(
+                  draft: dashboard.draft!,
+                  onTap: () async {
+                    final changed = await Navigator.push<bool>(
+                      context,
+                      MaterialPageRoute<bool>(
+                        builder: (_) => FormAgendaScreen(
+                          initialDraft: dashboard.draft,
+                        ),
+                      ),
+                    );
+                    if (changed == true && context.mounted) {
+                      context.read<OrmawaDashboardProvider>().loadDashboard();
+                    }
+                  },
+                ),
+                const SizedBox(height: 16),
+              ],
               Text(
                 'Agenda saya',
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -169,12 +200,38 @@ class _OrmawaDashboardView extends StatelessWidget {
                 SizedBox(height: index == 0 ? 12 : 12),
             itemBuilder: (context, index) {
               if (index == 0) {
-                return Text(
-                  'Agenda saya',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w700,
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (dashboard.draft != null) ...[
+                      _LanjutkanDraftCard(
+                        draft: dashboard.draft!,
+                        onTap: () async {
+                          final changed = await Navigator.push<bool>(
+                            context,
+                            MaterialPageRoute<bool>(
+                              builder: (_) => FormAgendaScreen(
+                                initialDraft: dashboard.draft,
+                              ),
+                            ),
+                          );
+                          if (changed == true && context.mounted) {
+                            context
+                                .read<OrmawaDashboardProvider>()
+                                .loadDashboard();
+                          }
+                        },
                       ),
+                      const SizedBox(height: 16),
+                    ],
+                    Text(
+                      'Agenda saya',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            color: AppColors.textPrimary,
+                            fontWeight: FontWeight.w700,
+                          ),
+                    ),
+                  ],
                 );
               }
               final item = dashboard.agendas[index - 1];
@@ -182,12 +239,18 @@ class _OrmawaDashboardView extends StatelessWidget {
               return _OrmawaAgendaCard(
                 item: item,
                 isSelesai: isSelesai,
-                onTap: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Form Agenda akan tersedia di T10.'),
+                onTap: () async {
+                  final changed = await Navigator.push<bool>(
+                    context,
+                    MaterialPageRoute<bool>(
+                      builder: (_) => FormAgendaScreen(
+                        initialAgenda: item.agenda,
+                      ),
                     ),
                   );
+                  if (changed == true && context.mounted) {
+                    context.read<OrmawaDashboardProvider>().loadDashboard();
+                  }
                 },
               );
             },
@@ -619,6 +682,77 @@ class _OrmawaAgendaCard extends StatelessWidget {
                     onTap: onTap,
                   ),
                 ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LanjutkanDraftCard extends StatelessWidget {
+  const _LanjutkanDraftCard({
+    required this.draft,
+    required this.onTap,
+  });
+
+  final AgendaDraft draft;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.sky,
+      borderRadius: BorderRadius.circular(18),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18),
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: AppColors.ftkBlue.withValues(alpha: 0.3)),
+          ),
+          child: Row(
+            children: [
+              const CircleAvatar(
+                radius: 20,
+                backgroundColor: AppColors.ftkBlue,
+                child: Icon(
+                  Icons.edit_note_rounded,
+                  color: AppColors.white,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Lanjutkan draft',
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                            color: AppColors.ftkBlue,
+                            fontWeight: FontWeight.w700,
+                          ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      draft.judul.isNotEmpty
+                          ? draft.judul
+                          : 'Draft agenda belum berjudul',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: AppColors.textPrimary,
+                          ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: AppColors.ftkBlue,
               ),
             ],
           ),

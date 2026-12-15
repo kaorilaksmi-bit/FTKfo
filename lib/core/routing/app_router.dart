@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import '../../features/agenda/presentation/agenda_guest_shell_screen.dart';
-import '../../features/auth/presentation/auth_provider.dart';
 import '../../features/auth/presentation/daftar_ormawa_screen.dart';
 import '../../features/auth/presentation/login_ormawa_screen.dart';
 import '../../features/auth/presentation/welcome_screen.dart';
@@ -75,49 +73,4 @@ class _EmptyDestinationScreen extends StatelessWidget {
   }
 }
 
-/// Halaman Dashboard Ormawa sementara untuk memverifikasi sesi login dan keluar akun.
-class _TemporaryDashboardScreen extends StatelessWidget {
-  const _TemporaryDashboardScreen();
 
-  @override
-  Widget build(BuildContext context) {
-    final auth = context.watch<AuthProvider>();
-    return Scaffold(
-      backgroundColor: AppColors.white,
-      appBar: AppBar(
-        title: const Text('Dashboard Ormawa'),
-        actions: [
-          IconButton(
-            tooltip: 'Profil Ormawa',
-            onPressed: () =>
-                Navigator.pushNamed(context, AppRoutes.ormawaProfile),
-            icon: const Icon(Icons.account_circle_outlined),
-          ),
-          TextButton.icon(
-            onPressed: auth.isLoading
-                ? null
-                : () async {
-                    final ok = await context.read<AuthProvider>().signOut();
-                    if (!context.mounted || !ok) return;
-                    Navigator.pushNamedAndRemoveUntil(
-                      context,
-                      AppRoutes.welcome,
-                      (_) => false,
-                    );
-                  },
-            icon: const Icon(Icons.logout_rounded),
-            label: const Text('Keluar'),
-          ),
-        ],
-      ),
-      body: Center(
-        child: Text(
-          auth.currentUserEmail ?? 'Masuk sebagai Ormawa',
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: AppColors.textMuted,
-              ),
-        ),
-      ),
-    );
-  }
-}

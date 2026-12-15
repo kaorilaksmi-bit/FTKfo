@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import '../form/agenda_draft.dart';
+import '../form/agenda_draft_store.dart';
 import 'ormawa_agenda_item.dart';
 import 'ormawa_dashboard_repository.dart';
 
@@ -8,24 +10,31 @@ enum OrmawaDashboardStatus { initial, loading, data, kosong, gagal }
 
 /// Provider state untuk Dashboard Ormawa (`T09`).
 class OrmawaDashboardProvider extends ChangeNotifier {
-  OrmawaDashboardProvider(this._repository);
+  OrmawaDashboardProvider(
+    this._repository, {
+    AgendaDraftStore? draftStore,
+  // ignore: prefer_initializing_formals
+  }) : _draftStore = draftStore;
 
   final OrmawaDashboardRepository _repository;
+  final AgendaDraftStore? _draftStore;
 
   OrmawaDashboardStatus _status = OrmawaDashboardStatus.initial;
   String? _ormawaNama;
   String? _logoUrl;
   List<OrmawaAgendaItem> _agendas = const [];
+  AgendaDraft? _draft;
   String? _errorMessage;
 
   OrmawaDashboardStatus get status => _status;
   String? get ormawaNama => _ormawaNama;
   String? get logoUrl => _logoUrl;
   List<OrmawaAgendaItem> get agendas => _agendas;
+  AgendaDraft? get draft => _draft;
   String? get errorMessage => _errorMessage;
   bool get isLoading => _status == OrmawaDashboardStatus.loading;
 
-  /// Memuat daftar agenda milik ormawa yang sedang login.
+  /// Memuat daftar agenda milik ormawa yang sedang login dan draft lokal jika ada.
   Future<void> loadDashboard() async {
     _status = OrmawaDashboardStatus.loading;
     _errorMessage = null;
@@ -36,6 +45,9 @@ class OrmawaDashboardProvider extends ChangeNotifier {
       _ormawaNama = result.ormawaNama;
       _logoUrl = result.logoUrl;
       _agendas = result.agendas;
+      if (_draftStore != null) {
+        _draft = await _draftStore.loadDraft();
+      }
       _status = result.agendas.isEmpty
           ? OrmawaDashboardStatus.kosong
           : OrmawaDashboardStatus.data;
