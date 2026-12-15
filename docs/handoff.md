@@ -4,6 +4,7 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+<<<<<<< HEAD
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -26,6 +27,8 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+=======
+>>>>>>> origin/main
 ## 2026-12-15 — T09 — Dashboard Ormawa
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
@@ -48,6 +51,7 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+<<<<<<< HEAD
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -70,6 +74,8 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+=======
+>>>>>>> origin/main
 ## 2026-12-15 — T08 — Cari dan Filter Agenda (Anggota 2 T05–T08 Selesai)
 - **Siapa / Pelaksana:** I Gede Pradhana Subawa Deningrat (`2415051030`)
 - **Task & Status:** `T08` (`selesai`, sudah diuji; branch `feat/T08-cari-filter-agenda`) — **Seluruh task Anggota 2 (`T05`–`T08`) sudah selesai.**
@@ -96,6 +102,7 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+<<<<<<< HEAD
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -118,6 +125,8 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+=======
+>>>>>>> origin/main
 ## 2026-12-15 — T09 — Dashboard Ormawa
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
@@ -140,6 +149,7 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+<<<<<<< HEAD
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -162,6 +172,8 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+=======
+>>>>>>> origin/main
 ## 2026-12-15 — T07 — Detail Agenda (poster offline, WITA, preview peta OSM, dan Buka peta)
 - **Siapa / Pelaksana:** I Gede Pradhana Subawa Deningrat (`2415051030`)
 - **Task & Status:** `T07` (`selesai`, sudah diuji; branch `feat/T07-detail-agenda`)
@@ -187,6 +199,7 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+<<<<<<< HEAD
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -209,6 +222,8 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+=======
+>>>>>>> origin/main
 ## 2026-12-15 — T09 — Dashboard Ormawa
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
@@ -231,6 +246,7 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+<<<<<<< HEAD
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -253,6 +269,8 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+=======
+>>>>>>> origin/main
 ## 2026-12-15 — T06 — Beranda, Activity List, dan Shell 4 Tab Tamu
 - **Siapa / Pelaksana:** I Gede Pradhana Subawa Deningrat (`2415051030`)
 - **Task & Status:** `T06` (`selesai`, sudah diuji; branch `feat/T06-beranda-activity-list`)
@@ -280,6 +298,7 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+<<<<<<< HEAD
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -302,6 +321,8 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+=======
+>>>>>>> origin/main
 ## 2026-12-15 — T09 — Dashboard Ormawa
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
@@ -324,6 +345,7 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+<<<<<<< HEAD
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -346,6 +368,8 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+=======
+>>>>>>> origin/main
 ## 2026-12-14 — T05 — AgendaRepository (Supabase + SQLite & poster lokal) & AgendaProvider
 - **Siapa / Pelaksana:** I Gede Pradhana Subawa Deningrat (`2415051030`)
 - **Task & Status:** `T05` (`selesai`, sudah diuji; branch `feat/T05-agenda-repository`)
@@ -373,6 +397,7 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+<<<<<<< HEAD
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -395,6 +420,8 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+=======
+>>>>>>> origin/main
 ## 2026-12-15 — T09 — Dashboard Ormawa
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
@@ -417,6 +444,7 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+<<<<<<< HEAD
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -439,6 +467,8 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+=======
+>>>>>>> origin/main
 ## 2026-12-14 — T04 — Profil Ormawa (deskripsi, logo, kontak)
 - **Siapa / Pelaksana:** Ni Komang Laksmi Kaori (`2415051033`) — Ketua
 - **Task & Status:** `T04` (`selesai`, sudah diuji; branch `feat/T04-profil`)
@@ -462,6 +492,7 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+<<<<<<< HEAD
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -484,6 +515,8 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+=======
+>>>>>>> origin/main
 ## 2026-12-15 — T09 — Dashboard Ormawa
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
@@ -506,6 +539,7 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+<<<<<<< HEAD
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -528,6 +562,8 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+=======
+>>>>>>> origin/main
 ## 2026-12-14 — T03 — Daftar ormawa dan klaim akun
 - **Siapa / Pelaksana:** Ni Komang Laksmi Kaori (`2415051033`) — Ketua
 - **Task & Status:** `T03` (`selesai`, sudah diuji; branch `feat/T03-daftar`)
@@ -551,6 +587,7 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+<<<<<<< HEAD
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -573,6 +610,8 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+=======
+>>>>>>> origin/main
 ## 2026-12-15 — T09 — Dashboard Ormawa
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
@@ -595,6 +634,7 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+<<<<<<< HEAD
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -617,6 +657,8 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+=======
+>>>>>>> origin/main
 ## 2026-12-14 — T02 — Login ormawa, sesi tersimpan, dan keluar akun
 - **Siapa / Pelaksana:** Ni Komang Laksmi Kaori (`2415051033`) — Ketua
 - **Task & Status:** `T02` (`selesai`, sudah diuji; branch `feat/T02-login`)
@@ -642,6 +684,7 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+<<<<<<< HEAD
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -664,6 +707,8 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+=======
+>>>>>>> origin/main
 ## 2026-12-15 — T09 — Dashboard Ormawa
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
@@ -686,6 +731,7 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+<<<<<<< HEAD
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -708,6 +754,8 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+=======
+>>>>>>> origin/main
 ## 2026-12-14 — T01 — Kerangka app, tema, routing, koneksi Supabase, dan layar Welcome
 - **Siapa / Pelaksana:** Ni Komang Laksmi Kaori (`2415051033`) — Ketua
 - **Task & Status:** `T01` (`selesai`, diuji di HP oleh pelaksana; branch `feat/T01-kerangka`)
@@ -734,6 +782,7 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+<<<<<<< HEAD
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -756,6 +805,8 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+=======
+>>>>>>> origin/main
 ## 2026-12-15 — T09 — Dashboard Ormawa
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T09` (`selesai`, sudah diuji; branch `feat/T09-dashboard-ormawa`)
@@ -778,6 +829,7 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+<<<<<<< HEAD
 ## 2026-12-15 — T10 — Form Agenda & Draft Lokal SQLite
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T10` (`selesai`, sudah diuji; branch `feat/T10-form-agenda`)
@@ -800,6 +852,8 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+=======
+>>>>>>> origin/main
 ## [YYYY-MM-DD] — [ID Task: Txx] — [Judul Singkat Task]
 - **Pelaksana:** `<Nama Lengkap> (<NIM>)`
 - **Branch / PR:** `feat/Txx-nama`
