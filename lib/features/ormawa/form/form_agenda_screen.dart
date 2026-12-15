@@ -1,4 +1,8 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/theme/app_colors.dart';
@@ -61,6 +65,9 @@ class _FormAgendaViewState extends State<_FormAgendaView> {
   DateTime? _tanggal;
   TimeOfDay? _jamMulai;
   TimeOfDay? _jamSelesai;
+  Uint8List? _posterBytes;
+  String? _posterExtension;
+  String? _existingPosterUrl;
 
   @override
   void initState() {
@@ -78,6 +85,7 @@ class _FormAgendaViewState extends State<_FormAgendaView> {
       _jamMulai = TimeOfDay(hour: mulaiWita.hour, minute: mulaiWita.minute);
       _jamSelesai =
           TimeOfDay(hour: selesaiWita.hour, minute: selesaiWita.minute);
+      _existingPosterUrl = agenda.posterUrl;
     } else if (draft != null) {
       _judulController.text = draft.judul;
       _lokasiController.text = draft.lokasi;
@@ -109,6 +117,79 @@ class _FormAgendaViewState extends State<_FormAgendaView> {
     _lokasiController.dispose();
     _deskripsiController.dispose();
     super.dispose();
+  }
+
+  Future<void> _showPosterPickerSheet() async {
+    final source = await showModalBottomSheet<ImageSource>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.camera_alt_outlined),
+              title: const Text('Ambil dari Kamera'),
+              onTap: () => Navigator.pop(ctx, ImageSource.camera),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: const Text('Pilih dari Galeri'),
+              onTap: () => Navigator.pop(ctx, ImageSource.gallery),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (source == null || !mounted) return;
+    await _pickAndCompressPoster(source);
+  }
+
+  Future<void> _pickAndCompressPoster(ImageSource source) async {
+    final picker = ImagePicker();
+    final picked = await picker.pickImage(source: source);
+    if (picked == null || !mounted) return;
+
+    Uint8List bytes = await picked.readAsBytes();
+    if (bytes.lengthInBytes > SupabaseOrmawaAgendaFormRepository.maxPosterBytes) {
+      for (final quality in [85, 70, 50, 35]) {
+        final compressed = await FlutterImageCompress.compressWithList(
+          bytes,
+          minWidth: 1280,
+          minHeight: 1280,
+          quality: quality,
+          format: CompressFormat.jpeg,
+        );
+        bytes = compressed;
+        if (bytes.lengthInBytes <= SupabaseOrmawaAgendaFormRepository.maxPosterBytes) {
+          break;
+        }
+      }
+      if (!mounted) return;
+      if (bytes.lengthInBytes > SupabaseOrmawaAgendaFormRepository.maxPosterBytes) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Ukuran poster masih melebihi 1 MB setelah kompresi.'),
+          ),
+        );
+        return;
+      }
+      setState(() {
+        _posterBytes = bytes;
+        _posterExtension = 'jpg';
+      });
+      return;
+    }
+
+    final ext = picked.name.contains('.')
+        ? picked.name.split('.').last.toLowerCase()
+        : 'jpg';
+    setState(() {
+      _posterBytes = bytes;
+      _posterExtension =
+          (ext == 'png' || ext == 'webp' || ext == 'jpeg' || ext == 'jpg')
+              ? ext
+              : 'jpg';
+    });
   }
 
   Future<void> _pickDate() async {
@@ -248,13 +329,9 @@ class _FormAgendaViewState extends State<_FormAgendaView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _PosterPlaceholderBox(
-                    onTap: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Unggah poster akan tersedia di T11.'),
-                        ),
-                      );
-                    },
+                    posterBytes: _posterBytes,
+                    existingPosterUrl: _existingPosterUrl,
+                    onTap: _showPosterPickerSheet,
                   ),
                   const SizedBox(height: 20),
                   const _FieldLabel('Judul agenda'),
@@ -402,6 +479,9 @@ class _FormAgendaViewState extends State<_FormAgendaView> {
                                 jamMulai: _jamMulai,
                                 jamSelesai: _jamSelesai,
                                 lokasi: _lokasiController.text,
+                                posterBytes: _posterBytes,
+                                posterExtension: _posterExtension,
+                                existingPosterUrl: _existingPosterUrl,
                               );
                           if (!context.mounted || !ok) return;
                           ScaffoldMessenger.of(context).showSnackBar(
@@ -440,50 +520,83 @@ class _FormAgendaViewState extends State<_FormAgendaView> {
 }
 
 class _PosterPlaceholderBox extends StatelessWidget {
-  const _PosterPlaceholderBox({required this.onTap});
+  const _PosterPlaceholderBox({
+    required this.onTap,
+    this.posterBytes,
+    this.existingPosterUrl,
+  });
 
   final VoidCallback onTap;
+  final Uint8List? posterBytes;
+  final String? existingPosterUrl;
 
   @override
   Widget build(BuildContext context) {
+    Widget? preview;
+    if (posterBytes != null) {
+      preview = ClipRRect(
+        borderRadius: BorderRadius.circular(14),
+        child: Image.memory(
+          posterBytes!,
+          height: 160,
+          width: double.infinity,
+          fit: BoxFit.cover,
+        ),
+      );
+    } else if (existingPosterUrl != null && existingPosterUrl!.isNotEmpty) {
+      preview = ClipRRect(
+        borderRadius: BorderRadius.circular(14),
+        child: Image.network(
+          existingPosterUrl!,
+          height: 160,
+          width: double.infinity,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+        ),
+      );
+    }
+
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(18),
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+        padding: preview != null
+            ? const EdgeInsets.all(8)
+            : const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(color: AppColors.border, width: 1.5),
         ),
-        child: Column(
-          children: [
-            const CircleAvatar(
-              radius: 24,
-              backgroundColor: AppColors.sky,
-              child: Icon(
-                Icons.camera_alt_outlined,
-                color: AppColors.ftkBlue,
-              ),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              'Tambah poster agenda',
-              style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    color: AppColors.textPrimary,
-                    fontWeight: FontWeight.w700,
+        child: preview ??
+            Column(
+              children: [
+                const CircleAvatar(
+                  radius: 24,
+                  backgroundColor: AppColors.sky,
+                  child: Icon(
+                    Icons.camera_alt_outlined,
+                    color: AppColors.ftkBlue,
                   ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  'Tambah poster agenda',
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        color: AppColors.textPrimary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Dari kamera atau galeri · maks. 1 MB',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: AppColors.textMuted,
+                      ),
+                ),
+              ],
             ),
-            const SizedBox(height: 4),
-            Text(
-              'Dari kamera atau galeri · maks. 1 MB',
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: AppColors.textMuted,
-                  ),
-            ),
-          ],
-        ),
       ),
     );
   }

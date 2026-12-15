@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ftkfo/features/agenda/data/agenda.dart';
@@ -30,6 +32,22 @@ class _FakeFormRepository implements OrmawaAgendaFormRepository {
   DateTime? lastMulaiUtc;
   DateTime? lastSelesaiUtc;
 
+  String? deletedOldPosterUrl;
+
+  @override
+  Future<String> uploadPoster({
+    required Uint8List bytes,
+    required String extension,
+  }) async {
+    if (error != null) throw error!;
+    return 'https://example.com/poster/new.jpg';
+  }
+
+  @override
+  Future<void> deletePosterByUrl(String posterUrl) async {
+    deletedOldPosterUrl = posterUrl;
+  }
+
   @override
   Future<Agenda> createAgenda({
     required String judul,
@@ -37,6 +55,7 @@ class _FakeFormRepository implements OrmawaAgendaFormRepository {
     required DateTime mulaiUtc,
     required DateTime selesaiUtc,
     required String lokasi,
+    String? posterUrl,
   }) async {
     if (error != null) throw error!;
     lastMulaiUtc = mulaiUtc;
@@ -61,6 +80,7 @@ class _FakeFormRepository implements OrmawaAgendaFormRepository {
     required DateTime mulaiUtc,
     required DateTime selesaiUtc,
     required String lokasi,
+    String? posterUrl,
   }) async {
     if (error != null) throw error!;
     lastMulaiUtc = mulaiUtc;

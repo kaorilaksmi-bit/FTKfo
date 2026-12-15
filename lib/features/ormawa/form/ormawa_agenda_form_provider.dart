@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 
 import '../../agenda/data/agenda.dart';
@@ -90,7 +92,8 @@ class OrmawaAgendaFormProvider extends ChangeNotifier {
     await _draftStore.saveDraft(draft);
   }
 
-  /// Menyimpan agenda ke Supabase (tambah atau ubah) lalu menghapus draft lokal jika berhasil.
+  /// Menyimpan agenda ke Supabase (tambah atau ubah), mengunggah poster jika ada,
+  /// lalu menghapus draft lokal dan poster lama jika berhasil.
   Future<bool> submit({
     String? agendaId,
     required String judul,
@@ -99,6 +102,9 @@ class OrmawaAgendaFormProvider extends ChangeNotifier {
     required TimeOfDay? jamMulai,
     required TimeOfDay? jamSelesai,
     required String lokasi,
+    Uint8List? posterBytes,
+    String? posterExtension,
+    String? existingPosterUrl,
   }) async {
     final validationError = validateInput(
       judul: judul,
@@ -121,6 +127,14 @@ class OrmawaAgendaFormProvider extends ChangeNotifier {
       final mulaiUtc = witaToUtc(tanggal!, jamMulai!);
       final selesaiUtc = witaToUtc(tanggal, jamSelesai!);
 
+      String? uploadedPosterUrl;
+      if (posterBytes != null && posterExtension != null) {
+        uploadedPosterUrl = await _repository.uploadPoster(
+          bytes: posterBytes,
+          extension: posterExtension,
+        );
+      }
+
       if (agendaId == null) {
         await _repository.createAgenda(
           judul: judul.trim(),
@@ -128,6 +142,7 @@ class OrmawaAgendaFormProvider extends ChangeNotifier {
           mulaiUtc: mulaiUtc,
           selesaiUtc: selesaiUtc,
           lokasi: lokasi.trim(),
+          posterUrl: uploadedPosterUrl,
         );
       } else {
         await _repository.updateAgenda(
@@ -137,7 +152,13 @@ class OrmawaAgendaFormProvider extends ChangeNotifier {
           mulaiUtc: mulaiUtc,
           selesaiUtc: selesaiUtc,
           lokasi: lokasi.trim(),
+          posterUrl: uploadedPosterUrl,
         );
+        if (uploadedPosterUrl != null &&
+            existingPosterUrl != null &&
+            existingPosterUrl.isNotEmpty) {
+          await _repository.deletePosterByUrl(existingPosterUrl);
+        }
       }
 
       await _draftStore.clearDraft();

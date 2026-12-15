@@ -63,4 +63,30 @@ class OrmawaDashboardProvider extends ChangeNotifier {
 
   /// Mencoba memuat ulang dashboard setelah terjadi kegagalan.
   Future<void> retry() => loadDashboard();
+
+  /// Menghapus agenda milik ormawa yang sedang login.
+  Future<bool> deleteAgenda(OrmawaAgendaItem item) async {
+    _errorMessage = null;
+    try {
+      await _repository.deleteAgenda(
+        agendaId: item.agenda.id,
+        posterUrl: item.agenda.posterUrl,
+      );
+      _agendas =
+          _agendas.where((e) => e.agenda.id != item.agenda.id).toList();
+      _status = _agendas.isEmpty
+          ? OrmawaDashboardStatus.kosong
+          : OrmawaDashboardStatus.data;
+      notifyListeners();
+      return true;
+    } on OrmawaDashboardFailure catch (e) {
+      _errorMessage = e.message;
+      notifyListeners();
+      return false;
+    } catch (_) {
+      _errorMessage = 'Terjadi kesalahan saat menghapus agenda.';
+      notifyListeners();
+      return false;
+    }
+  }
 }
