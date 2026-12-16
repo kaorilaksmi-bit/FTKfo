@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ftkfo/features/agenda/data/agenda.dart';
 import 'package:ftkfo/features/agenda/data/agenda_repository.dart';
@@ -239,6 +241,96 @@ void main() {
         () => repo.fetchAgendas(),
         throwsA(isA<AgendaFailure>()),
       );
+    });
+
+    test('same posterUrl is not re-downloaded when local poster exists',
+        () async {
+      final now = DateTime.utc(2026, 12, 14, 10, 0);
+      final cachedItem = _makeAgenda(
+        id: 'a1',
+        mulai: now.add(const Duration(days: 1)),
+        selesai: now.add(const Duration(days: 1, hours: 2)),
+        posterUrl: 'https://example.com/p1.jpg',
+        posterLocalPath: '/local/posters/a1_p1.jpg',
+      );
+      final remoteItem = _makeAgenda(
+        id: 'a1',
+        mulai: now.add(const Duration(days: 1)),
+        selesai: now.add(const Duration(days: 1, hours: 2)),
+        posterUrl: 'https://example.com/p1.jpg',
+      );
+
+      final posterStorage = _FakePosterStorage()
+        ..existingPaths.add('/local/posters/a1_p1.jpg');
+      final repo = SupabaseAgendaRepository(
+        remoteDataSource: _FakeRemoteDataSource(agendas: [remoteItem]),
+        localCache: _InMemoryLocalCache([cachedItem]),
+        posterStorage: posterStorage,
+        isOnlineChecker: () async => true,
+        nowProvider: () => now,
+      );
+
+      final result = await repo.fetchAgendas();
+
+      expect(posterStorage.downloadedUrls, isEmpty);
+      expect(result.agendas.single.posterLocalPath, '/local/posters/a1_p1.jpg');
+    });
+  });
+
+  group('LocalPosterStorage.downloadPoster', () {
+    test(
+        'different URLs produce different local paths and clean up old poster after new save',
+        () async {
+      final tempDir = Directory.systemTemp.createTempSync('agenda_poster_dl_');
+      addTearDown(() {
+        try {
+          if (tempDir.existsSync()) tempDir.deleteSync(recursive: true);
+        } catch (_) {}
+      });
+
+      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(() async => server.close(force: true));
+      server.listen((req) async {
+        if (req.uri.path.endsWith('fail.jpg')) {
+          req.response.statusCode = HttpStatus.internalServerError;
+          await req.response.close();
+          return;
+        }
+        req.response.statusCode = HttpStatus.ok;
+        req.response.add([1, 2, 3, 4]);
+        await req.response.close();
+      });
+
+      final storage = LocalPosterStorage(
+        baseDirectoryProvider: () async => tempDir,
+      );
+
+      final path1 = await storage.downloadPoster(
+        agendaId: 'a1',
+        posterUrl: 'http://127.0.0.1:${server.port}/poster_v1.jpg',
+      );
+      expect(path1, isNotNull);
+      expect(path1!, endsWith('a1_poster_v1.jpg'));
+      expect(File(path1).existsSync(), isTrue);
+
+      // Failed download does not delete existing poster_v1 file.
+      final failedPath = await storage.downloadPoster(
+        agendaId: 'a1',
+        posterUrl: 'http://127.0.0.1:${server.port}/fail.jpg',
+      );
+      expect(failedPath, isNull);
+      expect(File(path1).existsSync(), isTrue);
+
+      // New URL saves new file and deletes old poster_v1 file.
+      final path2 = await storage.downloadPoster(
+        agendaId: 'a1',
+        posterUrl: 'http://127.0.0.1:${server.port}/poster_v2.jpg',
+      );
+      expect(path2, isNotNull);
+      expect(path2!, endsWith('a1_poster_v2.jpg'));
+      expect(path2, isNot(path1));
+      expect(File(path2).existsSync(), isTrue);
+      expect(File(path1).existsSync(), isFalse);
     });
   });
 }
