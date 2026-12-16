@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../community/presentation/detail_ormawa_screen.dart';
 import '../data/agenda.dart';
 import 'agenda_provider.dart';
 import 'agenda_shared_widgets.dart';
@@ -15,10 +17,12 @@ class BerandaScreen extends StatelessWidget {
   const BerandaScreen({
     super.key,
     this.onOpenActivityList,
+    this.onOpenCommunity,
     this.nowProvider,
   });
 
   final VoidCallback? onOpenActivityList;
+  final VoidCallback? onOpenCommunity;
   final DateTime Function()? nowProvider;
 
   @override
@@ -89,9 +93,7 @@ class BerandaScreen extends StatelessWidget {
             context,
             title: 'Ormawa FTK',
             actionLabel: 'Semua',
-            onAction: () {
-              // TODO(T13): Arahkan ke tab/layar Community (daftar 5 ormawa).
-            },
+            onAction: onOpenCommunity,
           ),
           const SizedBox(height: 12),
           SizedBox(
@@ -106,7 +108,14 @@ class BerandaScreen extends StatelessWidget {
                 return InkWell(
                   borderRadius: BorderRadius.circular(16),
                   onTap: () {
-                    // TODO(T13): Buka Detail Ormawa untuk item terpilih.
+                    Navigator.of(context).pushNamed(
+                      AppRoutes.detailOrmawa,
+                      arguments: DetailOrmawaArgs(
+                        ormawaId: item.id,
+                        ormawaNama: item.nama,
+                        nowProvider: nowProvider,
+                      ),
+                    );
                   },
                   child: SizedBox(
                     width: 68,

@@ -4,6 +4,7 @@ import '../../features/agenda/presentation/agenda_guest_shell_screen.dart';
 import '../../features/auth/presentation/daftar_ormawa_screen.dart';
 import '../../features/auth/presentation/login_ormawa_screen.dart';
 import '../../features/auth/presentation/welcome_screen.dart';
+import '../../features/community/presentation/detail_ormawa_screen.dart';
 import '../../features/ormawa/dashboard/ormawa_dashboard_screen.dart';
 import '../../features/ormawa/profil/profil_ormawa_screen.dart';
 import '../theme/app_colors.dart';
@@ -25,6 +26,18 @@ class AppRouter {
         return MaterialPageRoute<void>(
           settings: settings,
           builder: (_) => const AgendaGuestShellScreen(),
+        );
+      case AppRoutes.detailOrmawa:
+        final args = settings.arguments;
+        final detailArgs = args is DetailOrmawaArgs ? args : null;
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => DetailOrmawaScreen(
+            ormawa: detailArgs?.ormawa,
+            ormawaId: detailArgs?.ormawaId,
+            ormawaNama: detailArgs?.ormawaNama,
+            nowProvider: detailArgs?.nowProvider,
+          ),
         );
       case AppRoutes.ormawaLogin:
         return MaterialPageRoute<void>(

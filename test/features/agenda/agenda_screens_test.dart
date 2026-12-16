@@ -8,6 +8,9 @@ import 'package:ftkfo/features/agenda/presentation/agenda_guest_shell_screen.dar
 import 'package:ftkfo/features/agenda/presentation/agenda_provider.dart';
 import 'package:ftkfo/features/agenda/presentation/beranda_screen.dart';
 import 'package:ftkfo/features/agenda/presentation/ormawa_avatar.dart';
+import 'package:ftkfo/features/community/data/community_ormawa.dart';
+import 'package:ftkfo/features/community/data/community_repository.dart';
+import 'package:ftkfo/features/community/presentation/community_provider.dart';
 import 'package:provider/provider.dart';
 
 class _FakeAgendaRepository extends AgendaRepository {
@@ -177,7 +180,7 @@ void main() {
   });
 
   group('AgendaGuestShellScreen', () {
-    testWidgets('switches across 4 tabs and shows placeholder on T13/T14 tabs',
+    testWidgets('switches across 4 tabs and shows Community on T13 and placeholder on T14',
         (tester) async {
       final repo = _FakeAgendaRepository(
         result: AgendaFetchResult(
@@ -186,10 +189,16 @@ void main() {
         ),
       );
       final provider = AgendaProvider(repo);
+      final communityProvider = CommunityProvider(_StubCommunityRepository());
 
       await tester.pumpWidget(
-        ChangeNotifierProvider<AgendaProvider>.value(
-          value: provider,
+        MultiProvider(
+          providers: [
+            ChangeNotifierProvider<AgendaProvider>.value(value: provider),
+            ChangeNotifierProvider<CommunityProvider>.value(
+              value: communityProvider,
+            ),
+          ],
           child: MaterialApp(
             theme: AppTheme.light(useGoogleFonts: false),
             home: AgendaGuestShellScreen(nowProvider: () => fixedNow),
@@ -206,11 +215,23 @@ void main() {
 
       await tester.tap(find.text('Komunitas'));
       await tester.pumpAndSettle();
-      expect(find.text('Segera hadir'), findsWidgets);
+      expect(find.text('Community'), findsOneWidget);
 
       await tester.tap(find.text('Tersimpan'));
       await tester.pumpAndSettle();
       expect(find.text('Segera hadir'), findsWidgets);
     });
   });
+}
+
+class _StubCommunityRepository implements CommunityRepository {
+  @override
+  Future<List<CommunityOrmawa>> readCachedOrmawa() async => const [
+        CommunityOrmawa(id: '1', nama: 'BEM FTK', deskripsi: 'BEM'),
+      ];
+
+  @override
+  Future<List<CommunityOrmawa>> fetchAndCacheOrmawa() async => const [
+        CommunityOrmawa(id: '1', nama: 'BEM FTK', deskripsi: 'BEM'),
+      ];
 }
