@@ -3220,3 +3220,23 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
   - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> ubah logo di **Profil Ormawa** lalu cek **Profil**, **Dashboard**, dan **Beranda**; uji juga mematikan lalu menyalakan internet di layar Profil, pilih logo, lalu tekan **"Simpan Perubahan"**.
 
 ---
+
+## 2026-12-16 — T14 poster batal Tertarik + T11 hapus agenda selesai
+- **Siapa / Pelaksana:** I Gede Pradhana Subawa Deningrat (`2415051030`)
+- **Task & Status:** `T14` & `T11` (`selesai`, sudah diuji; branch `fix/T14-poster-hilang-batal-tertarik`)
+- **Tanggal:** 2026-12-16
+- **Penyebab:**
+  - Saat batal `Tertarik`, `toggleTertarik` memanggil `deletePoster` dengan `posterLocalPath` milik cache umum (`agenda_posters/`) sehingga file cache ikut terhapus, dan `AgendaPosterImage` tidak jatuh ke `posterUrl` ketika file lokal hilang; selain itu `downloadPoster` dan `savePosterForAgenda` memakai nama file tetap `<agendaId>.<ext>` sehingga poster baru tertahan `ImageCache` Flutter.
+  - Pada Dashboard Ormawa, kartu agenda berstatus `Selesai` tidak memiliki tombol hapus.
+- **Yang Berubah:**
+  - `LocalSavedPosterStorage.deletePoster` (`lib/features/saved/data/saved_local_store.dart`): membatasi penghapusan hanya di dalam `saved_posters` dengan `package:path`, serta mengenali pola nama lama `<agendaId>` dan nama baru `<agendaId>_...`.
+  - `LocalPosterStorage.downloadPoster` (`lib/features/agenda/data/agenda_repository.dart`) & `LocalSavedPosterStorage.savePosterForAgenda` (`saved_local_store.dart`): menyimpan file lokal sebagai `<agendaId>_<nama_file_URL>.<ext>` dan menghapus file lama milik `agendaId` hanya setelah file baru berhasil tersimpan.
+  - `AgendaPosterImage` (`lib/features/agenda/presentation/agenda_shared_widgets.dart`): jatuh ke `Image.network(posterUrl)` bila file lokal tidak ada/gagal dimuat.
+  - `_OrmawaAgendaCard` & `_confirmAndDelete` (`lib/features/ormawa/dashboard/ormawa_dashboard_screen.dart`): menambahkan tombol hapus pada kartu `Selesai` (tanpa tombol edit) dengan kalimat konfirmasi *"Agenda ini juga akan hilang dari Agenda Saya pengunjung."* serta penurunan hitungan `Selesai` lewat `provider.deleteAgenda` (agenda yang dihapus juga hilang dari **Agenda Saya** pengunjung saat sinkron berikutnya).
+  - Unit & widget test di `test/features/saved/saved_repository_test.dart`, `test/features/agenda/agenda_poster_image_test.dart`, `test/features/agenda/agenda_repository_test.dart`, dan `test/features/ormawa/dashboard/ormawa_dashboard_screen_test.dart`.
+- **Cara Mencoba:**
+  - Buka **Detail Agenda**, tekan **Tertarik** lalu batalkan -> poster agenda tetap tampil di **Detail Agenda**, **Beranda**, dan **Activity List**.
+  - Ganti poster agenda dari **Form Agenda** -> cek tampilan mahasiswa (**Beranda**/**Detail Agenda**/**Agenda Saya**) menampilkan poster baru.
+  - Di **Dashboard Ormawa**, ketuk ikon hapus pada kartu agenda `Selesai`, cek dialog peringatan bahwa agenda juga akan hilang dari **Agenda Saya** pengunjung, konfirmasi hapus, dan pastikan kartu hilang serta hitungan `Selesai` berkurang satu.
+
+---
