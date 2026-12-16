@@ -240,7 +240,7 @@ void main() {
 
       remote.toggleResult = const ToggleTertarikResult(tertarik: true, total: 1);
       await repo.toggleTertarik(cachedAgenda);
-      final savedFile = File('${tempDir.path}/saved_posters/a1.jpg');
+      final savedFile = File(local.saved['a1']!.posterLocalPath!);
       expect(await savedFile.exists(), isTrue);
 
       remote.toggleResult = const ToggleTertarikResult(tertarik: false, total: 0);
@@ -277,6 +277,68 @@ void main() {
 
       expect(await outsideFile.exists(), isTrue);
       expect(await savedFile.exists(), isFalse);
+    });
+
+    test('savePosterForAgenda produces different path per URL and removes old file',
+        () async {
+      final tempDir = Directory.systemTemp.createTempSync('saved_poster_url_');
+      addTearDown(() {
+        try {
+          if (tempDir.existsSync()) tempDir.deleteSync(recursive: true);
+        } catch (_) {}
+      });
+
+      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(() async => server.close(force: true));
+      server.listen((req) async {
+        req.response.statusCode = HttpStatus.ok;
+        req.response.add([1, 2, 3]);
+        await req.response.close();
+      });
+
+      final storage = LocalSavedPosterStorage(
+        baseDirectoryProvider: () async => tempDir,
+      );
+
+      final path1 = await storage.savePosterForAgenda(
+        Agenda(
+          id: 'a1',
+          ormawaId: 'o1',
+          judul: 'J',
+          deskripsi: '',
+          mulai: DateTime.utc(2026, 12, 20),
+          selesai: DateTime.utc(2026, 12, 20, 2),
+          lokasi: 'FTK',
+          posterUrl: 'http://127.0.0.1:${server.port}/poster_1.jpg',
+          updatedAt: DateTime.utc(2026, 12, 20),
+        ),
+      );
+      expect(path1, isNotNull);
+      expect(path1!, endsWith('a1_poster_1.jpg'));
+      expect(File(path1).existsSync(), isTrue);
+
+      final path2 = await storage.savePosterForAgenda(
+        Agenda(
+          id: 'a1',
+          ormawaId: 'o1',
+          judul: 'J',
+          deskripsi: '',
+          mulai: DateTime.utc(2026, 12, 20),
+          selesai: DateTime.utc(2026, 12, 20, 2),
+          lokasi: 'FTK',
+          posterUrl: 'http://127.0.0.1:${server.port}/poster_2.jpg',
+          updatedAt: DateTime.utc(2026, 12, 20),
+        ),
+      );
+      expect(path2, isNotNull);
+      expect(path2!, endsWith('a1_poster_2.jpg'));
+      expect(path2, isNot(path1));
+      expect(File(path2).existsSync(), isTrue);
+      expect(File(path1).existsSync(), isFalse);
+
+      // deletePoster recognizes <agendaId>_... name inside saved_posters.
+      await storage.deletePoster(agendaId: 'a1');
+      expect(File(path2).existsSync(), isFalse);
     });
   });
 }

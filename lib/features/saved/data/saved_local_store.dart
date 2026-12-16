@@ -39,6 +39,9 @@ class LocalSavedPosterStorage implements SavedPosterStorage {
   @override
   Future<String?> savePosterForAgenda(Agenda agenda) async {
     final dir = await _posterDir();
+    final rawUrl = agenda.posterUrl?.trim();
+    final urlUri =
+        (rawUrl != null && rawUrl.isNotEmpty) ? Uri.tryParse(rawUrl) : null;
 
     // 1. Jika sudah ada salinan poster lokal yang valid (mis. dari cached_agenda), salin ke folder saved_posters.
     final sourcePath = agenda.posterLocalPath?.trim();
@@ -48,23 +51,31 @@ class LocalSavedPosterStorage implements SavedPosterStorage {
         final ext = p.extension(sourcePath).isEmpty
             ? '.jpg'
             : p.extension(sourcePath);
-        final targetPath = p.join(dir.path, '${agenda.id}$ext');
-        if (sourcePath == targetPath) return targetPath;
-        await sourceFile.copy(targetPath);
+        final fileName = _buildSavedFileName(
+          agendaId: agenda.id,
+          urlPath: urlUri?.path,
+          fallbackBase: p.basenameWithoutExtension(sourcePath),
+          ext: ext,
+        );
+        final targetPath = p.join(dir.path, fileName);
+        if (!p.equals(p.normalize(sourcePath), p.normalize(targetPath))) {
+          await sourceFile.copy(targetPath);
+        }
+        await _deleteOldAgendaFiles(
+          dir: dir,
+          agendaId: agenda.id,
+          keepPath: targetPath,
+        );
         return targetPath;
       }
     }
 
     // 2. Jika belum ada file lokal, unduh dari posterUrl bila tersedia.
-    final rawUrl = agenda.posterUrl?.trim();
-    if (rawUrl == null || rawUrl.isEmpty) return null;
-
-    final uri = Uri.tryParse(rawUrl);
-    if (uri == null || !uri.hasScheme) return null;
+    if (urlUri == null || !urlUri.hasScheme) return null;
 
     final client = _httpClientFactory();
     try {
-      final request = await client.getUrl(uri);
+      final request = await client.getUrl(urlUri);
       final response = await request.close();
       if (response.statusCode < 200 || response.statusCode >= 300) {
         return null;
@@ -76,9 +87,21 @@ class LocalSavedPosterStorage implements SavedPosterStorage {
       }
       if (bytes.isEmpty) return null;
 
-      final ext = p.extension(uri.path).isEmpty ? '.jpg' : p.extension(uri.path);
-      final targetPath = p.join(dir.path, '${agenda.id}$ext');
+      final ext = p.extension(urlUri.path).isEmpty
+          ? '.jpg'
+          : p.extension(urlUri.path);
+      final fileName = _buildSavedFileName(
+        agendaId: agenda.id,
+        urlPath: urlUri.path,
+        ext: ext,
+      );
+      final targetPath = p.join(dir.path, fileName);
       await File(targetPath).writeAsBytes(bytes, flush: true);
+      await _deleteOldAgendaFiles(
+        dir: dir,
+        agendaId: agenda.id,
+        keepPath: targetPath,
+      );
       return targetPath;
     } catch (_) {
       return null;
@@ -105,8 +128,51 @@ class LocalSavedPosterStorage implements SavedPosterStorage {
       }
 
       await for (final entity in dir.list()) {
-        if (entity is File &&
-            p.basenameWithoutExtension(entity.path) == agendaId) {
+        if (entity is File && _belongsToAgenda(entity.path, agendaId)) {
+          await entity.delete();
+        }
+      }
+    } catch (_) {
+      // Best-effort cleanup.
+    }
+  }
+
+  static bool _belongsToAgenda(String filePath, String agendaId) {
+    final base = p.basenameWithoutExtension(filePath);
+    return base == agendaId || base.startsWith('${agendaId}_');
+  }
+
+  static String _buildSavedFileName({
+    required String agendaId,
+    String? urlPath,
+    String? fallbackBase,
+    required String ext,
+  }) {
+    var rawBase = '';
+    if (urlPath != null && urlPath.trim().isNotEmpty) {
+      rawBase = p.basenameWithoutExtension(urlPath).trim();
+    } else if (fallbackBase != null && fallbackBase.trim().isNotEmpty) {
+      rawBase = fallbackBase.trim();
+      if (rawBase.startsWith('${agendaId}_')) {
+        rawBase = rawBase.substring(agendaId.length + 1);
+      }
+    }
+    final safeBase = rawBase.replaceAll(RegExp(r'[^a-zA-Z0-9_-]'), '_');
+    final token = safeBase.isEmpty ? 'poster' : safeBase;
+    return '${agendaId}_$token$ext';
+  }
+
+  Future<void> _deleteOldAgendaFiles({
+    required Directory dir,
+    required String agendaId,
+    required String keepPath,
+  }) async {
+    try {
+      final normalizedKeep = p.normalize(keepPath);
+      await for (final entity in dir.list()) {
+        if (entity is! File) continue;
+        if (p.equals(p.normalize(entity.path), normalizedKeep)) continue;
+        if (_belongsToAgenda(entity.path, agendaId)) {
           await entity.delete();
         }
       }

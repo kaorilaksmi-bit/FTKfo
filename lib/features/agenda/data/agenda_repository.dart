@@ -231,9 +231,15 @@ class LocalPosterStorage implements PosterStorage {
       }
 
       final ext = _extractExtension(uri.path);
-      final filePath = p.join(posterDir.path, '$agendaId$ext');
+      final fileName = _buildPosterFileName(agendaId, uri.path, ext);
+      final filePath = p.join(posterDir.path, fileName);
       final file = File(filePath);
       await file.writeAsBytes(bytes, flush: true);
+      await _deleteOtherAgendaPosters(
+        posterDir: posterDir,
+        agendaId: agendaId,
+        keepPath: filePath,
+      );
       return filePath;
     } catch (_) {
       return null;
@@ -272,6 +278,33 @@ class LocalPosterStorage implements PosterStorage {
       return ext;
     }
     return '.jpg';
+  }
+
+  String _buildPosterFileName(String agendaId, String urlPath, String ext) {
+    final rawBase = p.basenameWithoutExtension(urlPath).trim();
+    final safeBase = rawBase.replaceAll(RegExp(r'[^a-zA-Z0-9_-]'), '_');
+    final token = safeBase.isEmpty ? 'poster' : safeBase;
+    return '${agendaId}_$token$ext';
+  }
+
+  Future<void> _deleteOtherAgendaPosters({
+    required Directory posterDir,
+    required String agendaId,
+    required String keepPath,
+  }) async {
+    try {
+      final normalizedKeep = p.normalize(keepPath);
+      await for (final entity in posterDir.list()) {
+        if (entity is! File) continue;
+        if (p.equals(p.normalize(entity.path), normalizedKeep)) continue;
+        final base = p.basenameWithoutExtension(entity.path);
+        if (base == agendaId || base.startsWith('${agendaId}_')) {
+          await entity.delete();
+        }
+      }
+    } catch (_) {
+      // Best-effort cleanup.
+    }
   }
 }
 
