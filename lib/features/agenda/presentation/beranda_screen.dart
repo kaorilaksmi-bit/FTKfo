@@ -8,6 +8,7 @@ import 'agenda_shared_widgets.dart';
 import 'agenda_wita_helper.dart';
 import 'cari_agenda_screen.dart';
 import 'detail_agenda_screen.dart';
+import 'ormawa_avatar.dart';
 
 /// Layar Beranda mahasiswa (tamu) yang menampilkan agenda aktif terdekat dan 5 ormawa FTK.
 class BerandaScreen extends StatelessWidget {
@@ -19,14 +20,6 @@ class BerandaScreen extends StatelessWidget {
 
   final VoidCallback? onOpenActivityList;
   final DateTime Function()? nowProvider;
-
-  static const List<({String name, IconData icon})> _ormawaItems = [
-    (name: 'BEM FTK', icon: Icons.account_balance_rounded),
-    (name: 'HMJ TI', icon: Icons.computer_rounded),
-    (name: 'HMJ TEK-IN', icon: Icons.precision_manufacturing_rounded),
-    (name: 'Study Club', icon: Icons.menu_book_rounded),
-    (name: 'POKJA', icon: Icons.groups_rounded),
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -106,10 +99,10 @@ class BerandaScreen extends StatelessWidget {
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              itemCount: _ormawaItems.length,
+              itemCount: provider.ormawaList.length,
               separatorBuilder: (_, _) => const SizedBox(width: 16),
               itemBuilder: (context, index) {
-                final item = _ormawaItems[index];
+                final item = provider.ormawaList[index];
                 return InkWell(
                   borderRadius: BorderRadius.circular(16),
                   onTap: () {
@@ -119,18 +112,15 @@ class BerandaScreen extends StatelessWidget {
                     width: 68,
                     child: Column(
                       children: [
-                        CircleAvatar(
+                        OrmawaAvatar(
+                          nama: item.nama,
+                          logoUrl: item.logoUrl,
+                          updatedAt: item.updatedAt,
                           radius: 26,
-                          backgroundColor: AppColors.sky,
-                          child: Icon(
-                            item.icon,
-                            color: AppColors.ftkBlue,
-                            size: 24,
-                          ),
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          item.name,
+                          item.nama,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.center,

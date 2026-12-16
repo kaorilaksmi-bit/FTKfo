@@ -8,7 +8,7 @@ import 'package:ftkfo/features/agenda/presentation/beranda_screen.dart';
 import 'package:ftkfo/features/agenda/presentation/cari_agenda_screen.dart';
 import 'package:provider/provider.dart';
 
-class _FakeAgendaRepository implements AgendaRepository {
+class _FakeAgendaRepository extends AgendaRepository {
   _FakeAgendaRepository({
     this.result = const AgendaFetchResult(
       agendas: <Agenda>[],

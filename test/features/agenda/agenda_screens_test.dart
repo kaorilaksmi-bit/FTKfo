@@ -7,9 +7,10 @@ import 'package:ftkfo/features/agenda/presentation/activity_list_screen.dart';
 import 'package:ftkfo/features/agenda/presentation/agenda_guest_shell_screen.dart';
 import 'package:ftkfo/features/agenda/presentation/agenda_provider.dart';
 import 'package:ftkfo/features/agenda/presentation/beranda_screen.dart';
+import 'package:ftkfo/features/agenda/presentation/ormawa_avatar.dart';
 import 'package:provider/provider.dart';
 
-class _FakeAgendaRepository implements AgendaRepository {
+class _FakeAgendaRepository extends AgendaRepository {
   _FakeAgendaRepository({
     this.result = const AgendaFetchResult(
       agendas: <Agenda>[],
@@ -102,6 +103,8 @@ void main() {
       expect(find.text('Seminar Sore Aktif'), findsOneWidget);
       expect(find.text('Workshop Pagi Selesai'), findsNothing);
       expect(find.text('BEM FTK'), findsOneWidget);
+      expect(find.byType(OrmawaAvatar), findsNWidgets(5));
+      expect(find.text('BEM'), findsOneWidget);
       await tester.scrollUntilVisible(
         find.text('Tekan Tertarik, dapat pengingat'),
         200,

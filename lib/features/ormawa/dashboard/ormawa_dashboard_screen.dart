@@ -104,8 +104,13 @@ class _OrmawaDashboardView extends StatelessWidget {
             totalTertarik: totalTertarik,
             selesaiCount: selesaiCount,
             isAuthLoading: auth.isLoading,
-            onProfileTap: () =>
-                Navigator.pushNamed(context, AppRoutes.ormawaProfile),
+            onProfileTap: () async {
+              await Navigator.pushNamed(context, AppRoutes.ormawaProfile);
+              if (!context.mounted) return;
+              context
+                  .read<OrmawaDashboardProvider>()
+                  .loadDashboard(silent: true);
+            },
             onLogoutTap: () async {
               final ok = await context.read<AuthProvider>().signOut();
               if (!context.mounted || !ok) return;

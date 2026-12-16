@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ftkfo/features/agenda/data/agenda.dart';
 import 'package:ftkfo/features/agenda/data/agenda_repository.dart';
 
-class _FakeRemoteDataSource implements AgendaRemoteDataSource {
+class _FakeRemoteDataSource extends AgendaRemoteDataSource {
   _FakeRemoteDataSource({this.agendas = const <Agenda>[], this.error});
 
   List<Agenda> agendas;

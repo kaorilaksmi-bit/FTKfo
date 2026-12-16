@@ -3098,3 +3098,33 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+
+## 2026-12-16 — revisi T06: logo ormawa di Beranda
+- **Siapa / Pelaksana:** I Gede Pradhana Subawa Deningrat (`2415051030`)
+- **Task & Status:** `revisi T06: logo ormawa di Beranda` (`selesai`, sudah diuji; branch `fix/T06-logo-ormawa-beranda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Model `OrmawaSummary` (`lib/features/agenda/data/ormawa_summary.dart`) dan `fetchOrmawaList()` pada `AgendaRepository` / `SupabaseAgendaRepository` untuk membaca `id, nama, logo_url, updated_at` dari tabel publik `ormawa` (tanpa membuat tabel cache `cached_ormawa` milik `T13`).
+  - `AgendaProvider` memuat daftar ormawa di `loadAgendas()` (termasuk saat tarik-untuk-segarkan `RefreshIndicator`); bila gagal/offline tetap mempertahankan daftar agenda dan jatuh ke 5 ormawa baku tanpa logo (inisial).
+  - Widget `OrmawaAvatar` (`lib/features/agenda/presentation/ormawa_avatar.dart`): menampilkan `Image.network` bulat dengan parameter versi `?v=<updated_at_ms>` (atau `&v=`) agar logo baru tidak tertahan cache, serta fallback lingkaran berwarna & inisial (`BEM`, `TI`, `TK`, `SC`, `PJ`, atau inisial otomatis) saat logo kosong, loading, atau gagal/offline.
+  - `BerandaScreen` memakai `provider.ormawaList` + `OrmawaAvatar` (ketuk lingkaran & `"Semua"` tetap `TODO(T13)`).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env` -> **"Mulai Jelajahi"** -> lihat baris **"Ormawa FTK"** di **Beranda**, tarik untuk refresh saat online untuk memuat logo terbaru, atau matikan internet untuk melihat fallback inisial.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru atau package baru).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `OrmawaAvatar` (`lib/features/agenda/presentation/ormawa_avatar.dart`) boleh dipakai oleh pemilik `T13` untuk layar **Community** dan **Detail Ormawa**.
+  - `OrmawaSummary` (`lib/features/agenda/data/ormawa_summary.dart`) dan `AgendaProvider.ormawaList`.
+
+---
+
+## 2026-12-16 — perbaikan T04: Profil Ormawa
+- **Siapa / Pelaksana:** I Gede Pradhana Subawa Deningrat (`2415051030`)
+- **Task & Status:** `perbaikan T04: Profil Ormawa` (`selesai`, sudah diuji di device; branch `fix/T06-logo-ormawa-beranda`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - (a) `uploadLogo` di `ormawa_profile_repository.dart` kini mengunggah ke nama file unik `<ormawaId>/logo_<milidetik>.<ext>` dan `saveProfile` di `ormawa_profile_provider.dart` menghapus file logo lama di bucket `logo` secara best-effort, sehingga logo baru langsung tampil di **Profil Ormawa**, **Dashboard Ormawa**, dan **Beranda**; `OrmawaDashboardScreen` memanggil `loadDashboard(silent: true)` setelah kembali dari layar Profil.
+  - (b) Saat `loadProfile()` gagal (offline), `ProfilOrmawaScreen` menampilkan kartu gagal dengan tombol `"Coba lagi"` serta menonaktifkan pemilihan logo dan tombol Simpan sampai profil termuat; `saveProfile()` mencoba `loadProfile()` dulu bila `_profile` masih `null`; `ormawa_profile_repository.dart` melakukan satu kali retry otomatis untuk kegagalan jaringan sesaat (`SocketException`/`TimeoutException`/`ClientException`, bukan `'Akses ditolak'`/validasi); kegagalan simpan tampil via `SnackBar` sekaligus kotak merah (dengan auto-scroll); file logo baru yang sudah terunggah dibersihkan best-effort bila `updateProfile` gagal sementara `pendingLogoBytes` tetap dipertahankan.
+  - **Catatan lingkup:** Perubahan ini menyentuh `lib/features/ormawa/profil/` dan `lib/features/ormawa/dashboard/` (milik rekan, disetujui oleh pengguna) serta `test/features/ormawa/profil/`, tanpa migrasi Supabase maupun package baru.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, login ormawa -> ubah logo di **Profil Ormawa** lalu cek **Profil**, **Dashboard**, dan **Beranda**; uji juga mematikan lalu menyalakan internet di layar Profil, pilih logo, lalu tekan **"Simpan Perubahan"**.
+
+---

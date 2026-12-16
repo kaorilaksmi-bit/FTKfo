@@ -35,10 +35,15 @@ class OrmawaDashboardProvider extends ChangeNotifier {
   bool get isLoading => _status == OrmawaDashboardStatus.loading;
 
   /// Memuat daftar agenda milik ormawa yang sedang login dan draft lokal jika ada.
-  Future<void> loadDashboard() async {
-    _status = OrmawaDashboardStatus.loading;
-    _errorMessage = null;
-    notifyListeners();
+  /// Jika [silent] bernilai `true`, data yang sudah tampil dipertahankan tanpa spinner penuh.
+  Future<void> loadDashboard({bool silent = false}) async {
+    final hasExistingContent = _status == OrmawaDashboardStatus.data ||
+        _status == OrmawaDashboardStatus.kosong;
+    if (!silent || !hasExistingContent) {
+      _status = OrmawaDashboardStatus.loading;
+      _errorMessage = null;
+      notifyListeners();
+    }
 
     try {
       final result = await _repository.fetchMyDashboard();
@@ -52,11 +57,15 @@ class OrmawaDashboardProvider extends ChangeNotifier {
           ? OrmawaDashboardStatus.kosong
           : OrmawaDashboardStatus.data;
     } on OrmawaDashboardFailure catch (e) {
-      _errorMessage = e.message;
-      _status = OrmawaDashboardStatus.gagal;
+      if (!silent || !hasExistingContent) {
+        _errorMessage = e.message;
+        _status = OrmawaDashboardStatus.gagal;
+      }
     } catch (_) {
-      _errorMessage = 'Terjadi kesalahan saat memuat agenda ormawa.';
-      _status = OrmawaDashboardStatus.gagal;
+      if (!silent || !hasExistingContent) {
+        _errorMessage = 'Terjadi kesalahan saat memuat agenda ormawa.';
+        _status = OrmawaDashboardStatus.gagal;
+      }
     }
     notifyListeners();
   }
