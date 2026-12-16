@@ -40,7 +40,7 @@ class _FakeProfileRepository implements OrmawaProfileRepository {
   }
 }
 
-class _FakeAgendaRepository implements AgendaRepository {
+class _FakeAgendaRepository extends AgendaRepository {
   @override
   Future<AgendaFetchResult> fetchAgendas() async {
     return const AgendaFetchResult(agendas: <Agenda>[], isFromCache: false);

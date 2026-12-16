@@ -51,11 +51,17 @@ class SupabaseOrmawaProfileRepository implements OrmawaProfileRepository {
       String ormawaId,
       Map<String, dynamic> payload,
     )? updateRowsFn,
+    Future<void> Function(String path)? deleteLogoFn,
+    int Function()? nowMillisFn,
+    Duration retryDelay = const Duration(milliseconds: 350),
   })  : _client = client,
         _currentUidFn = currentUidFn,
         _fetchRowFn = fetchRowFn,
         _uploadFn = uploadFn,
-        _updateRowsFn = updateRowsFn;
+        _updateRowsFn = updateRowsFn,
+        _deleteLogoFn = deleteLogoFn,
+        _nowMillisFn = nowMillisFn,
+        _retryDelay = retryDelay;
 
   static const int maxLogoBytes = 1048576; // 1 MB
   static const Map<String, String> _allowedContentTypes = {
@@ -77,6 +83,10 @@ class SupabaseOrmawaProfileRepository implements OrmawaProfileRepository {
     String ormawaId,
     Map<String, dynamic> payload,
   )? _updateRowsFn;
+  final Future<void> Function(String path)? _deleteLogoFn;
+  final int Function()? _nowMillisFn;
+  final Duration _retryDelay;
+  int _lastStamp = 0;
 
   SupabaseClient get _supabase => _client ?? SupabaseService.client;
 
@@ -135,21 +145,29 @@ class SupabaseOrmawaProfileRepository implements OrmawaProfileRepository {
       );
     }
 
-    final storagePath = '$ormawaId/logo.$ext';
-    try {
-      if (_uploadFn != null) {
-        return await _uploadFn(storagePath, bytes, contentType);
-      }
+    var stamp = _nowMillisFn?.call() ?? DateTime.now().toUtc().millisecondsSinceEpoch;
+    if (stamp <= _lastStamp) {
+      stamp = _lastStamp + 1;
+    }
+    _lastStamp = stamp;
 
-      await _supabase.storage.from('logo').uploadBinary(
-            storagePath,
-            bytes,
-            fileOptions: FileOptions(
-              upsert: true,
-              contentType: contentType,
-            ),
-          );
-      return _supabase.storage.from('logo').getPublicUrl(storagePath);
+    final storagePath = '$ormawaId/logo_$stamp.$ext';
+    try {
+      return await _withTransientRetry(() async {
+        if (_uploadFn != null) {
+          return await _uploadFn(storagePath, bytes, contentType);
+        }
+
+        await _supabase.storage.from('logo').uploadBinary(
+              storagePath,
+              bytes,
+              fileOptions: FileOptions(
+                upsert: true,
+                contentType: contentType,
+              ),
+            );
+        return _supabase.storage.from('logo').getPublicUrl(storagePath);
+      });
     } catch (error) {
       throw _mapError(
         error,
@@ -172,13 +190,15 @@ class SupabaseOrmawaProfileRepository implements OrmawaProfileRepository {
     };
 
     try {
-      final rows = await (_updateRowsFn != null
-          ? _updateRowsFn(ormawaId, payload)
-          : _supabase
-              .from('ormawa')
-              .update(payload)
-              .eq('id', ormawaId)
-              .select('id, nama, deskripsi, kontak, logo_url'));
+      final rows = await _withTransientRetry(
+        () => _updateRowsFn != null
+            ? _updateRowsFn(ormawaId, payload)
+            : _supabase
+                .from('ormawa')
+                .update(payload)
+                .eq('id', ormawaId)
+                .select('id, nama, deskripsi, kontak, logo_url'),
+      );
 
       if (rows.isEmpty) {
         throw const OrmawaProfileFailure('Akses ditolak');
@@ -190,6 +210,60 @@ class SupabaseOrmawaProfileRepository implements OrmawaProfileRepository {
         fallback: 'Gagal menyimpan profil ormawa. Silakan coba lagi.',
       );
     }
+  }
+
+  /// Menghapus file logo lama milik [ormawaId] secara best-effort.
+  Future<void> deleteLogoByUrl({
+    required String ormawaId,
+    required String logoUrl,
+  }) async {
+    final path = _extractLogoStoragePath(logoUrl);
+    if (path == null || !path.startsWith('$ormawaId/')) return;
+
+    try {
+      if (_deleteLogoFn != null) {
+        await _deleteLogoFn(path);
+        return;
+      }
+      await _supabase.storage.from('logo').remove([path]);
+    } catch (_) {
+      // Best-effort: kegagalan menghapus logo lama tidak menggagalkan penyimpanan.
+    }
+  }
+
+  static String? _extractLogoStoragePath(String url) {
+    final uri = Uri.tryParse(url);
+    if (uri == null) return null;
+    const marker = '/storage/v1/object/public/logo/';
+    final idx = uri.path.indexOf(marker);
+    if (idx < 0) return null;
+    final extracted = uri.path.substring(idx + marker.length);
+    return extracted.isEmpty ? null : extracted;
+  }
+
+  Future<T> _withTransientRetry<T>(Future<T> Function() action) async {
+    try {
+      return await action();
+    } catch (error) {
+      if (!_isTransientNetworkError(error)) rethrow;
+      if (_retryDelay > Duration.zero) {
+        await Future<void>.delayed(_retryDelay);
+      }
+      return await action();
+    }
+  }
+
+  bool _isTransientNetworkError(Object error) {
+    if (error is OrmawaProfileFailure) return false;
+    if (error is SocketException ||
+        error is TimeoutException ||
+        error is HttpException) {
+      return true;
+    }
+    final text = error.toString().toLowerCase();
+    return text.contains('socketexception') ||
+        text.contains('clientexception') ||
+        text.contains('timeout');
   }
 
   OrmawaProfileFailure _mapError(

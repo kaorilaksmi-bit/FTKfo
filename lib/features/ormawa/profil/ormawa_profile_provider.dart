@@ -5,9 +5,16 @@ import 'ormawa_profile_repository.dart';
 
 /// State management layar Profil Ormawa (`Screen -> Provider -> Repository`).
 class OrmawaProfileProvider extends ChangeNotifier {
-  OrmawaProfileProvider(this._repository);
+  OrmawaProfileProvider(
+    this._repository, {
+    this.deleteOldLogoFn,
+  });
 
   final OrmawaProfileRepository _repository;
+  final Future<void> Function({
+    required String ormawaId,
+    required String logoUrl,
+  })? deleteOldLogoFn;
 
   static const int maxDeskripsiLength = 300;
   static const int maxKontakLength = 100;
@@ -73,9 +80,13 @@ class OrmawaProfileProvider extends ChangeNotifier {
     required String deskripsi,
     required String kontak,
   }) async {
+    if (_profile == null) {
+      await loadProfile();
+    }
+
     final current = _profile;
     if (current == null) {
-      _errorMessage = 'Profil ormawa belum dimuat.';
+      _errorMessage ??= 'Profil ormawa belum dimuat.';
       notifyListeners();
       return false;
     }
@@ -84,8 +95,9 @@ class OrmawaProfileProvider extends ChangeNotifier {
     _errorMessage = null;
     notifyListeners();
 
+    final previousLogoUrl = current.logoUrl;
+    String? newLogoUrl;
     try {
-      String? newLogoUrl;
       if (_pendingLogoBytes != null && _pendingLogoExtension != null) {
         newLogoUrl = await _repository.uploadLogo(
           ormawaId: current.id,
@@ -100,16 +112,59 @@ class OrmawaProfileProvider extends ChangeNotifier {
         kontak: kontak,
         logoUrl: newLogoUrl,
       );
+      if (newLogoUrl != null &&
+          previousLogoUrl != null &&
+          previousLogoUrl.isNotEmpty &&
+          previousLogoUrl != newLogoUrl) {
+        await _cleanupLogoBestEffort(
+          ormawaId: current.id,
+          logoUrl: previousLogoUrl,
+        );
+      }
       _pendingLogoBytes = null;
       _pendingLogoExtension = null;
       _isSaving = false;
       notifyListeners();
       return true;
     } on OrmawaProfileFailure catch (error) {
+      if (newLogoUrl != null) {
+        await _cleanupLogoBestEffort(
+          ormawaId: current.id,
+          logoUrl: newLogoUrl,
+        );
+      }
       _errorMessage = error.message;
       _isSaving = false;
       notifyListeners();
       return false;
+    } catch (_) {
+      if (newLogoUrl != null) {
+        await _cleanupLogoBestEffort(
+          ormawaId: current.id,
+          logoUrl: newLogoUrl,
+        );
+      }
+      _errorMessage = 'Gagal menyimpan profil ormawa. Silakan coba lagi.';
+      _isSaving = false;
+      notifyListeners();
+      return false;
+    }
+  }
+
+  Future<void> _cleanupLogoBestEffort({
+    required String ormawaId,
+    required String logoUrl,
+  }) async {
+    try {
+      final deleter = deleteOldLogoFn ??
+          (_repository is SupabaseOrmawaProfileRepository
+              ? _repository.deleteLogoByUrl
+              : null);
+      if (deleter != null) {
+        await deleter(ormawaId: ormawaId, logoUrl: logoUrl);
+      }
+    } catch (_) {
+      // Best-effort: abaikan kegagalan pembersihan file Storage.
     }
   }
 }

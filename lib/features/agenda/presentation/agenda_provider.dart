@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../data/agenda.dart';
 import '../data/agenda_repository.dart';
+import '../data/ormawa_summary.dart';
 
 /// Status state management untuk daftar agenda (`loading`, `data`, `kosong`, `gagal`).
 enum AgendaStatus {
@@ -19,20 +20,25 @@ class AgendaProvider extends ChangeNotifier {
 
   AgendaStatus _status = AgendaStatus.loading;
   List<Agenda> _agendas = const <Agenda>[];
+  List<OrmawaSummary> _ormawaList = OrmawaSummary.defaultList();
   String? _errorMessage;
   bool _isFromCache = false;
 
   AgendaStatus get status => _status;
   List<Agenda> get agendas => List<Agenda>.unmodifiable(_agendas);
+  List<OrmawaSummary> get ormawaList =>
+      List<OrmawaSummary>.unmodifiable(_ormawaList);
   String? get errorMessage => _errorMessage;
   bool get isFromCache => _isFromCache;
   bool get isLoading => _status == AgendaStatus.loading;
 
-  /// Memuat daftar agenda dari repositori lalu mengurutkan dari waktu mulai terdekat.
+  /// Memuat daftar agenda dan ringkasan ormawa tanpa menggagalkan agenda bila ormawa gagal dimuat.
   Future<void> loadAgendas() async {
     _status = AgendaStatus.loading;
     _errorMessage = null;
     notifyListeners();
+
+    final ormawaFuture = _loadOrmawaSafely();
 
     try {
       final result = await _repository.fetchAgendas();
@@ -50,7 +56,19 @@ class AgendaProvider extends ChangeNotifier {
       _status = AgendaStatus.gagal;
     }
 
+    await ormawaFuture;
     notifyListeners();
+  }
+
+  Future<void> _loadOrmawaSafely() async {
+    try {
+      final fetched = await _repository.fetchOrmawaList();
+      _ormawaList = fetched.isEmpty
+          ? OrmawaSummary.defaultList()
+          : OrmawaSummary.normalizeAndSort(fetched);
+    } catch (_) {
+      _ormawaList = OrmawaSummary.defaultList();
+    }
   }
 
   /// Mencoba memuat ulang daftar agenda setelah gagal.

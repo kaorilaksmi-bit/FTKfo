@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/services/supabase_service.dart';
 import 'agenda.dart';
+import 'ormawa_summary.dart';
 
 /// Pengecualian domain saat memuat atau menyinkronkan data agenda.
 class AgendaFailure implements Exception {
@@ -34,11 +35,19 @@ class AgendaFetchResult {
 abstract class AgendaRepository {
   /// Mengambil daftar agenda dari Supabase (saat online) atau `cached_agenda` (saat offline).
   Future<AgendaFetchResult> fetchAgendas();
+
+  /// Mengambil daftar profil ringkas ormawa (`id`, `nama`, `logo_url`, `updated_at`).
+  Future<List<OrmawaSummary>> fetchOrmawaList() async =>
+      const <OrmawaSummary>[];
 }
 
 /// Kontrak sumber data jarak jauh untuk agenda.
 abstract class AgendaRemoteDataSource {
   Future<List<Agenda>> fetchPublicAgendas();
+
+  /// Mengambil daftar ormawa publik dari tabel `ormawa`.
+  Future<List<OrmawaSummary>> fetchPublicOrmawa() async =>
+      const <OrmawaSummary>[];
 }
 
 /// Implementasi Supabase untuk membaca tabel publik `agenda`.
@@ -58,6 +67,17 @@ class SupabaseAgendaRemoteDataSource implements AgendaRemoteDataSource {
 
     return rows
         .map((row) => Agenda.fromMap(Map<String, dynamic>.from(row)))
+        .toList();
+  }
+
+  @override
+  Future<List<OrmawaSummary>> fetchPublicOrmawa() async {
+    final rows = await _supabase
+        .from('ormawa')
+        .select('id, nama, logo_url, updated_at');
+
+    return rows
+        .map((row) => OrmawaSummary.fromMap(Map<String, dynamic>.from(row)))
         .toList();
   }
 }
@@ -298,6 +318,20 @@ class SupabaseAgendaRepository implements AgendaRepository {
       throw const AgendaFailure(
         'Gagal memuat agenda. Periksa koneksi internet Anda.',
       );
+    }
+  }
+
+  @override
+  Future<List<OrmawaSummary>> fetchOrmawaList() async {
+    final isOnline = await _isOnlineChecker();
+    if (!isOnline) {
+      return const <OrmawaSummary>[];
+    }
+
+    try {
+      return await _remote.fetchPublicOrmawa();
+    } catch (_) {
+      return const <OrmawaSummary>[];
     }
   }
 

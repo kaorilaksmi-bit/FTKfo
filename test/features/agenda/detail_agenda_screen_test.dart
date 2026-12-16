@@ -9,7 +9,7 @@ import 'package:ftkfo/features/agenda/presentation/detail_agenda_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class _FakeAgendaRepository implements AgendaRepository {
+class _FakeAgendaRepository extends AgendaRepository {
   _FakeAgendaRepository(this.result);
 
   final AgendaFetchResult result;

@@ -18,6 +18,7 @@ class ProfilOrmawaScreen extends StatefulWidget {
 
 class _ProfilOrmawaScreenState extends State<ProfilOrmawaScreen> {
   final _formKey = GlobalKey<FormState>();
+  final _errorBoxKey = GlobalKey();
   final _namaController = TextEditingController();
   final _deskripsiController = TextEditingController();
   final _kontakController = TextEditingController();
@@ -118,7 +119,24 @@ class _ProfilOrmawaScreenState extends State<ProfilOrmawaScreen> {
       kontak: _kontakController.text,
     );
 
-    if (!mounted || !ok) return;
+    if (!mounted) return;
+    if (!ok) {
+      final message =
+          provider.errorMessage ?? 'Gagal menyimpan profil ormawa.';
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(message)),
+      );
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final ctx = _errorBoxKey.currentContext;
+        if (ctx != null) {
+          Scrollable.ensureVisible(
+            ctx,
+            duration: const Duration(milliseconds: 250),
+          );
+        }
+      });
+      return;
+    }
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Profil ormawa berhasil disimpan.')),
     );
@@ -159,7 +177,15 @@ class _ProfilOrmawaScreenState extends State<ProfilOrmawaScreen> {
                         padding: EdgeInsets.symmetric(vertical: 48),
                         child: Center(child: CircularProgressIndicator()),
                       )
-                    : Container(
+                    : profile == null
+                        ? _ProfileLoadErrorCard(
+                            message: profileProvider.errorMessage ??
+                                'Gagal memuat profil ormawa.',
+                            isAuthLoading: authProvider.isLoading,
+                            onRetry: () => profileProvider.loadProfile(),
+                            onSignOut: _signOut,
+                          )
+                        : Container(
                         padding: const EdgeInsets.all(22),
                         decoration: BoxDecoration(
                           color: AppColors.white,
@@ -181,7 +207,7 @@ class _ProfilOrmawaScreenState extends State<ProfilOrmawaScreen> {
                                 child: _LogoAvatar(
                                   pendingBytes:
                                       profileProvider.pendingLogoBytes,
-                                  logoUrl: profile?.logoUrl,
+                                  logoUrl: profile.logoUrl,
                                   onPickTap: profileProvider.isSaving
                                       ? null
                                       : _showLogoSourceSheet,
@@ -260,6 +286,7 @@ class _ProfilOrmawaScreenState extends State<ProfilOrmawaScreen> {
                               if (profileProvider.errorMessage != null) ...[
                                 const SizedBox(height: 16),
                                 Container(
+                                  key: _errorBoxKey,
                                   padding: const EdgeInsets.all(12),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFFFFF1F2),
@@ -338,6 +365,69 @@ class _ProfilOrmawaScreenState extends State<ProfilOrmawaScreen> {
       focusedBorder: const OutlineInputBorder(
         borderRadius: borderRadius,
         borderSide: BorderSide(color: AppColors.ftkBlue, width: 1.5),
+      ),
+    );
+  }
+}
+
+class _ProfileLoadErrorCard extends StatelessWidget {
+  const _ProfileLoadErrorCard({
+    required this.message,
+    required this.isAuthLoading,
+    required this.onRetry,
+    required this.onSignOut,
+  });
+
+  final String message;
+  final bool isAuthLoading;
+  final VoidCallback onRetry;
+  final VoidCallback onSignOut;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return Container(
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.darkBlue.withValues(alpha: 0.08),
+            blurRadius: 24,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Icon(
+            Icons.cloud_off_rounded,
+            size: 44,
+            color: AppColors.textMuted,
+          ),
+          const SizedBox(height: 12),
+          Text(
+            message,
+            textAlign: TextAlign.center,
+            style: textTheme.bodyMedium?.copyWith(
+              color: AppColors.textPrimary,
+            ),
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: onRetry,
+            icon: const Icon(Icons.refresh_rounded),
+            label: const Text('Coba lagi'),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: isAuthLoading ? null : onSignOut,
+            icon: const Icon(Icons.logout_rounded, size: 19),
+            label: const Text('Keluar dari akun'),
+          ),
+        ],
       ),
     );
   }
