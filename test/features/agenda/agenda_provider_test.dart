@@ -22,6 +22,9 @@ class _FakeAgendaRepository implements AgendaRepository {
     if (ormawaError != null) throw ormawaError!;
     return ormawaList;
   }
+
+  @override
+  Future<void> clearCache() async {}
 }
 
 Agenda _agendaWithStart(String id, DateTime mulai) {

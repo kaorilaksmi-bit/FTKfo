@@ -73,4 +73,14 @@ class AgendaProvider extends ChangeNotifier {
 
   /// Mencoba memuat ulang daftar agenda setelah gagal.
   Future<void> retry() => loadAgendas();
+
+  /// Menghapus cache agenda umum (`cached_agenda` & poster cache) tanpa menyentuh `Agenda Saya`.
+  Future<void> clearCache() async {
+    await _repository.clearCache();
+    _agendas = const <Agenda>[];
+    _isFromCache = false;
+    _errorMessage = null;
+    _status = AgendaStatus.kosong;
+    notifyListeners();
+  }
 }

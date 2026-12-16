@@ -17,6 +17,9 @@ class _StubAgendaRepository implements AgendaRepository {
 
   @override
   Future<List<OrmawaSummary>> fetchOrmawaList() async => const [];
+
+  @override
+  Future<void> clearCache() async {}
 }
 
 class _StubSavedRepository implements SavedRepository {
