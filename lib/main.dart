@@ -14,6 +14,8 @@ import 'features/agenda/data/agenda_repository.dart';
 import 'features/agenda/presentation/agenda_provider.dart';
 import 'features/auth/data/auth_repository.dart';
 import 'features/auth/presentation/auth_provider.dart';
+import 'features/community/data/community_repository.dart';
+import 'features/community/presentation/community_provider.dart';
 import 'features/ormawa/profil/ormawa_profile_provider.dart';
 import 'features/ormawa/profil/ormawa_profile_repository.dart';
 
@@ -44,6 +46,7 @@ class FtkfoApp extends StatelessWidget {
     this.authRepository,
     this.ormawaProfileRepository,
     this.agendaRepository,
+    this.communityRepository,
   });
 
   final String? configError;
@@ -51,6 +54,7 @@ class FtkfoApp extends StatelessWidget {
   final AuthRepository? authRepository;
   final OrmawaProfileRepository? ormawaProfileRepository;
   final AgendaRepository? agendaRepository;
+  final CommunityRepository? communityRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -69,6 +73,11 @@ class FtkfoApp extends StatelessWidget {
         ChangeNotifierProvider<AgendaProvider>(
           create: (_) => AgendaProvider(
             agendaRepository ?? SupabaseAgendaRepository(),
+          ),
+        ),
+        ChangeNotifierProvider<CommunityProvider>(
+          create: (_) => CommunityProvider(
+            communityRepository ?? SupabaseCommunityRepository(),
           ),
         ),
       ],

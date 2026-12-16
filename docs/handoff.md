@@ -4,6 +4,30 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T13 — Community & Detail Ormawa
+- **Siapa / Pelaksana:** Tina Ellina Wati (`2415051043`)
+- **Task & Status:** `T13` (`selesai`, sudah diuji; branch `feat/T13-community`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `CommunityOrmawa` & `OrmawaContactItem` (`lib/features/community/data/community_ormawa.dart`): membaca profil publik ormawa serta format `kontak` `{"kontak": "..."}`, kunci `wa`/`ig`/`email`, maupun `{}`.
+  - `CommunityRepository` / `SupabaseCommunityRepository` & `SqliteCommunityLocalCache` (`lib/features/community/data/community_repository.dart`): query kolom publik `id, nama, deskripsi, logo_url, kontak, updated_at` (tanpa `owner_id` / `ormawa_secrets`), cache lokal `cached_ormawa` (tampil cache dulu, lalu perbarui dari Supabase).
+  - `CommunityProvider` (`lib/features/community/presentation/community_provider.dart`): state `loading`/`data`/`gagal`, flag `isFromCache`, dan filter pencarian nama ormawa (case-insensitive).
+  - `CommunityScreen` & `DetailOrmawaScreen` (`lib/features/community/presentation/`): header biru melengkung, kolom `"Cari ormawa"`, 5 kartu ormawa (`OrmawaAvatar`, deskripsi singkat, jumlah agenda mendatang), error + tombol `"Muat ulang"` saat offline & cache kosong, kartu `Kontak`, dan daftar agenda aktif (ketuk ke `DetailAgendaScreen`) + `Selesai` (WITA via `AgendaProvider` & `AgendaWitaHelper`).
+  - Terhubung ke tab `"Komunitas"` di `AgendaGuestShellScreen`, `"Semua"` & ketuk ormawa di `BerandaScreen`, `AppRoutes.detailOrmawa` di `app_router.dart`, serta `MultiProvider` di `lib/main.dart`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, tekan **"Mulai Jelajahi"** -> buka tab **Komunitas** atau ketuk ormawa / **"Semua"** di **Beranda**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T13`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `CommunityOrmawa`, `OrmawaContactItem`, `CommunityRepository`, `SupabaseCommunityRepository` (`lib/features/community/data/`).
+  - `CommunityProvider`, `CommunityScreen`, `DetailOrmawaScreen`, `DetailOrmawaArgs` (`lib/features/community/presentation/`), dan `AppRoutes.detailOrmawa` (`lib/core/routing/app_routes.dart`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T13-community` ke `main`.
+  - Task `T14`–`T17` (Tombol `Tertarik` & `Agenda Saya`, Notifikasi pengingat lokal WITA, `Settings` & `About Us`, Rilis APK).
+- **Berikutnya Siapa:**
+  - `T14`–`T17` — Tina Ellina Wati (`2415051043`).
+
+---
+
 ## 2026-12-16 — T12 — Pilih Lokasi di Peta & Integrasi Form Agenda
 - **Siapa / Pelaksana:** Gabriel Pranata Sembiring (`2415051086`)
 - **Task & Status:** `T12` (`selesai`, sudah diuji; branch `feat/T12-pilih-lokasi-peta`)

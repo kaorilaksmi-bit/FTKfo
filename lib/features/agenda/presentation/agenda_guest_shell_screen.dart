@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../community/presentation/community_screen.dart';
 import 'activity_list_screen.dart';
 import 'agenda_provider.dart';
 import 'agenda_shared_widgets.dart';
@@ -37,16 +38,15 @@ class _AgendaGuestShellScreenState extends State<AgendaGuestShellScreen> {
     final pages = <Widget>[
       BerandaScreen(
         onOpenActivityList: () => setState(() => _currentIndex = 1),
+        onOpenCommunity: () => setState(() => _currentIndex = 2),
         nowProvider: widget.nowProvider,
       ),
       ActivityListScreen(
         onBackToBeranda: () => setState(() => _currentIndex = 0),
         nowProvider: widget.nowProvider,
       ),
-      // TODO(T13): Ganti placeholder ini dengan layar Community (daftar 5 ormawa).
-      const _ComingSoonTab(
-        title: 'Komunitas',
-        icon: Icons.groups_rounded,
+      CommunityScreen(
+        nowProvider: widget.nowProvider,
       ),
       // TODO(T14): Ganti placeholder ini dengan layar Agenda Saya.
       const _ComingSoonTab(
