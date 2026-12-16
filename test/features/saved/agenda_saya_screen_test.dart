@@ -126,7 +126,7 @@ void main() {
     expect(find.text('12 orang tertarik'), findsOneWidget);
     expect(find.text('Tersimpan'), findsOneWidget);
 
-    await tester.pageBack();
+    await tester.tap(find.byIcon(Icons.arrow_back_rounded));
     await tester.pumpAndSettle();
 
     // Batalkan Tertarik lewat tombol bintang.
