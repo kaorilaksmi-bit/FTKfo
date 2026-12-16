@@ -142,9 +142,21 @@ class AgendaPosterImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget content = _buildPlaceholder();
+    final trimmedUrl = posterUrl?.trim();
+    final hasUrl = trimmedUrl != null && trimmedUrl.isNotEmpty;
+    final networkFallback = hasUrl
+        ? Image.network(
+            trimmedUrl,
+            width: width,
+            height: height,
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => _buildPlaceholder(),
+          )
+        : _buildPlaceholder();
 
-    final localPath = posterLocalPath;
+    Widget content = networkFallback;
+
+    final localPath = posterLocalPath?.trim();
     if (localPath != null && localPath.isNotEmpty) {
       final file = File(localPath);
       if (file.existsSync()) {
@@ -153,17 +165,9 @@ class AgendaPosterImage extends StatelessWidget {
           width: width,
           height: height,
           fit: BoxFit.cover,
-          errorBuilder: (_, _, _) => _buildPlaceholder(),
+          errorBuilder: (_, _, _) => networkFallback,
         );
       }
-    } else if (posterUrl != null && posterUrl!.isNotEmpty) {
-      content = Image.network(
-        posterUrl!,
-        width: width,
-        height: height,
-        fit: BoxFit.cover,
-        errorBuilder: (_, _, _) => _buildPlaceholder(),
-      );
     }
 
     return ClipRRect(

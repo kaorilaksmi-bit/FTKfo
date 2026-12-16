@@ -89,18 +89,24 @@ class LocalSavedPosterStorage implements SavedPosterStorage {
 
   @override
   Future<void> deletePoster({required String agendaId, String? localPath}) async {
-    if (localPath != null && localPath.trim().isNotEmpty) {
-      final file = File(localPath);
-      if (await file.exists()) {
-        await file.delete();
-      }
-      return;
-    }
-
     try {
       final dir = await _posterDir();
+      final dirPath = p.normalize(dir.path);
+
+      if (localPath != null && localPath.trim().isNotEmpty) {
+        final candidate = p.normalize(localPath.trim());
+        if (p.isWithin(dirPath, candidate)) {
+          final file = File(candidate);
+          if (await file.exists()) {
+            await file.delete();
+          }
+          return;
+        }
+      }
+
       await for (final entity in dir.list()) {
-        if (entity is File && p.basenameWithoutExtension(entity.path) == agendaId) {
+        if (entity is File &&
+            p.basenameWithoutExtension(entity.path) == agendaId) {
           await entity.delete();
         }
       }

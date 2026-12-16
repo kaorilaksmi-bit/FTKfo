@@ -210,5 +210,73 @@ void main() {
       expect(onlineSync.removedAgendaIds, ['a2']);
       expect(poster.deletedIds, ['a2']);
     });
+
+    test(
+        'toggleTertarik (batal) dengan LocalSavedPosterStorage tidak menghapus cache agenda_posters',
+        () async {
+      final tempDir = await Directory.systemTemp.createTemp('saved_repo_test_');
+      addTearDown(() async {
+        if (await tempDir.exists()) await tempDir.delete(recursive: true);
+      });
+
+      final cacheDir = Directory('${tempDir.path}/agenda_posters')..createSync();
+      final cacheFile = File('${cacheDir.path}/a1.jpg')
+        ..writeAsBytesSync([1, 2, 3]);
+
+      final posterStorage = LocalSavedPosterStorage(
+        baseDirectoryProvider: () async => tempDir,
+      );
+      final local = _InMemorySavedLocalStore();
+      final remote = _FakeSavedRemoteDataSource();
+      final repo = SupabaseSavedRepository(
+        remoteDataSource: remote,
+        localStore: local,
+        posterStorage: posterStorage,
+      );
+
+      final cachedAgenda = _sampleAgenda('a1').copyWith(
+        posterLocalPath: cacheFile.path,
+      );
+
+      remote.toggleResult = const ToggleTertarikResult(tertarik: true, total: 1);
+      await repo.toggleTertarik(cachedAgenda);
+      final savedFile = File('${tempDir.path}/saved_posters/a1.jpg');
+      expect(await savedFile.exists(), isTrue);
+
+      remote.toggleResult = const ToggleTertarikResult(tertarik: false, total: 0);
+      await repo.toggleTertarik(cachedAgenda);
+
+      expect(await cacheFile.exists(), isTrue);
+      expect(await savedFile.exists(), isFalse);
+    });
+  });
+
+  group('LocalSavedPosterStorage.deletePoster', () {
+    test('tidak menghapus file di luar saved_posters dan menghapus salinan saved_posters',
+        () async {
+      final tempDir = await Directory.systemTemp.createTemp('saved_poster_dir_');
+      addTearDown(() async {
+        if (await tempDir.exists()) await tempDir.delete(recursive: true);
+      });
+
+      final outsideDir = Directory('${tempDir.path}/agenda_posters')
+        ..createSync();
+      final outsideFile = File('${outsideDir.path}/a1.jpg')
+        ..writeAsBytesSync([9, 8, 7]);
+
+      final savedDir = Directory('${tempDir.path}/saved_posters')
+        ..createSync();
+      final savedFile = File('${savedDir.path}/a1.jpg')
+        ..writeAsBytesSync([4, 5, 6]);
+
+      final storage = LocalSavedPosterStorage(
+        baseDirectoryProvider: () async => tempDir,
+      );
+
+      await storage.deletePoster(agendaId: 'a1', localPath: outsideFile.path);
+
+      expect(await outsideFile.exists(), isTrue);
+      expect(await savedFile.exists(), isFalse);
+    });
   });
 }
