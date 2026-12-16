@@ -3,9 +3,10 @@ import 'package:provider/provider.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../community/presentation/community_screen.dart';
+import '../../saved/presentation/agenda_saya_screen.dart';
+import '../../saved/presentation/saved_provider.dart';
 import 'activity_list_screen.dart';
 import 'agenda_provider.dart';
-import 'agenda_shared_widgets.dart';
 import 'beranda_screen.dart';
 
 /// Shell navigasi 4 tab sementara untuk mode tamu (`Beranda`, `Agenda`, `Komunitas`, `Tersimpan`).
@@ -30,6 +31,11 @@ class _AgendaGuestShellScreenState extends State<AgendaGuestShellScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       context.read<AgendaProvider>().loadAgendas();
+      try {
+        context.read<SavedProvider>().loadSavedAndCounts();
+      } on ProviderNotFoundException {
+        // Opsional pada widget test terisolasi tanpa SavedProvider.
+      }
     });
   }
 
@@ -48,10 +54,9 @@ class _AgendaGuestShellScreenState extends State<AgendaGuestShellScreen> {
       CommunityScreen(
         nowProvider: widget.nowProvider,
       ),
-      // TODO(T14): Ganti placeholder ini dengan layar Agenda Saya.
-      const _ComingSoonTab(
-        title: 'Tersimpan',
-        icon: Icons.bookmark_outline_rounded,
+      // TODO(T14): Ganti placeholder ini dengan layar Agenda Saya. -> Selesai di T14.
+      AgendaSayaScreen(
+        nowProvider: widget.nowProvider,
       ),
     ];
 
@@ -87,51 +92,6 @@ class _AgendaGuestShellScreenState extends State<AgendaGuestShellScreen> {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _ComingSoonTab extends StatelessWidget {
-  const _ComingSoonTab({
-    required this.title,
-    required this.icon,
-  });
-
-  final String title;
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        AgendaCurvedHeader(
-          child: Text(
-            title,
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  color: AppColors.white,
-                  fontWeight: FontWeight.w700,
-                ),
-          ),
-        ),
-        Expanded(
-          child: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(icon, size: 48, color: AppColors.ftkBlue),
-                const SizedBox(height: 12),
-                Text(
-                  'Segera hadir',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w700,
-                      ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

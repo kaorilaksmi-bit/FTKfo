@@ -4,6 +4,29 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T14 — Tertarik & Agenda Saya
+- **Siapa / Pelaksana:** Tina Ellina Wati (`2415051043`)
+- **Task & Status:** `T14` (`selesai`, sudah diuji; branch `feat/T14-tertarik`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `SqliteSavedLocalStore` (`ftkfo_saved.db`: tabel `app_prefs` untuk `device_id` acak sekali per HP & `saved_agenda` terpisah dari `cached_agenda`) serta `LocalSavedPosterStorage` di folder `saved_posters/` (`lib/features/saved/data/saved_local_store.dart`).
+  - `SupabaseSavedRepository` (`lib/features/saved/data/saved_repository.dart`): memanggil RPC `toggle_tertarik(p_agenda_id, p_device_id)`, `get_tertarik_counts()`, serta sinkronisasi `agenda` publik saat online (hanya menghapus jika kueri server sukses & agenda memang sudah terhapus; tidak menyentuh tabel `tertarik`).
+  - `SavedProvider` (`lib/features/saved/presentation/saved_provider.dart`): manajemen hitungan `Tertarik` (default `0`), pencegahan ketukan ganda (`isToggling`), validasi offline & agenda `Selesai`, serta hook sinkron/toggle untuk `T15`.
+  - `AgendaSayaScreen` (`lib/features/saved/presentation/agenda_saya_screen.dart`), pengisian dua `TODO(T14)` di `DetailAgendaScreen` (dengan fallback `SavedProvider`/`initialAgenda`), penyambungan tab `Tersimpan` di `AgendaGuestShellScreen`, dan pendaftaran `SavedProvider` di `lib/main.dart`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, tekan **"Mulai Jelajahi"** -> buka **Detail Agenda** untuk menekan **Tertarik** -> lihat hasilnya di tab **Tersimpan** (`Agenda Saya`).
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T14`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `SavedProvider` (`lib/features/saved/presentation/saved_provider.dart`): gunakan `SavedProvider.onSyncHook` (`SavedSyncResult`: `savedAgendas`, `updatedAgendas`, `removedAgendaIds`) dan `SavedProvider.onToggleHook` (`Agenda`, `tertarik`) sebagai titik sambung penjadwalan/pembatalan pengingat pada `T15`.
+  - `SavedRepository`, `SupabaseSavedRepository`, `SavedSyncResult`, `ToggleTertarikResult` (`lib/features/saved/data/saved_repository.dart`), `SavedLocalStore`, `SqliteSavedLocalStore` (`lib/features/saved/data/saved_local_store.dart`), dan `AgendaSayaScreen` (`lib/features/saved/presentation/agenda_saya_screen.dart`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T14-tertarik` ke `main`.
+  - Task `T15` (notifikasi pengingat lokal WITA & label pengingat di `Agenda Saya`), `T16` (`Settings` & `About Us`), dan `T17` (rilis APK & smoke test).
+- **Berikutnya Siapa:**
+  - `T15`–`T17` — Tina Ellina Wati (`2415051043`).
+
+---
+
 ## 2026-12-16 — T13 — Community & Detail Ormawa
 - **Siapa / Pelaksana:** Tina Ellina Wati (`2415051043`)
 - **Task & Status:** `T13` (`selesai`, sudah diuji; branch `feat/T13-community`)
