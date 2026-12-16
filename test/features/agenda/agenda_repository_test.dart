@@ -41,6 +41,11 @@ class _InMemoryLocalCache implements AgendaLocalCache {
   Future<void> deleteByIds(List<String> ids) async {
     _items.removeWhere((item) => ids.contains(item.id));
   }
+
+  @override
+  Future<void> clear() async {
+    _items.clear();
+  }
 }
 
 class _FakePosterStorage implements PosterStorage {
@@ -66,6 +71,11 @@ class _FakePosterStorage implements PosterStorage {
   Future<void> deleteFile(String path) async {
     deletedPaths.add(path);
     existingPaths.remove(path);
+  }
+
+  @override
+  Future<void> clearAll() async {
+    existingPaths.clear();
   }
 }
 

@@ -4,6 +4,28 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T16 — Settings & About Us
+- **Siapa / Pelaksana:** Tina Ellina Wati (`2415051043`)
+- **Task & Status:** `T16` (`selesai`, sudah diuji; toggle pengingat tersambung ke `T15`; branch `feat/T16-settings-about`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - `TeamFeedbackConfig` (`lib/core/config/team_feedback_config.dart`): konstanta 4 email tim (`US06-AC2`), `buildFeedbackMailtoUri()`, dan data 4 anggota tim (`AGENTS.md` bagian 9).
+  - Routing `AppRoutes.settings` & `AppRoutes.aboutUs` (`lib/core/routing/`), query `mailto` di `AndroidManifest.xml`, serta ikon gerigi di `BerandaScreen` (`lib/features/agenda/presentation/beranda_screen.dart`).
+  - `AgendaRepository.clearCache()` & `AgendaProvider.clearCache()`: menghapus hanya `cached_agenda` dan `agenda_posters/` tanpa menyentuh `saved_agenda`, `saved_posters/`, maupun pengingat `T15`.
+  - `SettingsScreen` & `AboutUsScreen` (`lib/features/saved/presentation/`): toggle `"Pengingat agenda"` tersambung ke `ReminderProvider.setReminderEnabled` (`T15`), info jadwal WITA, `"Perbarui cache agenda"`, `"Hapus cache agenda"` dengan konfirmasi, `"Masuk sebagai Ormawa"`, `"Feedback"` (`mailto:`), dan `"About Us"` (4 nama lengkap & NIM).
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, tekan **"Mulai Jelajahi"** -> ketuk ikon gerigi di pojok kanan atas **Beranda**.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T16`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `SettingsScreen`, `AboutUsScreen` (`lib/features/saved/presentation/`), `TeamFeedbackConfig` (`lib/core/config/team_feedback_config.dart`), `AppRoutes.settings`, `AppRoutes.aboutUs`, dan `AgendaProvider.clearCache()`.
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T16-settings-about` ke `main`.
+  - Task `T17` (`README.md`, build APK rilis `--dart-define-from-file=.env`, Git tag, GitHub Release, dan smoke test menyeluruh).
+- **Berikutnya Siapa:**
+  - `T17` — Tina Ellina Wati (`2415051043`) / Ketua tim.
+
+---
+
 ## 2026-12-16 — T15 — Notifikasi Pengingat Lokal WITA
 - **Siapa / Pelaksana:** Tina Ellina Wati (`2415051043`)
 - **Task & Status:** `T15` (`selesai`, sudah diuji; branch `feat/T15-notifikasi`)

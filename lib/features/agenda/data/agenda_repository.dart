@@ -39,6 +39,9 @@ abstract class AgendaRepository {
   /// Mengambil daftar profil ringkas ormawa (`id`, `nama`, `logo_url`, `updated_at`).
   Future<List<OrmawaSummary>> fetchOrmawaList() async =>
       const <OrmawaSummary>[];
+
+  /// Menghapus seluruh cache agenda (`cached_agenda`) dan file poster cache lokal.
+  Future<void> clearCache() async {}
 }
 
 /// Kontrak sumber data jarak jauh untuk agenda.
@@ -87,6 +90,7 @@ abstract class AgendaLocalCache {
   Future<List<Agenda>> readAll();
   Future<void> replaceAll(List<Agenda> agendas);
   Future<void> deleteByIds(List<String> ids);
+  Future<void> clear();
 }
 
 /// Implementasi SQLite untuk tabel `cached_agenda`.
@@ -166,6 +170,12 @@ class SqliteAgendaLocalCache implements AgendaLocalCache {
       whereArgs: ids,
     );
   }
+
+  @override
+  Future<void> clear() async {
+    final db = await _getDb();
+    await db.delete(tableName);
+  }
 }
 
 /// Kontrak pengunduh dan penyimpan poster lokal.
@@ -177,6 +187,7 @@ abstract class PosterStorage {
 
   Future<bool> exists(String path);
   Future<void> deleteFile(String path);
+  Future<void> clearAll();
 }
 
 /// Implementasi [PosterStorage] menggunakan `HttpClient` dan `path_provider`.
@@ -239,6 +250,19 @@ class LocalPosterStorage implements PosterStorage {
     final file = File(path);
     if (await file.exists()) {
       await file.delete();
+    }
+  }
+
+  @override
+  Future<void> clearAll() async {
+    try {
+      final baseDir = await _baseDirectoryProvider();
+      final posterDir = Directory(p.join(baseDir.path, 'agenda_posters'));
+      if (await posterDir.exists()) {
+        await posterDir.delete(recursive: true);
+      }
+    } catch (_) {
+      // Best-effort cleanup.
     }
   }
 
@@ -412,5 +436,11 @@ class SupabaseAgendaRepository implements AgendaRepository {
         await _posterStorage.deleteFile(path);
       }
     }
+  }
+
+  @override
+  Future<void> clearCache() async {
+    await _cache.clear();
+    await _posterStorage.clearAll();
   }
 }

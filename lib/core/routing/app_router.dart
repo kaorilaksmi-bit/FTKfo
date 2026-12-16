@@ -7,6 +7,8 @@ import '../../features/auth/presentation/welcome_screen.dart';
 import '../../features/community/presentation/detail_ormawa_screen.dart';
 import '../../features/ormawa/dashboard/ormawa_dashboard_screen.dart';
 import '../../features/ormawa/profil/profil_ormawa_screen.dart';
+import '../../features/saved/presentation/about_us_screen.dart';
+import '../../features/saved/presentation/settings_screen.dart';
 import '../theme/app_colors.dart';
 import 'app_routes.dart';
 
@@ -38,6 +40,16 @@ class AppRouter {
             ormawaNama: detailArgs?.ormawaNama,
             nowProvider: detailArgs?.nowProvider,
           ),
+        );
+      case AppRoutes.settings:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const SettingsScreen(),
+        );
+      case AppRoutes.aboutUs:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => const AboutUsScreen(),
         );
       case AppRoutes.ormawaLogin:
         return MaterialPageRoute<void>(

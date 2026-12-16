@@ -158,12 +158,32 @@ class BerandaScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Selamat datang di FTKfo',
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: AppColors.white,
-                  fontWeight: FontWeight.w700,
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Selamat datang di FTKfo',
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                        color: AppColors.white,
+                        fontWeight: FontWeight.w700,
+                      ),
                 ),
+              ),
+              Material(
+                color: AppColors.white.withValues(alpha: 0.18),
+                shape: const CircleBorder(),
+                child: IconButton(
+                  tooltip: 'Pengaturan',
+                  onPressed: () {
+                    Navigator.of(context).pushNamed(AppRoutes.settings);
+                  },
+                  icon: const Icon(
+                    Icons.settings_outlined,
+                    color: AppColors.white,
+                  ),
+                ),
+              ),
+            ],
           ),
           const SizedBox(height: 6),
           Text(

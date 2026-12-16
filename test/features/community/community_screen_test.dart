@@ -37,6 +37,9 @@ class _StubAgendaRepository implements AgendaRepository {
 
   @override
   Future<List<OrmawaSummary>> fetchOrmawaList() async => const [];
+
+  @override
+  Future<void> clearCache() async {}
 }
 
 Widget _wrapScreen({
