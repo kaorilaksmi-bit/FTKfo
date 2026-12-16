@@ -11,6 +11,8 @@ import 'package:ftkfo/features/agenda/presentation/ormawa_avatar.dart';
 import 'package:ftkfo/features/community/data/community_ormawa.dart';
 import 'package:ftkfo/features/community/data/community_repository.dart';
 import 'package:ftkfo/features/community/presentation/community_provider.dart';
+import 'package:ftkfo/features/saved/data/saved_repository.dart';
+import 'package:ftkfo/features/saved/presentation/saved_provider.dart';
 import 'package:provider/provider.dart';
 
 class _FakeAgendaRepository extends AgendaRepository {
@@ -190,6 +192,10 @@ void main() {
       );
       final provider = AgendaProvider(repo);
       final communityProvider = CommunityProvider(_StubCommunityRepository());
+      final savedProvider = SavedProvider(
+        _StubSavedRepository(),
+        isOnlineChecker: () async => true,
+      );
 
       await tester.pumpWidget(
         MultiProvider(
@@ -198,6 +204,7 @@ void main() {
             ChangeNotifierProvider<CommunityProvider>.value(
               value: communityProvider,
             ),
+            ChangeNotifierProvider<SavedProvider>.value(value: savedProvider),
           ],
           child: MaterialApp(
             theme: AppTheme.light(useGoogleFonts: false),
@@ -219,9 +226,32 @@ void main() {
 
       await tester.tap(find.text('Tersimpan'));
       await tester.pumpAndSettle();
-      expect(find.text('Segera hadir'), findsWidgets);
+      expect(find.text('Agenda Saya'), findsOneWidget);
     });
   });
+}
+
+class _StubSavedRepository implements SavedRepository {
+  @override
+  Future<String> getOrCreateDeviceId() async => 'dev-1';
+
+  @override
+  Future<List<Agenda>> readSavedAgendas() async => const [];
+
+  @override
+  Future<Map<String, int>> fetchTertarikCounts() async => const {};
+
+  @override
+  Future<ToggleTertarikResult> toggleTertarik(Agenda agenda) async =>
+      const ToggleTertarikResult(tertarik: false, total: 0);
+
+  @override
+  Future<SavedSyncResult> syncSavedAgendas() async => const SavedSyncResult(
+        savedAgendas: [],
+        updatedAgendas: [],
+        removedAgendaIds: [],
+        syncedFromServer: true,
+      );
 }
 
 class _StubCommunityRepository implements CommunityRepository {

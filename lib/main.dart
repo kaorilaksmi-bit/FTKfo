@@ -18,6 +18,8 @@ import 'features/community/data/community_repository.dart';
 import 'features/community/presentation/community_provider.dart';
 import 'features/ormawa/profil/ormawa_profile_provider.dart';
 import 'features/ormawa/profil/ormawa_profile_repository.dart';
+import 'features/saved/data/saved_repository.dart';
+import 'features/saved/presentation/saved_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -47,6 +49,7 @@ class FtkfoApp extends StatelessWidget {
     this.ormawaProfileRepository,
     this.agendaRepository,
     this.communityRepository,
+    this.savedRepository,
   });
 
   final String? configError;
@@ -55,6 +58,7 @@ class FtkfoApp extends StatelessWidget {
   final OrmawaProfileRepository? ormawaProfileRepository;
   final AgendaRepository? agendaRepository;
   final CommunityRepository? communityRepository;
+  final SavedRepository? savedRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -78,6 +82,11 @@ class FtkfoApp extends StatelessWidget {
         ChangeNotifierProvider<CommunityProvider>(
           create: (_) => CommunityProvider(
             communityRepository ?? SupabaseCommunityRepository(),
+          ),
+        ),
+        ChangeNotifierProvider<SavedProvider>(
+          create: (_) => SavedProvider(
+            savedRepository ?? SupabaseSavedRepository(),
           ),
         ),
       ],

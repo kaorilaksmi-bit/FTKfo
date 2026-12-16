@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../saved/presentation/saved_provider.dart';
 import '../data/agenda.dart';
 import 'agenda_provider.dart';
 import 'agenda_shared_widgets.dart';
@@ -61,12 +62,14 @@ class DetailAgendaScreen extends StatelessWidget {
   const DetailAgendaScreen({
     super.key,
     required this.agendaId,
+    this.initialAgenda,
     this.nowProvider,
     this.mapOpener,
     this.mapPreviewBuilder,
   });
 
   final String agendaId;
+  final Agenda? initialAgenda;
   final DateTime Function()? nowProvider;
   final Future<bool> Function(double lat, double lng)? mapOpener;
   final Widget Function(double lat, double lng)? mapPreviewBuilder;
@@ -74,7 +77,15 @@ class DetailAgendaScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<AgendaProvider>();
-    final agenda = _findAgenda(provider.agendas);
+    SavedProvider? savedProvider;
+    try {
+      savedProvider = context.watch<SavedProvider>();
+    } on ProviderNotFoundException {
+      savedProvider = null;
+    }
+    final agenda = _findAgenda(provider.agendas) ??
+        savedProvider?.findById(agendaId) ??
+        initialAgenda;
 
     if (agenda == null) {
       return Scaffold(
@@ -245,7 +256,13 @@ class DetailAgendaScreen extends StatelessWidget {
               ),
             ),
           ),
-          _buildBottomPlaceholderBar(context),
+          _buildBottomBar(
+            context,
+            agenda: agenda,
+            isSelesai: isSelesai,
+            savedProvider: savedProvider,
+            now: now,
+          ),
         ],
       ),
     );
@@ -356,7 +373,32 @@ class DetailAgendaScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildBottomPlaceholderBar(BuildContext context) {
+  Widget _buildBottomBar(
+    BuildContext context, {
+    required Agenda agenda,
+    required bool isSelesai,
+    required SavedProvider? savedProvider,
+    required DateTime now,
+  }) {
+    final count = savedProvider?.countFor(agenda.id) ?? 0;
+    final isSaved = savedProvider?.isSaved(agenda.id) ?? false;
+    final isOffline = savedProvider?.isOffline ?? false;
+    final isBusy = savedProvider?.isToggling(agenda.id) ?? false;
+    final blockedBySelesai = isSelesai && !isSaved;
+    final canTap =
+        savedProvider != null && !isBusy && !isOffline && !blockedBySelesai;
+
+    final String helperText;
+    if (isOffline) {
+      helperText = 'Butuh internet untuk menandai Tertarik';
+    } else if (blockedBySelesai) {
+      helperText = 'Agenda sudah selesai';
+    } else if (isSaved) {
+      helperText = 'Tersimpan di Agenda Saya';
+    } else {
+      helperText = 'Simpan ke Agenda Saya';
+    }
+
     return Container(
       padding: EdgeInsets.fromLTRB(
         20,
@@ -375,16 +417,15 @@ class DetailAgendaScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                // TODO(T14): Ambil jumlah Tertarik dari AgendaRepository / get_tertarik_counts().
                 Text(
-                  '0 orang tertarik',
+                  '$count orang tertarik',
                   style: Theme.of(context).textTheme.titleSmall?.copyWith(
                         color: AppColors.textPrimary,
                         fontWeight: FontWeight.w700,
                       ),
                 ),
                 Text(
-                  'Fitur pengingat segera hadir',
+                  helperText,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: AppColors.textMuted,
                       ),
@@ -393,13 +434,43 @@ class DetailAgendaScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 12),
-          // TODO(T14): Hubungkan tombol Tertarik ke RPC toggle_tertarik dan Agenda Saya.
           SizedBox(
-            width: 136,
+            width: 144,
             child: FilledButton.icon(
-              onPressed: null,
-              icon: const Icon(Icons.star_border_rounded),
-              label: const Text('Tertarik'),
+              onPressed: canTap
+                  ? () async {
+                      final messenger = ScaffoldMessenger.of(context);
+                      final ok = await savedProvider.toggleTertarik(
+                        agenda,
+                        now: now,
+                      );
+                      if (!context.mounted) return;
+                      if (!ok && savedProvider.errorMessage != null) {
+                        messenger
+                          ..hideCurrentSnackBar()
+                          ..showSnackBar(
+                            SnackBar(
+                              content: Text(savedProvider.errorMessage!),
+                            ),
+                          );
+                      }
+                    }
+                  : null,
+              icon: isBusy
+                  ? const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: AppColors.white,
+                      ),
+                    )
+                  : Icon(
+                      isSaved
+                          ? Icons.star_rounded
+                          : Icons.star_border_rounded,
+                    ),
+              label: Text(isSaved ? 'Tersimpan' : 'Tertarik'),
             ),
           ),
         ],
