@@ -4,6 +4,26 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-17 — T17 — README, APK Rilis & Smoke Test
+- **Siapa / Pelaksana:** I Gede Pradhana Subawa Deningrat (`2415051030`) menggantikan Tina Ellina Wati (`2415051043`)
+- **Task & Status:** `T17` (`review`; branch `feat/T17-rilis-readme`)
+- **Tanggal:** 2026-12-17
+- **Yang Sudah Jadi & Verifikasi:**
+  - `README.md` lengkap dalam bahasa Indonesia (deskripsi FTKfo, 5 ormawa, 2 peran, fitur utama, teknologi, prasyarat, konfigurasi `.env` dengan placeholder, migrasi database, cara menjalankan/menguji/build APK rilis + catatan debug key, cara pasang dari GitHub Release, struktur folder, tautan `docs/`, batasan v1, dan 4 anggota tim).
+  - Penambahan 1 baris `<uses-permission android:name="android.permission.INTERNET" />` pada `android/app/src/main/AndroidManifest.xml`.
+  - `flutter analyze --no-pub`: 0 issue (`No issues found!`).
+  - `flutter test --no-pub`: 128/128 test lulus (`All tests passed!`).
+  - `flutter build apk --release --dart-define-from-file=.env`: berhasil (`build/app/outputs/flutter-apk/app-release.apk`, 62.7MB).
+- **Hasil Smoke Test (HP Lain oleh Pelaksana):**
+  - APK rilis terpasang dan diuji langsung di HP lain oleh pengguna (`T17` dinyatakan lulus smoke test oleh pelaksana).
+- **Bug / Catatan:**
+  - Tidak ada perubahan kode fitur maupun bug baru yang ditemukan selama build; APK rilis ditandatangani dengan debug key bawaan (khusus keperluan tugas).
+- **Yang Belum Selesai:**
+  - Merge PR `feat/T17-rilis-readme` ke `main`.
+  - Pembuatan Git tag `v1.0.0` dan unggah `app-release.apk` ke GitHub Release.
+
+---
+
 ## 2026-12-16 — T16 — Settings & About Us
 - **Siapa / Pelaksana:** Tina Ellina Wati (`2415051043`)
 - **Task & Status:** `T16` (`selesai`, sudah diuji; toggle pengingat tersambung ke `T15`; branch `feat/T16-settings-about`)
