@@ -41,11 +41,16 @@ class _OrmawaDashboardView extends StatelessWidget {
     BuildContext context,
     OrmawaAgendaItem item,
   ) async {
+    final isSelesai = item.agenda.isSelesaiAt(DateTime.now());
+    final message = isSelesai
+        ? 'Yakin ingin menghapus "${item.agenda.judul}"?\n\n'
+            'Agenda ini juga akan hilang dari Agenda Saya pengunjung.'
+        : 'Yakin ingin menghapus "${item.agenda.judul}"?';
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Hapus Agenda'),
-        content: Text('Yakin ingin menghapus "${item.agenda.judul}"?'),
+        content: Text(message),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
@@ -597,9 +602,18 @@ class _OrmawaAgendaCard extends StatelessWidget {
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: AppColors.textMuted,
                         ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),
+            ),
+            const SizedBox(width: 8),
+            _CardActionButton(
+              icon: Icons.delete_outline_rounded,
+              color: AppColors.textMuted,
+              tooltip: 'Hapus',
+              onTap: onDeleteTap,
             ),
           ],
         ),
