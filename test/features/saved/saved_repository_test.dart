@@ -7,8 +7,17 @@ import 'package:ftkfo/features/saved/data/saved_repository.dart';
 
 class _InMemorySavedLocalStore implements SavedLocalStore {
   String? deviceId;
+  bool reminderEnabled = true;
   int generateCount = 0;
   final Map<String, Agenda> saved = <String, Agenda>{};
+
+  @override
+  Future<bool> getReminderEnabled() async => reminderEnabled;
+
+  @override
+  Future<void> setReminderEnabled(bool enabled) async {
+    reminderEnabled = enabled;
+  }
 
   @override
   Future<String> getOrCreateDeviceId() async {

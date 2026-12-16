@@ -7,6 +7,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'core/routing/app_router.dart';
 import 'core/routing/app_routes.dart';
+import 'core/services/local_notification_service.dart';
 import 'core/services/supabase_service.dart';
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
@@ -18,7 +19,9 @@ import 'features/community/data/community_repository.dart';
 import 'features/community/presentation/community_provider.dart';
 import 'features/ormawa/profil/ormawa_profile_provider.dart';
 import 'features/ormawa/profil/ormawa_profile_repository.dart';
+import 'features/saved/data/reminder_repository.dart';
 import 'features/saved/data/saved_repository.dart';
+import 'features/saved/presentation/reminder_provider.dart';
 import 'features/saved/presentation/saved_provider.dart';
 
 Future<void> main() async {
@@ -29,6 +32,9 @@ Future<void> main() async {
     databaseFactory = databaseFactoryFfi;
   }
 
+  final notificationService = FlutterLocalNotificationService();
+  await notificationService.initialize();
+
   String? initError;
   try {
     await SupabaseService.initialize();
@@ -36,7 +42,12 @@ Future<void> main() async {
     initError = error.message;
   }
 
-  runApp(FtkfoApp(configError: initError));
+  runApp(
+    FtkfoApp(
+      configError: initError,
+      notificationService: notificationService,
+    ),
+  );
 }
 
 /// Widget akar aplikasi FTKfo.
@@ -50,6 +61,8 @@ class FtkfoApp extends StatelessWidget {
     this.agendaRepository,
     this.communityRepository,
     this.savedRepository,
+    this.reminderRepository,
+    this.notificationService,
   });
 
   final String? configError;
@@ -59,6 +72,8 @@ class FtkfoApp extends StatelessWidget {
   final AgendaRepository? agendaRepository;
   final CommunityRepository? communityRepository;
   final SavedRepository? savedRepository;
+  final ReminderRepository? reminderRepository;
+  final LocalNotificationService? notificationService;
 
   @override
   Widget build(BuildContext context) {
@@ -84,10 +99,30 @@ class FtkfoApp extends StatelessWidget {
             communityRepository ?? SupabaseCommunityRepository(),
           ),
         ),
-        ChangeNotifierProvider<SavedProvider>(
-          create: (_) => SavedProvider(
-            savedRepository ?? SupabaseSavedRepository(),
-          ),
+        ChangeNotifierProvider<ReminderProvider>(
+          create: (_) => ReminderProvider(
+            reminderRepository ??
+                LocalReminderRepository(
+                  notificationService: notificationService,
+                ),
+          )..loadPreference(),
+        ),
+        ChangeNotifierProxyProvider<ReminderProvider, SavedProvider>(
+          create: (context) {
+            final reminder = context.read<ReminderProvider>();
+            return SavedProvider(
+              savedRepository ?? SupabaseSavedRepository(),
+              onToggleHook: reminder.handleSavedToggled,
+              onSyncHook: reminder.handleSavedSynced,
+            );
+          },
+          update: (_, reminder, previous) {
+            final provider = previous ??
+                SavedProvider(savedRepository ?? SupabaseSavedRepository());
+            provider.onToggleHook = reminder.handleSavedToggled;
+            provider.onSyncHook = reminder.handleSavedSynced;
+            return provider;
+          },
         ),
       ],
       child: Builder(

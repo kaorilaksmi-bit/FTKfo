@@ -4,6 +4,29 @@ Catatan serah terima antar sesi dan antar anggota tim. Tambahkan entri baru di b
 
 ---
 
+## 2026-12-16 — T15 — Notifikasi Pengingat Lokal WITA
+- **Siapa / Pelaksana:** Tina Ellina Wati (`2415051043`)
+- **Task & Status:** `T15` (`selesai`, sudah diuji; branch `feat/T15-notifikasi`)
+- **Tanggal:** 2026-12-16
+- **Yang Sudah Jadi & Cara Menjalankannya:**
+  - Penambahan `flutter_local_notifications: ^18.0.1` dan `timezone: ^0.10.0` di `pubspec.yaml`, `coreLibraryDesugaring` di `android/app/build.gradle.kts`, serta `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, dan receiver notifikasi di `AndroidManifest.xml` (tanpa izin exact alarm).
+  - `WitaReminderHelper` (`lib/core/services/wita_reminder_helper.dart`) & `LocalNotificationService` / `FlutterLocalNotificationService` (`lib/core/services/local_notification_service.dart`): hitung jadwal `H-1 19.00 WITA` dan `1 jam sebelum mulai` (`Asia/Makassar`), lewati waktu lewat tanpa error, ID notifikasi deterministik per `(agendaId, jenis)`, dan mode `inexactAllowWhileIdle`.
+  - `ReminderRepository` / `LocalReminderRepository` (`lib/features/saved/data/reminder_repository.dart`) & `ReminderProvider` (`lib/features/saved/presentation/reminder_provider.dart`): simpan toggle `reminder_enabled` di `app_prefs`, jadwalkan/batalkan saat `Tertarik` berubah, `setReminderEnabled(bool)` untuk layar `Settings` (`T16`), serta `syncReminders` (jadwal ulang jika berubah, batal jika terhapus, tidak menghapus saat gagal/offline).
+  - Terhubung ke `SavedProvider.onToggleHook` & `onSyncHook` di `lib/main.dart`.
+  - Cara menjalankan: `flutter run --dart-define-from-file=.env`, setujui izin notifikasi, lalu tekan **Tertarik** pada **Detail Agenda** yang masih aktif.
+- **Migrasi Supabase yang Sudah Dijalankan:**
+  - `supabase/migrations/001_init.sql` dan `supabase/migrations/002_storage.sql` (tidak ada migrasi baru pada `T15`).
+- **Komponen yang Boleh Dipakai Rekan:**
+  - `ReminderProvider` (`lib/features/saved/presentation/reminder_provider.dart`): gunakan `isEnabled` dan `setReminderEnabled(bool)` pada layar **Settings** (`T16`).
+  - `WitaReminderHelper` & `LocalNotificationService` (`lib/core/services/`), serta `ReminderRepository` / `LocalReminderRepository` (`lib/features/saved/data/reminder_repository.dart`).
+- **Yang Belum Selesai:**
+  - PR dan merge `feat/T15-notifikasi` ke `main`.
+  - Task `T16` (`Settings` & `About Us`) dan `T17` (`README.md`, build APK rilis, tag, smoke test).
+- **Berikutnya Siapa:**
+  - `T16`–`T17` — Tina Ellina Wati (`2415051043`).
+
+---
+
 ## 2026-12-16 — T14 — Tertarik & Agenda Saya
 - **Siapa / Pelaksana:** Tina Ellina Wati (`2415051043`)
 - **Task & Status:** `T14` (`selesai`, sudah diuji; branch `feat/T14-tertarik`)

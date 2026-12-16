@@ -113,6 +113,8 @@ class LocalSavedPosterStorage implements SavedPosterStorage {
 /// Kontrak penyimpanan SQLite lokal (`app_prefs` dan `saved_agenda`).
 abstract class SavedLocalStore {
   Future<String> getOrCreateDeviceId();
+  Future<bool> getReminderEnabled();
+  Future<void> setReminderEnabled(bool enabled);
   Future<List<Agenda>> readSavedAgendas();
   Future<void> upsertSavedAgenda(Agenda agenda);
   Future<void> deleteSavedAgenda(String agendaId);
@@ -126,6 +128,7 @@ class SqliteSavedLocalStore implements SavedLocalStore {
   static const String savedTable = 'saved_agenda';
   static const String _dbFileName = 'ftkfo_saved.db';
   static const String _deviceIdKey = 'device_id';
+  static const String _reminderEnabledKey = 'reminder_enabled';
 
   final Future<Database> Function()? openDb;
   Database? _db;
@@ -195,6 +198,33 @@ class SqliteSavedLocalStore implements SavedLocalStore {
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
     return generated;
+  }
+
+  @override
+  Future<bool> getReminderEnabled() async {
+    final db = await _database();
+    final rows = await db.query(
+      prefsTable,
+      where: 'key = ?',
+      whereArgs: <Object?>[_reminderEnabledKey],
+      limit: 1,
+    );
+    if (rows.isEmpty) return true;
+    final raw = (rows.first['value'] as String?)?.trim().toLowerCase();
+    return raw != 'false' && raw != '0';
+  }
+
+  @override
+  Future<void> setReminderEnabled(bool enabled) async {
+    final db = await _database();
+    await db.insert(
+      prefsTable,
+      <String, Object?>{
+        'key': _reminderEnabledKey,
+        'value': enabled ? 'true' : 'false',
+      },
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
   }
 
   @override
